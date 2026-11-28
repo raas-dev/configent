@@ -444,6 +444,9 @@ alias marimo='uvx marimo'
 # Security scanner for AI agent skills
 alias skillspector='uvx --from git+https://github.com/NVIDIA/SkillSpector.git skillspector'
 
+# Open source local-first PR scanner that finds AI-code mistakes
+alias skylos='uvx skylos'
+
 ### dev
 
 # Command-line utility for rendering projects templates
