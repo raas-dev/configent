@@ -116,3 +116,23 @@ if command -v claude >/dev/null; then
   claude plugin marketplace add backnotprop/plannotator
   claude plugin install plannotator@plannotator
 fi
+
+### mcp servers ################################################################
+
+# user scope = ~/.claude/claude.json; add-json refuses existing names, so
+# remove first to keep re-runs idempotent
+# binaries resolved through mise "latest" symlinks so version bumps do not
+# strand the server on a removed install dir
+if command -v claude >/dev/null; then
+  if command -v mise >/dev/null 2>&1; then
+    cbm_dir=$(mise where github:DeusData/codebase-memory-mcp 2>/dev/null |
+      sed 's#\(.*/installs\)/.*$#\1#')
+
+    claude mcp remove -s user codebase-memory-mcp >/dev/null 2>&1
+    claude mcp add-json -s user codebase-memory-mcp "$(printf \
+      '{"type":"stdio","command":"%s/github-deus-data-codebase-memory-mcp/latest/codebase-memory-mcp","args":[]}' \
+      "$cbm_dir")"
+  else
+    echo "postinstall_claude-code: mise not found, skipped mcp servers" >&2
+  fi
+fi
