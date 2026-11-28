@@ -245,11 +245,6 @@ export DYNAMIC_MCP_CONFIG="$HOME/.config/configent/mcp/mcp.json"
 # pi, omp: token-optimizer
 export TOKEN_OPTIMIZER_PI_HOME="$HOME/.config/configent/token-optimizer"
 
-# ponytail
-export PONYTAIL_DEFAULT_MODE="full"
-export PONYTAIL_QUIET_STARTUP=true
-export PONYTAIL_HIDE_STATUS=true
-
 # pi
 export PI_SKIP_VERSION_CHECK=1
 

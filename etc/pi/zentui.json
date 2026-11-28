@@ -92,7 +92,6 @@
           "extensionStatuses": {
             "defaultPlacement": "left",
             "placements": {
-              "caveman": "right",
               "codebase-memory": "left",
               "mcp": "right"
             },

@@ -122,8 +122,7 @@
   "chat.permissions.default": "autoApprove",
   "chat.plugins.marketplaces": [
     "github/copilot-plugins",
-    "github/awesome-copilot#marketplace",
-    "https://github.com/DietrichGebert/ponytail"
+    "github/awesome-copilot#marketplace"
   ],
   "chat.tips.enabled": false,
   "chat.titleBar.signIn.enabled": false,
