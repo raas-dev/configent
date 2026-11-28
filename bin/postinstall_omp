@@ -68,9 +68,9 @@ if command -v omp >/dev/null; then
   # https://github.com/addyosmani/agent-skills
   omp plugin marketplace add addyosmani/agent-skills
   omp plugin install agent-skills@addy-agent-skills
-  # https://github.com/DietrichGebert/ponytail
-  omp plugin marketplace add DietrichGebert/ponytail
-  omp plugin install ponytail@ponytail
+  # https://github.com/JayPokale/Chisle
+  omp plugin marketplace add JayPokale/Chisle
+  omp plugin install chisle@chisle
   # https://github.com/backnotprop/plannotator
   omp plugin install @plannotator/pi-extension
   # https://github.com/asyrjasalo/omp-headroom
