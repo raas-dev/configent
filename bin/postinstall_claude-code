@@ -119,7 +119,8 @@ fi
 
 ### mcp servers ################################################################
 
-# user scope = ~/.claude/claude.json; add-json refuses existing names, so
+# user scope = ~/.claude.json (holds account details, mcpServers, per-project
+# trust states); add-json refuses existing names, so
 # remove first to keep re-runs idempotent
 # binaries resolved through mise "latest" symlinks so version bumps do not
 # strand the server on a removed install dir
