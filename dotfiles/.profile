@@ -244,6 +244,7 @@ export DYNAMIC_MCP_CONFIG="$HOME/.config/configent/mcp/mcp.json"
 
 # pi, omp: token-optimizer
 export TOKEN_OPTIMIZER_PI_HOME="$HOME/.config/configent/token-optimizer"
+export TOKEN_OPTIMIZER_ROUTING=0
 
 # pi
 export PI_SKIP_VERSION_CHECK=1
