@@ -28,5 +28,12 @@
     "@plannotator/opencode",
     "@slkiser/opencode-quota"
   ],
-  "share": "disabled"
+  "share": "disabled",
+  "providers": {
+    "claude-agent": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:18790/bili/https://api.anthropic.com"
+      }
+    }
+  }
 }
