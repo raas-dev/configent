@@ -102,9 +102,6 @@ statusLine:
 hideThinkingBlock: true
 retry:
   fallbackRevertPolicy: cooldown-expiry
-  fallbackChains:
-    web:
-      - minimax/MiniMax-M3
   maxRetries: 10
 steeringMode: all
 completion:
