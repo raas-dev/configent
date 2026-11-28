@@ -2,6 +2,9 @@
 fpr = "fpr"
 sme = "sme"
 gir = "gir"
+ure = "ure"
+chisle = "chisle"
+
 
 [files]
 extend-exclude = [

@@ -253,9 +253,6 @@ export PONYTAIL_HIDE_STATUS=true
 # pi
 export PI_SKIP_VERSION_CHECK=1
 
-# pi: ponytail
-export PONYTAIL_STATUS_FORMAT="{label} {mode}"
-
 # omp: billion-context
 export BILLION_CONTEXT_NODE="$HOME/.local/share/mise/shims/node"
 

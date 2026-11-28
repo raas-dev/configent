@@ -166,20 +166,20 @@
     "padding": 0
   },
   "enabledPlugins": {
-    "caveman@caveman": true,
-    "plannotator@plannotator": true
+    "plannotator@plannotator": true,
+    "chisle@chisle": true
   },
   "extraKnownMarketplaces": {
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "plannotator": {
       "source": {
         "source": "github",
         "repo": "backnotprop/plannotator"
+      }
+    },
+    "chisel": {
+      "source": {
+        "source": "github",
+        "repo": "JayPokale/Chisle"
       }
     }
   },
