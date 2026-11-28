@@ -441,10 +441,10 @@ alias huggingface-cli='uvx --from huggingface-hub huggingface-cli'
 # Reactive notebook
 alias marimo='uvx marimo'
 
-# Security scanner for AI agent skills
+# Security scanner for AI agent skills (pass --no-llm for static-only review)
 alias skillspector='uvx skillspector'
 
-# Local-first scanner that finds AI-code mistakes
+# Local-first scanner that finds AI-code mistakes (no llm required)
 alias skylos='uvx skylos'
 
 ### dev
