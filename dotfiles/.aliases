@@ -442,9 +442,9 @@ alias huggingface-cli='uvx --from huggingface-hub huggingface-cli'
 alias marimo='uvx marimo'
 
 # Security scanner for AI agent skills
-alias skillspector='uvx --from git+https://github.com/NVIDIA/SkillSpector.git skillspector'
+alias skillspector='uvx skillspector'
 
-# Open source local-first PR scanner that finds AI-code mistakes
+# Local-first scanner that finds AI-code mistakes
 alias skylos='uvx skylos'
 
 ### dev
