@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.254.0](https://github.com/raas-dev/configent/compare/1.253.0...1.254.0) (2026-11-28)
+
+### Features
+
+* **chisle:** replace caveman with chisle plugin ([b8dd749](https://github.com/raas-dev/configent/commit/b8dd7495787fa38a0d931d4e9311c999f69be07d))
+* **omp:** add i-have-adhd plugin and config ([496417c](https://github.com/raas-dev/configent/commit/496417c638b8074688859c6ade4351e6b3cff32a))
+
+### Fixes
+
+* **chisle:** use chisle plugin and hide status badge ([9793427](https://github.com/raas-dev/configent/commit/979342720677e3833ac60f43804f22bc0f559bdd))
+* remove headroom config files and references ([5156ff6](https://github.com/raas-dev/configent/commit/5156ff6ef8b2a734514901001f9fa643dcb3cc6e))
+
 ## [1.253.0](https://github.com/raas-dev/configent/compare/1.252.1...1.253.0) (2026-11-26)
 
 ### Features
