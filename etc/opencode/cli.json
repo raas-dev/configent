@@ -40,7 +40,6 @@
     "layout": "horizontal"
   },
   "plugins": [
-    "@prevalentware/opencode-goal-plugin@latest",
     "@slkiser/opencode-quota@latest",
     "./herdr-opencode",
     "./herdr-tui-session.js"
