@@ -3,7 +3,7 @@
   "model": "zai-coding-plan/glm-5.4",
   "plugins": [
     "oh-my-opencode-slim@latest",
-    "superpowers@git+https://github.com/obra/superpowers.git"
+    "superpowers@git+https://github.com/obra/superpowers.git#main"
   ],
   "mcp": {
     "zai-vision": {
