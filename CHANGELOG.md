@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.254.1](https://github.com/raas-dev/configent/compare/1.254.0...1.254.1) (2026-11-29)
+
+### Fixes
+
+* **claude-code:** add codebase-memory MCP server registration ([2daaae7](https://github.com/raas-dev/configent/commit/2daaae754f00e216aa34550da1f7ceaa47db8ac5))
+* **claude-code:** correct user-scope config path comment ([f091921](https://github.com/raas-dev/configent/commit/f0919211208a9a80c1a60966593a0644d0f689c8))
+* **claude-code:** drop codebase-memory hook-augment hooks ([9eaaaa8](https://github.com/raas-dev/configent/commit/9eaaaa891bee8da247b154a3b9a09f059ca642f6))
+* **opencode:** drop goal plugin from cli config ([5b8793d](https://github.com/raas-dev/configent/commit/5b8793d63b8309c8f9acd31158bad972fd04f12d))
+* **opencode:** drop superpowers plugin from zai-orchestrator ([93cec6d](https://github.com/raas-dev/configent/commit/93cec6d9b1b7116a11ba71669ecf677c14073419))
+* **opencode:** pin superpowers plugin to main branch ([a2cf516](https://github.com/raas-dev/configent/commit/a2cf516574b79e7f29fd7b677f08680389e75191))
+* **opencode:** point claude-agent provider at local proxy ([161235e](https://github.com/raas-dev/configent/commit/161235e4a61d581911a2e7bb45a3d89972fba05c))
+* **opencode:** rename plugin key to plugins and pin latest ([765fd6c](https://github.com/raas-dev/configent/commit/765fd6c26052a8807b86337b3d3867cd10f89060))
+* **profile:** enable token optimizer routing toggle ([e6c31bb](https://github.com/raas-dev/configent/commit/e6c31bb3e34bf028985fb3f004e4c8c5e8da0111))
+
 ## [1.254.0](https://github.com/raas-dev/configent/compare/1.253.0...1.254.0) (2026-11-28)
 
 ### Features
