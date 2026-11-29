@@ -100,6 +100,16 @@
       "skillFolderHash": "e62149fb469623168ef7a65c1cc97376a07b8e0b",
       "installedAt": "2026-11-22T09:21:42.714Z",
       "updatedAt": "2026-11-24T20:36:16.186Z"
+    },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "skillFolderHash": "94cd548883b7cd735ee0d2bdd723c68a212a0933",
+      "installedAt": "2026-11-29T08:39:59.144Z",
+      "updatedAt": "2026-11-29T08:39:59.144Z"
     }
   },
   "dismissed": {

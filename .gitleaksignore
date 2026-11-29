@@ -2,3 +2,5 @@ etc/agents/skills/browser-harness/agent-workspace/domain-skills/dexscreener/scra
 etc/agents/skills/browser-harness/agent-workspace/domain-skills/huggingface/scraping.md:generic-api-key:407
 etc/agents/skills/browser-harness/src/browser_harness/report.py:generic-api-key:27
 etc/agents/skills/browser-harness/src/browser_harness/telemetry.py:generic-api-key:19
+etc/agents/skills/modern-web-guidance/guides/security/client-side-encryption.md:generic-api-key:187
+etc/agents/skills/modern-web-guidance/guides/security/client-side-encryption.md:generic-api-key:201
