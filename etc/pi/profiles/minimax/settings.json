@@ -5,5 +5,8 @@
   "enabledModels": [
     "minimax/MiniMax-M3*",
     "occam/minimax/MiniMax-M3*"
+  ],
+  "packages": [
+    "npm:@plannotator/pi-extension"
   ]
 }
