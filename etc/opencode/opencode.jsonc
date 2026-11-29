@@ -22,11 +22,11 @@
       "*": "allow"
     }
   },
-  "plugin": [
-    "billion-context",
-    "token-optimizer-opencode",
-    "@plannotator/opencode",
-    "@slkiser/opencode-quota"
+  "plugins": [
+    "billion-context@latest",
+    "token-optimizer-opencode@latest",
+    "@plannotator/opencode@latest",
+    "@slkiser/opencode-quota@latest"
   ],
   "share": "disabled",
   "providers": {

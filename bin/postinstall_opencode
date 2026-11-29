@@ -93,4 +93,5 @@ fi
 
 if command -v opencode >/dev/null; then
   opencode service set disabled true
+  opencode plugin update
 fi
