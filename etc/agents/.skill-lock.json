@@ -85,21 +85,21 @@
       "source": "alibaba/open-code-review",
       "sourceType": "github",
       "sourceUrl": "https://github.com/alibaba/open-code-review.git",
-      "commit": "9007ae84e0de7b84d72f9833f6b12a2a731d5cbd",
+      "commit": "de86a3b8461833376ede9c1ad03cf267d9056432",
       "skillPath": "skills/open-code-review/SKILL.md",
-      "skillFolderHash": "e62149fb469623168ef7a65c1cc97376a07b8e0b",
+      "skillFolderHash": "9ffe15b469f68d670f7a5f6a03ab2342d333656a",
       "installedAt": "2026-11-22T09:21:42.714Z",
-      "updatedAt": "2026-11-24T20:36:16.186Z"
+      "updatedAt": "2026-11-30T19:54:19.924Z"
     },
     "modern-web-guidance": {
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "94cd548883b7cd735ee0d2bdd723c68a212a0933",
+      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
       "installedAt": "2026-11-29T08:39:59.144Z",
-      "updatedAt": "2026-11-29T08:39:59.144Z"
+      "updatedAt": "2026-11-30T19:54:21.189Z"
     }
   },
   "dismissed": {
