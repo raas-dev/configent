@@ -42,7 +42,7 @@
         ]
       },
       "explorer": {
-        "model": "minimax-coding-plan/MiniMax-M3",
+        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
         "variant": "medium",
         "skills": [],
         "mcps": [
@@ -61,7 +61,7 @@
         ]
       },
       "librarian": {
-        "model": "minimax-coding-plan/MiniMax-M3",
+        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
         "variant": "medium",
         "mcps": [
           "context7",
@@ -71,7 +71,7 @@
         ]
       },
       "designer": {
-        "model": "minimax-coding-plan/MiniMax-M3",
+        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
         "variant": "medium",
         "skills": [],
         "mcps": [
