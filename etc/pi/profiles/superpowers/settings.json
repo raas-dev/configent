@@ -2,12 +2,6 @@
   "defaultModel": "glm-5.4",
   "defaultProvider": "zai",
   "defaultThinkingLevel": "minimal",
-  "enabledModels": [
-    "zai/glm-5.4*",
-    "zai/glm-5.3*",
-    "occam/zai/glm-5.4*",
-    "occam/zai/glm-5.3*"
-  ],
   "packages": [
     "git:github.com/obra/superpowers",
     "npm:@plannotator/pi-extension"

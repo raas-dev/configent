@@ -2,10 +2,6 @@
   "defaultModel": "MiniMax-M3",
   "defaultProvider": "minimax",
   "defaultThinkingLevel": "medium",
-  "enabledModels": [
-    "minimax/MiniMax-M3*",
-    "occam/minimax/MiniMax-M3*"
-  ],
   "packages": [
     "git:github.com/nicobailon/visual-explainer"
   ]

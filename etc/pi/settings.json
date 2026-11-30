@@ -9,6 +9,14 @@
   "defaultProvider": "minimax",
   "defaultThinkingLevel": "medium",
   "doubleEscapeAction": "tree",
+  "enabledModels": [
+    "zai/glm-5.4*",
+    "zai/glm-5.3*",
+    "occam/zai/glm-5.4*",
+    "occam/zai/glm-5.3*",
+    "minimax/MiniMax-M3*",
+    "occam/minimax/MiniMax-M3*"
+  ],
   "enableInstallTelemetry": false,
   "hideThinkingBlock": true,
   "lastChangelogVersion": "0.85.0",
