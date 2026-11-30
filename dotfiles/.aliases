@@ -349,9 +349,6 @@ alias lemmeknow='mise exec github:swanandx/lemmeknow -- lemmeknow'
 # Terminal network scanner and diagnostic tool with TUI (requires sudo)
 alias netscanner='mise exec cargo:netscanner -- netscanner'
 
-# Kernel-enforced sandbox CLI for AI agents
-alias nono='mise exec github:always-further/nono -- nono'
-
 # HTTP load generator with TUI
 alias oha='mise exec oha -- oha'
 
