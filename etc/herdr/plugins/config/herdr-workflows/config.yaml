@@ -3,7 +3,7 @@ profiles:
     kind: omp
   omp-minimax:
     kind: omp
-    args: ["--model", "minimax/MiniMax-M3", "--thinking", "medium"]
+    args: ["--model", "minimax/MiniMax-M3.1-Flash", "--thinking", "medium"]
   omp-zai:
     kind: omp
     args: ["--model", "zai/glm-5.4", "--thinking", "low"]
@@ -11,7 +11,7 @@ profiles:
     kind: pi
   pi-minimax:
     kind: pi
-    args: ["--model", "minimax/MiniMax-M3", "--thinking", "medium"]
+    args: ["--model", "minimax/MiniMax-M3.1-Flash", "--thinking", "medium"]
   pi-zai:
     kind: pi
     args: ["--model", "zai/glm-5.4", "--thinking", "low"]
