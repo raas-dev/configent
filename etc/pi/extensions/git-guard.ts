@@ -15,6 +15,11 @@
  * Index-only commands always run: `reset [<path>…]` and `restore --staged` only
  * unstage. Nothing else about git is judged.
  *
+ * A refusal is waived when the user's latest message itself asks for that git
+ * command ("run git stash", "you can use `git reset --hard`"). Consent is read
+ * from the user's words, not the model's claim, and covers only the subcommand
+ * named there.
+ *
  * On by default. Turn it off for one session with `PI_GIT_GUARD=0`, or
  * persistently with `/git-guard off` (global settings) or `/git-guard project-off`
  * (project settings). See `enabled`.
@@ -533,7 +538,16 @@ async function movesHead(pi: ExtensionAPI, dir: string, rev: string): Promise<bo
 
 type Refusal = "stash" | "destructive" | "commitMove" | "outsideConflict" | "redirected";
 
+/** The refusal, plus the one condition under which it does not apply. */
 function message(refusal: Refusal, sub: Sub): string {
+	return (
+		`${refusalText(refusal, sub)}\n` +
+		`It runs only when the user's own message asks for that exact git command (for example "run git ${sub}"); ` +
+		"your belief that the user wants it is not enough, so ask them instead of working around this.\n"
+	);
+}
+
+function refusalText(refusal: Refusal, sub: Sub): string {
 	switch (refusal) {
 		case "stash":
 			return (
@@ -759,8 +773,61 @@ function enabled(cwd: string | undefined): boolean {
 	return true;
 }
 
-/** The first refusal in `command`, with the wording to show the model. */
-async function judge(pi: ExtensionAPI, command: string, cwd: string): Promise<string | undefined> {
+// ── user consent ─────────────────────────────────────────────────────────────
+
+/** Words by which a user asks for something rather than mentioning it. */
+const CONSENT = /\b(allow(?:ed)?|permit(?:ted)?|approv(?:e|ed|al)|okay|\bok\b|explicit(?:ly)?|go ahead|go for it|bypass|override|unblock(?:ed)?|despite|even if|i (?:really )?want|i asked|consent|you may|feel free|please|yes|yeah|yep|sure|do it|run it|(?:just\s+)?run|do\s+(?:an?\s+)?git|execute|use|try)\b/gi;
+/** What precedes a consent word when the user forbids rather than asks. */
+const WITHHELD = /\b(?:not|never|no|avoid|without|stop|instead of|(?:do|does|did|is|are|was|were|ca|should|wo)n'?t|cannot)\W*$/i;
+
+/** Whether `text` names the refused git command. */
+function askedFor(refusal: Refusal, sub: Sub): RegExp {
+	const rest = "[^\n;]*";
+	if (refusal === "stash") return /\bgit\s+stash\b(?!\s+(?:list|show|dump)\b)/i;
+	if (refusal === "destructive") {
+		const flags = sub === "reset" ? "--hard" : "(?:--force\b|--discard-changes|\s-\w*f)";
+		return new RegExp(`\\bgit\\s+${sub}\\b${rest}${flags}`, "i");
+	}
+	return new RegExp(`\\bgit\\s+${sub}\\b`, "i");
+}
+
+/** Text of the latest user message on the branch, if any. */
+export function latestUserText(entries: unknown[]): string | undefined {
+	for (let at = entries.length - 1; at >= 0; at--) {
+		const entry = entries[at] as { type?: string; message?: { role?: string; content?: unknown } } | undefined;
+		if (entry?.type !== "message" || entry.message?.role !== "user") continue;
+		const { content } = entry.message;
+		if (typeof content === "string") return content;
+		if (Array.isArray(content)) {
+			return content
+				.map((block) => ((block as { type?: string; text?: string })?.type === "text" ? block.text : ""))
+				.join("\n");
+		}
+		return undefined;
+	}
+	return undefined;
+}
+
+/**
+ * Whether the user's own message asks for the refused git command. Tags are
+ * dropped first, so pasted markup cannot grant consent. A negated ask
+ * ("don't run git stash") with no other consenting phrase does not count.
+ */
+export function userConsented(text: string | undefined, refusal: Refusal, sub: Sub): boolean {
+	if (!text || !askedFor(refusal, sub).test(text)) return false;
+	// Quoted or forwarded lines are someone else's words.
+	const body = text.replace(/<[^>]*>/g, "").replace(/^\s*>.*$/gm, "");
+	const asks = CONSENT; // Global, so lastIndex steps past a negated match.
+	asks.lastIndex = 0;
+	for (let match = asks.exec(body); match; match = asks.exec(body)) {
+		if (!WITHHELD.test(body.slice(Math.max(0, match.index - 24), match.index))) return true;
+		asks.lastIndex = match.index + 1;
+	}
+	return false;
+}
+
+/** The first refusal in `command`, with the git subcommand refused. */
+async function judge(pi: ExtensionAPI, command: string, cwd: string): Promise<{ refusal: Refusal; sub: Sub } | undefined> {
 	const redirectedByEnv = [...REPO_LOCATION_VARS].some((name) => process.env[name] !== undefined);
 
 	for (const invocation of findInvocations(command, cwd)) {
@@ -774,18 +841,18 @@ async function judge(pi: ExtensionAPI, command: string, cwd: string): Promise<st
 			case "allow":
 				continue;
 			case "stash":
-				return message("stash", parsed.sub);
+				return { refusal: "stash", sub: parsed.sub };
 			case "destructive":
-				return message("destructive", parsed.sub);
+				return { refusal: "destructive", sub: parsed.sub };
 			case "resetTo":
 				if (parsed.redirected || redirectedByEnv || (await movesHead(pi, dir, verdict.rev))) {
-					return message("commitMove", parsed.sub);
+					return { refusal: parsed.redirected ? "redirected" : "commitMove", sub: parsed.sub };
 				}
 				continue;
 			case "conflictOnly":
-				if (parsed.redirected || redirectedByEnv) return message("redirected", parsed.sub);
+				if (parsed.redirected || redirectedByEnv) return { refusal: "redirected", sub: parsed.sub };
 				if (await midOperation(pi, dir)) continue;
-				return message("outsideConflict", parsed.sub);
+				return { refusal: "outsideConflict", sub: parsed.sub };
 		}
 	}
 	return undefined;
@@ -831,8 +898,14 @@ export default function (pi: ExtensionAPI) {
 		const command = input?.command;
 		if (!command || !command.includes("git")) return undefined;
 
-		const reason = await judge(pi, command, ctx.cwd);
-		if (!reason) return undefined;
+		const refusal = await judge(pi, command, ctx.cwd);
+		if (!refusal) return undefined;
+		const userText = ctx.sessionManager?.getBranch ? latestUserText(ctx.sessionManager.getBranch()) : undefined;
+		if (userConsented(userText, refusal.refusal, refusal.sub)) {
+			ctx.ui.notify(`Git guard: git ${refusal.sub} allowed, the user asked for it`, "info");
+			return undefined;
+		}
+		const reason = message(refusal.refusal, refusal.sub);
 		ctx.ui.notify("Git guard refused a command", "warning");
 		return { block: true, reason };
 	});

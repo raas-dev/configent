@@ -180,13 +180,34 @@ install({
 	exec: async () => ({ stdout: "true", stderr: "", code: 0, killed: false }),
 } as never);
 
-const blocked = async (bash: string): Promise<boolean> => {
-	const result = (await onToolCall!(
-		{ type: "tool_call", toolCallId: "1", toolName: "bash", input: { command: bash } },
-		ctx,
-	)) as { block?: boolean } | undefined;
+const blockedThrough = async (context: unknown, bash: string): Promise<boolean> => {
+	const result = (await onToolCall!({ type: "tool_call", toolCallId: "1", toolName: "bash", input: { command: bash } }, context)) as
+		| { block?: boolean }
+		| undefined;
 	return result?.block === true;
 };
+const blocked = (bash: string): Promise<boolean> => blockedThrough(ctx, bash);
+
+// ------------------------------------------------- explicit user request
+
+/** `blocked()` with `user` as the latest user message on the branch. */
+const asked = async (user: string, bash: string): Promise<boolean> => {
+	const message = typeof user === "string" ? { role: "user", content: user } : user;
+	const consentCtx = { ...ctx, sessionManager: { getBranch: () => [{ type: "message", message }] } };
+	return blockedThrough(consentCtx, bash);
+};
+
+check("asked stash runs", await asked("please run git stash, then the tests", "git stash"), false);
+check("asked hard reset runs", await asked("just do git reset --hard HEAD~1", "git reset --hard HEAD~1"), false);
+check("asked checkout runs", await asked("use git checkout other-branch", "git checkout other-branch"), false);
+check("text-block message is read", await asked({ role: "user", content: [{ type: "text", text: "run git stash" }] }, "git stash"), false);
+check("unasked command still blocked", await asked("please run git stash, then the tests", "git reset --hard"), true);
+check("asked stash list is not consent", await asked("run git stash list", "git stash"), true);
+check("asked without --force is not consent", await asked("git checkout main is fine", "git checkout -f main"), true);
+check("forbidden stays blocked", await asked("don't run git stash here", "git stash"), true);
+check("mention is not consent", await asked("why is git stash blocked?", "git stash"), true);
+check("quoted request is not consent", await asked("> run git stash\nthat was the model, not me", "git stash"), true);
+check("no user message stays blocked", await blockedThrough({ ...ctx, sessionManager: { getBranch: () => [] } }, "git stash"), true);
 
 check("git status allowed", await blocked("git status"), false);
 check("git stash list allowed", await blocked("git stash list"), false);
