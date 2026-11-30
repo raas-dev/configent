@@ -76,8 +76,6 @@ if command -v omp >/dev/null; then
   omp plugin install chisle@chisle
   # https://github.com/backnotprop/plannotator
   omp plugin install @plannotator/pi-extension
-  # https://github.com/andrebrait/omp-hooks-plus
-  omp plugin install omp-hooks-plus
   # https://github.com/Baylar55/omp-undo-redo
   omp plugin install @baylarsadigov/omp-undo-redo
   # https://github.com/LoneExile/omp-superpowers
