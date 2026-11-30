@@ -71,16 +71,6 @@
       "installedAt": "2026-10-20T11:54:12.152Z",
       "updatedAt": "2026-10-20T11:54:12.152Z"
     },
-    "diagnosing-bugs": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "skillFolderHash": "5fdd6cc53385395441910b026c72d71768e993d4",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-10-20T12:04:04.487Z",
-      "updatedAt": "2026-10-20T12:04:04.487Z"
-    },
     "answer-me-with-html": {
       "source": "QingYunA/answer-me-with-html",
       "sourceType": "github",
