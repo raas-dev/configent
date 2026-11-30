@@ -99,6 +99,23 @@
           },
           "contextWindow": 1000000,
           "maxTokens": 524288
+        },
+        {
+          "id": "MiniMax-M3.1-Flash",
+          "name": "MiniMax M3.1 Flash",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.06,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 524288
         }
       ]
     }

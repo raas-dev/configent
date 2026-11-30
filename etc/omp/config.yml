@@ -238,20 +238,18 @@ modelPresets:
       task: zai/glm-5.4:low
       advisor: zai/glm-5.4:low
       web: web/exa
-    defaultThinkingLevel: low
   minimax:
     modelRoles:
-      default: minimax/MiniMax-M3
-      smol: minimax/MiniMax-M3
-      slow: minimax/MiniMax-M3
-      vision: minimax/MiniMax-M3
-      plan: minimax/MiniMax-M3
-      commit: minimax/MiniMax-M3
-      tiny: minimax/MiniMax-M3
-      designer: minimax/MiniMax-M3
-      task: minimax/MiniMax-M3
-      advisor: minimax/MiniMax-M3
+      default: minimax/MiniMax-M3.1-Flash
+      smol: minimax/MiniMax-M3.1-Flash
+      slow: minimax/MiniMax-M3.1-Flash
+      vision: minimax/MiniMax-M3.1-Flash
+      plan: minimax/MiniMax-M3.1-Flash
+      commit: minimax/MiniMax-M3.1-Flash
+      tiny: minimax/MiniMax-M3.1-Flash
+      designer: minimax/MiniMax-M3.1-Flash
+      task: minimax/MiniMax-M3.1-Flash
+      advisor: minimax/MiniMax-M3.1-Flash
       web: web/exa
-    defaultThinkingLevel: medium
 extensions:
   - ~/.local/share/mise/installs/npm-billion-context/latest/lib/node_modules/billion-context/dist/agent/omp-native.js
