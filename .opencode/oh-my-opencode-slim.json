@@ -9,11 +9,6 @@
   "disabled_tools": [],
   "disabled_skills": [],
   "autoUpdate": true,
-  "backgroundJobs": {
-    "maxSessionsPerAgent": 2,
-    "readContextMinLines": 10,
-    "readContextMaxFiles": 8
-  },
   "fallback": {
     "enabled": true,
     "maxRetries": 2
@@ -65,7 +60,6 @@
         "variant": "medium",
         "mcps": [
           "context7",
-          "exa",
           "gh_grep",
           "codebase-memory-mcp"
         ]
