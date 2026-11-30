@@ -109,31 +109,13 @@ ln -sfnv "$config_path/agents" "$HOME/.agents"
 ### plugins ####################################################################
 
 if command -v claude >/dev/null; then
+  # https://github.com/DeusData/codebase-memory-mcp
+  claude plugin marketplace add DeusData/codebase-memory-mcp
+  claude plugin install codebase-memory@codebase-memory
   # https://github.com/JayPokale/Chisle
   claude plugin marketplace add JayPokale/Chisle
   claude plugin install chisle@chisle
   # https://github.com/backnotprop/plannotator
   claude plugin marketplace add backnotprop/plannotator
   claude plugin install plannotator@plannotator
-fi
-
-### mcp servers ################################################################
-
-# user scope = ~/.claude.json (holds account details, mcpServers, per-project
-# trust states); add-json refuses existing names, so
-# remove first to keep re-runs idempotent
-# binaries resolved through mise "latest" symlinks so version bumps do not
-# strand the server on a removed install dir
-if command -v claude >/dev/null; then
-  if command -v mise >/dev/null 2>&1; then
-    cbm_dir=$(mise where github:DeusData/codebase-memory-mcp 2>/dev/null |
-      sed 's#\(.*/installs\)/.*$#\1#')
-
-    claude mcp remove -s user codebase-memory-mcp >/dev/null 2>&1
-    claude mcp add-json -s user codebase-memory-mcp "$(printf \
-      '{"type":"stdio","command":"%s/github-deus-data-codebase-memory-mcp/latest/codebase-memory-mcp","args":[]}' \
-      "$cbm_dir")"
-  else
-    echo "postinstall_claude-code: mise not found, skipped mcp servers" >&2
-  fi
 fi

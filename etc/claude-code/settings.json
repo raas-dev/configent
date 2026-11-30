@@ -70,7 +70,8 @@
   },
   "enabledPlugins": {
     "plannotator@plannotator": true,
-    "chisle@chisle": true
+    "chisle@chisle": true,
+    "codebase-memory@codebase-memory": true
   },
   "extraKnownMarketplaces": {
     "plannotator": {
@@ -83,6 +84,12 @@
       "source": {
         "source": "github",
         "repo": "JayPokale/Chisle"
+      }
+    },
+    "codebase-memory": {
+      "source": {
+        "source": "github",
+        "repo": "DeusData/codebase-memory-mcp"
       }
     }
   },
