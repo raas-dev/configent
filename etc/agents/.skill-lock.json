@@ -26,10 +26,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/browser-use/browser-harness.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "76f1459c4d259d3d7a29bc23eee307a2c4895391",
+      "skillFolderHash": "83bd7548823fd9fee65463014a79c35ff338ec3d",
       "installedAt": "2026-08-16T07:42:44.093Z",
-      "updatedAt": "2026-11-27T12:49:16.400Z",
-      "commit": "76f1459c4d259d3d7a29bc23eee307a2c4895391"
+      "updatedAt": "2026-11-30T08:31:13.207Z",
+      "commit": "83bd7548823fd9fee65463014a79c35ff338ec3d"
     },
     "intent-layer": {
       "source": "crafter-station/skills",
@@ -86,10 +86,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
       "skillPath": "skills/answer-me-with-html/SKILL.md",
-      "skillFolderHash": "e7a5de9709207c576585778ca4e430ff0b5d20a8",
+      "skillFolderHash": "bb9af91b14d9954c51d5f46f5a6f3de4ef0cbccb",
       "installedAt": "2026-11-03T21:15:14.662Z",
-      "updatedAt": "2026-11-24T10:25:44.723Z",
-      "commit": "4ad397361bcb59b0791b84783ed99ef91d4b2f07"
+      "updatedAt": "2026-11-30T08:31:13.298Z",
+      "commit": "9efd67cc7cafd1117079a8fba2fbaedfd5377336"
     },
     "open-code-review": {
       "source": "alibaba/open-code-review",
