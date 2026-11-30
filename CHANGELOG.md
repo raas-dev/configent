@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.254.2](https://github.com/raas-dev/configent/compare/1.254.1...1.254.2) (2026-11-30)
+
+### Fixes
+
+* **chisle:** patch base ui for status hide on omp 19.3+ ([2c18102](https://github.com/raas-dev/configent/commit/2c18102c92ee875e29a9e401b7fe5e683d09f0c4))
+* **claude-code:** switch codebase-memory to plugin install ([57c4f33](https://github.com/raas-dev/configent/commit/57c4f33d4cbca316cbffc99681340f0537ba9ae3))
+* **git-guard:** honour explicit user requests ([39157a1](https://github.com/raas-dev/configent/commit/39157a19db0a0df9ae7f11b3b70916c8aa6943fa))
+* **postinstall:** drop omp-hooks-plus plugin install ([a9672cb](https://github.com/raas-dev/configent/commit/a9672cbb31b0f27f30a04d36f7a276e37523a11f))
+* **tmux:** show IPv4 public ip in status bar ([c36311a](https://github.com/raas-dev/configent/commit/c36311ad5a344c1bd2e2cb0d6a59cafddf1914f5))
+
 ## [1.254.1](https://github.com/raas-dev/configent/compare/1.254.0...1.254.1) (2026-11-29)
 
 ### Fixes
