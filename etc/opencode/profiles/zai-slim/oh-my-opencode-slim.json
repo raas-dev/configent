@@ -41,7 +41,9 @@
         "variant": "medium",
         "skills": [],
         "mcps": [
-          "codebase-memory-mcp"
+          "codebase-memory-mcp",
+          "context7",
+          "gh_grep"
         ]
       },
       "oracle": {
@@ -52,15 +54,6 @@
           "systematic-debugging"
         ],
         "mcps": [
-          "codebase-memory-mcp"
-        ]
-      },
-      "librarian": {
-        "model": "zai-coding-plan/glm-5.3-flash",
-        "variant": "medium",
-        "mcps": [
-          "context7",
-          "gh_grep",
           "codebase-memory-mcp"
         ]
       },
