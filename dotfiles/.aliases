@@ -390,6 +390,9 @@ alias mcpjam='npx -y @mcpjam/inspector'
 # Upgrades your package.json dependencies to the latest version
 alias ncu='npx -y npm-check-updates'
 
+# A programmable tool and agent runtime for Pi
+alias pi-fabric='npx -y pi-fabric'
+
 # Project generator
 alias projen='npx -y projen'
 
