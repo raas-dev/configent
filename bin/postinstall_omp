@@ -78,8 +78,6 @@ if command -v omp >/dev/null; then
   omp plugin install @plannotator/pi-extension
   # https://github.com/Baylar55/omp-undo-redo
   omp plugin install @baylarsadigov/omp-undo-redo
-  # https://github.com/LoneExile/omp-superpowers
-  omp plugin install @loneexile/omp-superpowers
   # upgrade all installed plugins
   omp plugin upgrade
 fi
