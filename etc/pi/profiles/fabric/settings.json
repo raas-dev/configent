@@ -1,7 +1,7 @@
 {
-  "defaultModel": "glm-5.4",
-  "defaultProvider": "zai",
-  "defaultThinkingLevel": "minimal",
+  "defaultModel": "MiniMax-M3.1-Flash",
+  "defaultProvider": "minimax",
+  "defaultThinkingLevel": "medium",
   "packages": [
     "npm:pi-fabric",
     "npm:pi-queue-steer-factory"
