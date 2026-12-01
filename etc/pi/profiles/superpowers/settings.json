@@ -3,6 +3,7 @@
   "defaultProvider": "zai",
   "defaultThinkingLevel": "minimal",
   "packages": [
+    "npm:pi-subagents",
     "git:github.com/obra/superpowers",
     "npm:@plannotator/pi-extension"
   ]
