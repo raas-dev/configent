@@ -32,9 +32,8 @@ disabledProviders:
   - cursor
   - opencode
   - github
-  - claude
   - builtin-defaults
-  - omp-plugins
+  - claude
 theme:
   dark: dark-ayu
 task:
