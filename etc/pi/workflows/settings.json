@@ -1,3 +1,4 @@
 {
-  "keywordTriggerEnabled": true
+  "keywordTriggerEnabled": true,
+  "progressPanelMode": "detailed"
 }
