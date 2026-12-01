@@ -1,7 +1,7 @@
 {
   "defaultModel": "MiniMax-M3.1-Flash",
   "defaultProvider": "minimax",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "high",
   "packages": [
     "git:github.com/davebcn87/pi-autoresearch"
   ]
