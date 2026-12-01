@@ -1,0 +1,6 @@
+{
+  "executor": {
+    "kernel": "typescript"
+  },
+  "configVersion": 4
+}
