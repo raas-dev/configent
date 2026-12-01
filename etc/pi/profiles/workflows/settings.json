@@ -3,6 +3,7 @@
   "defaultProvider": "minimax",
   "defaultThinkingLevel": "medium",
   "packages": [
-    "npm:@quintinshaw/pi-dynamic-workflows"
+    "npm:@quintinshaw/pi-dynamic-workflows",
+    "npm:@plannotator/pi-extension"
   ]
 }
