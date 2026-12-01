@@ -4,36 +4,7 @@
   "network": {
     "allowLocalhost": true,
     "allowAllUnixSockets": true,
-    "allowedDomains": [
-      "registry.npmjs.org",
-      "registry.yarnpkg.com",
-      "npmjs.org",
-      "*.npmjs.org",
-      "pypi.org",
-      "*.pypi.org",
-      "files.pythonhosted.org",
-      "github.com",
-      "*.github.com",
-      "api.github.com",
-      "raw.githubusercontent.com",
-      "objects.githubusercontent.com",
-      "codeload.github.com",
-      "crates.io",
-      "static.crates.io",
-      "proxy.golang.org",
-      "sum.golang.org",
-      "repo.maven.apache.org",
-      "rubygems.org",
-      "api.nuget.org",
-      "deno.land",
-      "jsr.io",
-      "api.openai.com",
-      "huggingface.co",
-      "*.huggingface.co",
-      "cdn-lfs.huggingface.co",
-      "*.diffusion.studio",
-      "diffusion.studio"
-    ]
+    "allowedDomains": []
   },
   "filesystem": {
     "outsideProject": {
