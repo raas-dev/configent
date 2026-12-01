@@ -76,10 +76,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
       "skillPath": "skills/answer-me-with-html/SKILL.md",
-      "skillFolderHash": "bb9af91b14d9954c51d5f46f5a6f3de4ef0cbccb",
+      "skillFolderHash": "43afabbc7f574db1f0c6b1ee3a704f10e6d0bf29",
       "installedAt": "2026-11-03T21:15:14.662Z",
-      "updatedAt": "2026-11-30T08:31:13.298Z",
-      "commit": "9efd67cc7cafd1117079a8fba2fbaedfd5377336"
+      "updatedAt": "2026-12-01T20:53:09.674Z",
+      "commit": "20a2bf75f6f8017431e72e7b307614116a09dea4"
     },
     "open-code-review": {
       "source": "alibaba/open-code-review",
