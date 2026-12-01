@@ -19,45 +19,11 @@
       "~/.pi/agent/auth.json"
     ],
     "modelDenyRead": [],
-    "askRead": [
-      ".env",
-      ".env.*",
-      "*.pem",
-      "*.key",
-      "*.p12",
-      "*.pfx",
-      "*.keystore",
-      "*.ppk",
-      "id_rsa",
-      "id_rsa.*",
-      "id_ed25519",
-      "id_ed25519.*",
-      "id_ecdsa",
-      "id_ecdsa.*",
-      ".netrc",
-      ".npmrc",
-      ".pypirc",
-      ".gitconfig",
-      ".git-credentials",
-      "credentials",
-      "*.credentials",
-      "credentials.toml",
-      "hosts.yml",
-      "auth.json",
-      "mcp.json",
-      "mcp-auth.json",
-      "models-store.json",
-      "trust.json",
-      "audit.log",
-      "~/.pi/agent/sessions",
-      "~/.aws",
-      "~/.kube",
-      "~/.docker",
-      "~/.config/gcloud"
-    ],
+    "askRead": [],
     "allowWrite": [
       ".",
       "/tmp",
+      "/private/tmp",
       "~"
     ],
     "denyWrite": [
@@ -65,41 +31,13 @@
       "~/.gnupg",
       "~/.pi/agent/auth.json"
     ],
-    "askWrite": [
-      ".env",
-      ".env.*",
-      ".netrc",
-      ".npmrc",
-      ".pypirc",
-      ".git-credentials",
-      "credentials",
-      "credentials.toml",
-      "hosts.yml",
-      "auth.json",
-      "mcp.json",
-      "mcp-auth.json",
-      "models-store.json",
-      "trust.json",
-      "audit.log",
-      "~/.pi/agent/sessions",
-      "~/.bashrc",
-      "~/.zshrc",
-      "~/.profile",
-      "~/.bash_profile",
-      "~/.pi/agent/extensions",
-      "~/.pi/agent/extensions/**"
-    ]
+    "askWrite": []
   },
   "subagent": {
     "network": "allow"
   },
   "commands": {
-    "ask": [
-      "printenv",
-      "env",
-      "/proc/**/environ",
-      "/proc/*/mem"
-    ]
+    "ask": []
   },
   "overrides": {
     "allowRead": [],
