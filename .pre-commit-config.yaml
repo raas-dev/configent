@@ -21,6 +21,7 @@ repos:
       - id: end-of-file-fixer
         files: ^(?!etc/nvim/lazyvim\.json$|etc/claude-code/hooks/.*\.sha256$|etc/pi/settings\.json$).*
       - id: trailing-whitespace
+        files: ^(?!.*skills/).*$
       - id: check-json
         files: ^(?!.*skills/).*$
       - id: check-toml
