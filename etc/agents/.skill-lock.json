@@ -1,107 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "langfuse": {
-      "source": "langfuse/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/langfuse/skills.git",
-      "skillPath": "skills/langfuse/SKILL.md",
-      "skillFolderHash": "5fb5a3cd36f32cdf6a1fdbce035ec08bed469307",
-      "installedAt": "2026-08-16T07:36:25.754Z",
-      "updatedAt": "2026-11-26T17:29:38.275Z",
-      "commit": "d3b712390e7ac647575c5c898bd24c3bdb82c227"
-    },
-    "agent-browser": {
-      "source": "vercel-labs/agent-browser",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
-      "installedAt": "2026-08-16T07:42:18.831Z",
-      "updatedAt": "2026-11-22T09:23:11.016Z",
-      "commit": "d2dfc782ccdd79d25a9b4f0acced9321789cecb8"
-    },
-    "browser-harness": {
-      "source": "browser-use/browser-harness",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/browser-use/browser-harness.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "83bd7548823fd9fee65463014a79c35ff338ec3d",
-      "installedAt": "2026-08-16T07:42:44.093Z",
-      "updatedAt": "2026-11-30T08:31:13.207Z",
-      "commit": "83bd7548823fd9fee65463014a79c35ff338ec3d"
-    },
-    "intent-layer": {
-      "source": "crafter-station/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/crafter-station/skills.git",
-      "skillPath": "skills/intent-layer/SKILL.md",
-      "skillFolderHash": "45c317c4e911278ef056b75a74f05848199cf6b8",
-      "pluginName": "stable",
-      "installedAt": "2026-08-16T07:43:18.009Z",
-      "updatedAt": "2026-08-16T07:43:18.009Z"
-    },
-    "liteparse": {
-      "source": "run-llama/llamaparse-agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/run-llama/llamaparse-agent-skills.git",
-      "skillPath": "skills/liteparse/SKILL.md",
-      "skillFolderHash": "c8a6189b121b7333a84892d3f43e33dde0bc88cb",
-      "installedAt": "2026-08-16T07:43:20.027Z",
-      "updatedAt": "2026-08-16T07:43:20.027Z"
-    },
-    "humanizer": {
-      "source": "blader/humanizer",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/blader/humanizer.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "a32f24407364c74c812b43c15926d638bee1e072",
-      "pluginName": "humanizer",
-      "installedAt": "2026-09-03T12:03:03.607Z",
-      "updatedAt": "2026-11-22T09:23:13.041Z",
-      "commit": "a32f24407364c74c812b43c15926d638bee1e072"
-    },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-10-20T11:54:12.152Z",
-      "updatedAt": "2026-10-20T11:54:12.152Z"
-    },
-    "answer-me-with-html": {
-      "source": "QingYunA/answer-me-with-html",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
-      "skillPath": "skills/answer-me-with-html/SKILL.md",
-      "skillFolderHash": "43afabbc7f574db1f0c6b1ee3a704f10e6d0bf29",
-      "installedAt": "2026-11-03T21:15:14.662Z",
-      "updatedAt": "2026-12-01T20:53:09.674Z",
-      "commit": "20a2bf75f6f8017431e72e7b307614116a09dea4"
-    },
-    "open-code-review": {
-      "source": "alibaba/open-code-review",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
-      "commit": "de86a3b8461833376ede9c1ad03cf267d9056432",
-      "skillPath": "skills/open-code-review/SKILL.md",
-      "skillFolderHash": "9ffe15b469f68d670f7a5f6a03ab2342d333656a",
-      "installedAt": "2026-11-22T09:21:42.714Z",
-      "updatedAt": "2026-11-30T19:54:19.924Z"
-    },
-    "modern-web-guidance": {
-      "source": "GoogleChrome/modern-web-guidance",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
-      "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
-      "installedAt": "2026-11-29T08:39:59.144Z",
-      "updatedAt": "2026-11-30T19:54:21.189Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -120,5 +17,108 @@
     "pi",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "agent-browser": {
+      "commit": "d2dfc782ccdd79d25a9b4f0acced9321789cecb8",
+      "installedAt": "2026-08-16T07:42:18.831Z",
+      "skillFolderHash": "d75a393c9a371295c6d6be46c34938e76ef21184",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
+      "updatedAt": "2026-11-22T09:23:11.016Z"
+    },
+    "answer-me-with-html": {
+      "commit": "4b65906f31335fd6d55c8811681cd9bd5d53e857",
+      "installedAt": "2026-11-03T21:15:14.662Z",
+      "skillFolderHash": "f4c6eb4db1ab0774be68f0346c9d4e40f5bd3355",
+      "skillPath": "skills/answer-me-with-html/SKILL.md",
+      "source": "QingYunA/answer-me-with-html",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
+      "updatedAt": "2026-12-02T08:04:06.658Z"
+    },
+    "browser-harness": {
+      "commit": "83bd7548823fd9fee65463014a79c35ff338ec3d",
+      "installedAt": "2026-08-16T07:42:44.093Z",
+      "skillFolderHash": "83bd7548823fd9fee65463014a79c35ff338ec3d",
+      "skillPath": "SKILL.md",
+      "source": "browser-use/browser-harness",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/browser-use/browser-harness.git",
+      "updatedAt": "2026-11-30T08:31:13.207Z"
+    },
+    "grill-me": {
+      "installedAt": "2026-10-20T11:54:12.152Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-10-20T11:54:12.152Z"
+    },
+    "humanizer": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "installedAt": "2026-09-03T12:03:03.607Z",
+      "pluginName": "humanizer",
+      "skillFolderHash": "a32f24407364c74c812b43c15926d638bee1e072",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "updatedAt": "2026-11-22T09:23:13.041Z"
+    },
+    "intent-layer": {
+      "installedAt": "2026-08-16T07:43:18.009Z",
+      "pluginName": "stable",
+      "skillFolderHash": "45c317c4e911278ef056b75a74f05848199cf6b8",
+      "skillPath": "skills/intent-layer/SKILL.md",
+      "source": "crafter-station/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/crafter-station/skills.git",
+      "updatedAt": "2026-08-16T07:43:18.009Z"
+    },
+    "langfuse": {
+      "commit": "d3b712390e7ac647575c5c898bd24c3bdb82c227",
+      "installedAt": "2026-08-16T07:36:25.754Z",
+      "skillFolderHash": "5fb5a3cd36f32cdf6a1fdbce035ec08bed469307",
+      "skillPath": "skills/langfuse/SKILL.md",
+      "source": "langfuse/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/langfuse/skills.git",
+      "updatedAt": "2026-11-26T17:29:38.275Z"
+    },
+    "liteparse": {
+      "installedAt": "2026-08-16T07:43:20.027Z",
+      "skillFolderHash": "c8a6189b121b7333a84892d3f43e33dde0bc88cb",
+      "skillPath": "skills/liteparse/SKILL.md",
+      "source": "run-llama/llamaparse-agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/run-llama/llamaparse-agent-skills.git",
+      "updatedAt": "2026-08-16T07:43:20.027Z"
+    },
+    "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "installedAt": "2026-11-29T08:39:59.144Z",
+      "skillFolderHash": "c26284739d4cb94083277681a82e6a8dd8436ed6",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "updatedAt": "2026-11-30T19:54:21.189Z"
+    },
+    "open-code-review": {
+      "commit": "de86a3b8461833376ede9c1ad03cf267d9056432",
+      "installedAt": "2026-11-22T09:21:42.714Z",
+      "skillFolderHash": "9ffe15b469f68d670f7a5f6a03ab2342d333656a",
+      "skillPath": "skills/open-code-review/SKILL.md",
+      "source": "alibaba/open-code-review",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
+      "updatedAt": "2026-11-30T19:54:19.924Z"
+    }
+  },
+  "version": 3
 }
