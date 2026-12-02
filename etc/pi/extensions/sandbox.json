@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "mode": "advanced-secure",
+  "mode": "default",
   "network": {
     "allowLocalhost": true,
     "allowAllUnixSockets": true,
