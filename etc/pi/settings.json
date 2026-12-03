@@ -194,5 +194,8 @@
     "{\"source\":\"npm:pi-queue-steer-factory\",\"scope\":\"project\"}": "0.17.17",
     "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.2.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0"
-  }
+  },
+  "defaultTools": [
+    "+codemode"
+  ]
 }
