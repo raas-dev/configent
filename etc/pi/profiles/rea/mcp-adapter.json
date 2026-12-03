@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "minimax-vision": {
+      "command": "uvx",
+      "args": [
+        "minimax-coding-plan-mcp"
+      ],
+      "env": {
+        "MINIMAX_API_KEY": "${MINIMAX_API_KEY}",
+        "MINIMAX_API_HOST": "https://api.minimax.io"
+      },
+      "directTools": ["understand_image"]
+    },
+    "rea": {
+      "command": "npx",
+      "args": [
+        "rea-agents",
+        "mcp"
+      ],
+      "directTools": "search"
+    }
+  },
+  "settings": {
+    "toolPrefix": "none",
+    "disableProxyTool": false
+  }
+}
