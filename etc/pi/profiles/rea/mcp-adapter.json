@@ -18,12 +18,6 @@
         "mcp"
       ],
       "directTools": "search"
-    },
-    "cua-driver": {
-      "command": "cua-driver",
-      "args": [
-        "mcp"
-      ]
     }
   },
   "settings": {
