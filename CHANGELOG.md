@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.254.3](https://github.com/raas-dev/configent/compare/1.254.2...1.254.3) (2026-12-03)
+
+### Fixes
+
+* **mise:** pin azure-cli to Python 3.14 ([d7ab069](https://github.com/raas-dev/configent/commit/d7ab0695f224779805d24fc368ce511bbf5bbb6b))
+
 ## [1.254.2](https://github.com/raas-dev/configent/compare/1.254.1...1.254.2) (2026-11-30)
 
 ### Fixes
