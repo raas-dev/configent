@@ -18,10 +18,15 @@
         "mcp"
       ],
       "directTools": "search"
+    },
+    "cua-driver": {
+      "command": "cua-driver",
+      "args": [
+        "mcp"
+      ]
     }
   },
   "settings": {
-    "toolPrefix": "none",
-    "disableProxyTool": false
+    "toolPrefix": "none"
   }
 }
