@@ -283,7 +283,7 @@ command = "annotate.paste-archive"
 description = "paste annotations into the agent's prompt and archive them"
 
 [[keys.command]]
-key = "prefix+ctrl+s"
+key = "prefix+shift+s"
 type = "plugin_action"
 command = "annotate.send-archive"
 description = "send annotations to the agent and archive them"
