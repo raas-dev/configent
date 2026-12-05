@@ -2,17 +2,17 @@
   "activeProjectId": "path_L29wdC93b3Jrc3BhY2Uvb2NjYW0",
   "autoDeleteEnabled": true,
   "collapsedModelProviders": [],
-  "currentModelId": "MiniMax-M3.1-Flash",
+  "currentModelId": "MiniMax-M4",
   "currentProviderId": "minimax-coding-plan",
   "darkThemeId": "ayu-dark",
-  "defaultModel": "minimax-coding-plan/MiniMax-M3.1-Flash",
+  "defaultModel": "minimax-coding-plan/MiniMax-M4",
   "favoriteModels": [
     {
       "modelID": "glm-5.4",
       "providerID": "zai-coding-plan"
     },
     {
-      "modelID": "MiniMax-M3.1-Flash",
+      "modelID": "MiniMax-M4",
       "providerID": "minimax-coding-plan"
     },
     {
@@ -51,13 +51,13 @@
   "pinnedDirectories": [],
   "recentAgents": [],
   "recentEfforts": {
-    "minimax-coding-plan/MiniMax-M3.1-Flash": [
+    "minimax-coding-plan/MiniMax-M4": [
       "default"
     ]
   },
   "recentModels": [
     {
-      "modelID": "MiniMax-M3.1-Flash",
+      "modelID": "MiniMax-M4",
       "providerID": "minimax-coding-plan"
     },
     {

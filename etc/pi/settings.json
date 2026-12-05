@@ -4,7 +4,7 @@
   "compaction": {
     "enabled": true
   },
-  "defaultModel": "MiniMax-M3.1-Flash",
+  "defaultModel": "MiniMax-M4",
   "defaultProjectTrust": "always",
   "defaultProvider": "minimax",
   "defaultThinkingLevel": "medium",

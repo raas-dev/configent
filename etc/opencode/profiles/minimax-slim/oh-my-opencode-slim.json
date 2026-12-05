@@ -27,7 +27,7 @@
   "presets": {
     "minimax-plan": {
       "orchestrator": {
-        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+        "model": "minimax-coding-plan/MiniMax-M4",
         "variant": "medium",
         "skills": [
           "*"
@@ -37,7 +37,7 @@
         ]
       },
       "explorer": {
-        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+        "model": "minimax-coding-plan/MiniMax-M4",
         "variant": "medium",
         "skills": [],
         "mcps": [
@@ -47,7 +47,7 @@
         ]
       },
       "oracle": {
-        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+        "model": "minimax-coding-plan/MiniMax-M4",
         "variant": "medium",
         "skills": [
           "simplify",
@@ -58,7 +58,7 @@
         ]
       },
       "designer": {
-        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+        "model": "minimax-coding-plan/MiniMax-M4",
         "variant": "medium",
         "skills": [],
         "mcps": [
@@ -66,7 +66,7 @@
         ]
       },
       "fixer": {
-        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+        "model": "minimax-coding-plan/MiniMax-M4",
         "variant": "medium",
         "skills": [
           "test-driven-development",
@@ -77,7 +77,7 @@
         ]
       },
       "council": {
-        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+        "model": "minimax-coding-plan/MiniMax-M4",
         "variant": "medium",
         "skills": [],
         "mcps": [

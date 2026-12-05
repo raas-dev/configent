@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
+  "model": "minimax-coding-plan/MiniMax-M4",
   "mcp": {
     "minimax-vision": {
       "type": "local",
