@@ -37,7 +37,7 @@
         ]
       },
       "explorer": {
-        "model": "minimax-coding-plan/MiniMax-M4",
+        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
         "variant": "medium",
         "skills": [],
         "mcps": [
@@ -58,7 +58,7 @@
         ]
       },
       "designer": {
-        "model": "minimax-coding-plan/MiniMax-M4",
+        "model": "minimax-coding-plan/MiniMax-M3.1-Flash",
         "variant": "medium",
         "skills": [],
         "mcps": [

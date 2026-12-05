@@ -240,12 +240,12 @@ modelPresets:
   minimax:
     modelRoles:
       default: minimax/MiniMax-M4
-      smol: minimax/MiniMax-M4
+      smol: minimax/MiniMax-M3.1-Flash
       slow: minimax/MiniMax-M4
       vision: minimax/MiniMax-M4
       plan: minimax/MiniMax-M4
-      commit: minimax/MiniMax-M4
-      tiny: minimax/MiniMax-M4
+      commit: minimax/MiniMax-M3.1-Flash
+      tiny: minimax/MiniMax-M3.1-Flash
       designer: minimax/MiniMax-M4
       task: minimax/MiniMax-M4
       advisor: minimax/MiniMax-M4
