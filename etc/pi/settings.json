@@ -25,6 +25,7 @@
   "packages": [
     "npm:billion-context",
     "npm:chisle",
+    "npm:pi-compact-tools",
     "npm:pi-context-view",
     "npm:pi-image-view",
     "npm:pi-invisible-continue",
@@ -195,7 +196,8 @@
     "{\"source\":\"git:github.com/nicobailon/visual-explainer\",\"scope\":\"project\"}": "0.16.0",
     "{\"source\":\"npm:pi-queue-steer-factory\",\"scope\":\"project\"}": "0.17.17",
     "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.2.1",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0",
+    "{\"source\":\"npm:pi-compact-tools\",\"scope\":\"user\"}": "0.18.0"
   },
   "defaultTools": [
     "+codemode"
