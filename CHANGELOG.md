@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.254.4](https://github.com/raas-dev/configent/compare/1.254.3...1.254.4) (2026-12-05)
+
+### Fixes
+
+* **herdr:** move annotate send-archive key to shift+s ([7fd167e](https://github.com/raas-dev/configent/commit/7fd167e04bf93be503824cffd3624c196f8b162a))
+* **herdr:** update plugins during postinstall ([e20c571](https://github.com/raas-dev/configent/commit/e20c57124d5f0152bc9c2eb6d541014b1ee57e57))
+
 ## [1.254.3](https://github.com/raas-dev/configent/compare/1.254.2...1.254.3) (2026-12-03)
 
 ### Fixes
