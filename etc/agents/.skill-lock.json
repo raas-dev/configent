@@ -30,14 +30,14 @@
       "updatedAt": "2026-11-22T09:23:11.016Z"
     },
     "answer-me-with-html": {
-      "commit": "91bb64b17e570f5a23ee77ea1c0cf46b0b6c6800",
+      "commit": "dd02b7a5bdb11f8a4fdcb611b20f81f85fb15697",
       "installedAt": "2026-11-03T21:15:14.662Z",
-      "skillFolderHash": "6cf2c006aaa762de900813fe8920f75017a38e5f",
+      "skillFolderHash": "020eda7def0d3550aa0df095f63c03c22cf8a571",
       "skillPath": "skills/answer-me-with-html/SKILL.md",
       "source": "QingYunA/answer-me-with-html",
       "sourceType": "github",
       "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
-      "updatedAt": "2026-12-03T14:13:05.064Z"
+      "updatedAt": "2026-12-05T09:15:11.843Z"
     },
     "browser-harness": {
       "commit": "83bd7548823fd9fee65463014a79c35ff338ec3d",
@@ -81,14 +81,14 @@
       "updatedAt": "2026-08-16T07:43:18.009Z"
     },
     "langfuse": {
-      "commit": "d3b712390e7ac647575c5c898bd24c3bdb82c227",
+      "commit": "efefd931f34be4107f69350d258af7f88e9b07cd",
       "installedAt": "2026-08-16T07:36:25.754Z",
-      "skillFolderHash": "5fb5a3cd36f32cdf6a1fdbce035ec08bed469307",
+      "skillFolderHash": "57a2a63b3f329b56f8e3e0ef401fcda1290b6d21",
       "skillPath": "skills/langfuse/SKILL.md",
       "source": "langfuse/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/langfuse/skills.git",
-      "updatedAt": "2026-11-26T17:29:38.275Z"
+      "updatedAt": "2026-12-05T09:15:11.927Z"
     },
     "liteparse": {
       "installedAt": "2026-08-16T07:43:20.027Z",
