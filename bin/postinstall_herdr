@@ -75,5 +75,6 @@ if command -v herdr >/dev/null; then
   herdr plugin install devswha/ovis --yes
   herdr plugin install jeffarese/herdr-bar --yes
   herdr plugin install plannotator/herdr-annotate --yes
+  herdr plugin update --yes
   herdr server reload-config || true
 fi
