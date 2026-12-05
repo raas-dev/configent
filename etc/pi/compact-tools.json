@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nedleeds/pi-compact-tools/main/schemas/compact-tools.schema.json",
+  "style": "compact",
+  "mode": "normal",
+  "previewLines": 10,
+  "auto_compact": {
+    "read": true,
+    "write": true,
+    "edit": false,
+    "bash": true
+  },
+  "custom_tools": {
+    "enabled": true,
+    "auto_compact": true,
+    "exclude": []
+  }
+}
