@@ -14,6 +14,10 @@
     {
       "modelID": "MiniMax-M3.1-Flash",
       "providerID": "minimax-coding-plan"
+    },
+    {
+      "modelID": "MiniMax-M4",
+      "providerID": "minimax-coding-plan"
     }
   ],
   "hiddenModels": [],

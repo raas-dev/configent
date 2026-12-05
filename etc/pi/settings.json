@@ -15,7 +15,9 @@
     "occam/zai/glm-5.4*",
     "occam/zai/glm-5.3*",
     "minimax/MiniMax-M3*",
-    "occam/minimax/MiniMax-M3*"
+    "minimax/MiniMax-M4*",
+    "occam/minimax/MiniMax-M3*",
+    "occam/minimax/MiniMax-M4*"
   ],
   "enableInstallTelemetry": false,
   "hideThinkingBlock": true,
