@@ -35,5 +35,11 @@
         "baseURL": "http://127.0.0.1:18790/bili/https://api.anthropic.com"
       }
     }
+  },
+  "provider": {
+    // Detected zai authentication; opencode-quota added this global provider declaration.
+    "zai": {},
+    // Detected minimax-coding-plan authentication; opencode-quota added this global provider declaration.
+    "minimax-coding-plan": {}
   }
 }
