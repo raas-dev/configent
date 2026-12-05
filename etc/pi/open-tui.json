@@ -1,11 +1,14 @@
 {
   "enabled": true,
+  "header": true,
   "inlineFooter": false,
+  "copyButtons": true,
   "settingsLanguage": "en",
   "cursorStyle": "bar",
   "icons": {
-    "mode": "ascii"
+    "mode": "nerd"
   },
+  "footerCwdFormat": "auto",
   "footerSegments": {
     "cwd": true,
     "hostname": true,
@@ -15,9 +18,11 @@
     "gitCommit": true,
     "runtime": false,
     "context": true,
+    "contextBar": true,
     "tokens": true,
     "cost": false,
     "liveTps": false,
+    "extensionSegments": false,
     "extensionStatuses": true,
     "capitalizeProviderName": false,
     "nerdIconSpacing": true
@@ -33,6 +38,11 @@
   },
   "thinkingPeek": {
     "lines": 0
+  },
+  "toolView": {
+    "mode": "compact",
+    "extensionTools": true,
+    "exclude": []
   },
   "fullscreen": {
     "wheelScrollLines": 3

@@ -25,7 +25,6 @@
   "packages": [
     "npm:billion-context",
     "npm:chisle",
-    "npm:pi-compact-tools",
     "npm:pi-context-view",
     "npm:pi-image-view",
     "npm:pi-invisible-continue",
@@ -184,7 +183,6 @@
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
     "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.9",
     "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.3",
-    "{\"source\":\"npm:pi-tool-compact-display\",\"scope\":\"user\"}": "0.5.2",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@hk_net/pi-usage-bars\",\"scope\":\"user\"}": "0.8.0",
     "{\"source\":\"npm:@monotykamary/pi-supervisor\",\"scope\":\"user\"}": "0.5.27",
@@ -196,8 +194,7 @@
     "{\"source\":\"git:github.com/nicobailon/visual-explainer\",\"scope\":\"project\"}": "0.16.0",
     "{\"source\":\"npm:pi-queue-steer-factory\",\"scope\":\"project\"}": "0.17.17",
     "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.2.1",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0",
-    "{\"source\":\"npm:pi-compact-tools\",\"scope\":\"user\"}": "0.18.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0"
   },
   "defaultTools": [
     "+codemode"
