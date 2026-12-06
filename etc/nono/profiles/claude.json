@@ -11,6 +11,7 @@
         "when": "linux"
       },
       "$WORKDIR",
+      "$HOME/.config/configent",
       "$HOME/.config/configent/claude-code",
       "$HOME/.local/share/billion-context",
       "$HOME/.local/state/billion-context"

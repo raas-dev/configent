@@ -14,7 +14,11 @@
       "$WORKDIR",
       "$HOME/.local/share/opencode-goal-plugin",
       "$HOME/.local/share/uv/tools",
-      "$HOME/.local/state",
+      {
+        "path": "$HOME/.local/state",
+        "when": "macos"
+      },
+      "$HOME/.config/configent",
       "$HOME/.config/configent/opencode",
       "$HOME/.zai"
     ],

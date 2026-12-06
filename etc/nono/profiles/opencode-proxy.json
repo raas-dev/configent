@@ -6,7 +6,7 @@
   "extends": "opencode",
   "network": {
     "open_port": [
-      0
+      4096
     ],
     "credentials": [
       "github",

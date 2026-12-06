@@ -13,6 +13,7 @@
       "$WORKDIR",
       "$HOME/.pi-lens",
       "$HOME/.npm",
+      "$HOME/.config/configent",
       "$HOME/.config/configent/pi",
       "$HOME/.local/share/uv",
       "$HOME/.local/share/billion-context",
