@@ -14,7 +14,9 @@
       "$HOME/.pi-lens",
       "$HOME/.npm",
       "$HOME/.config/configent/pi",
-      "$HOME/.local/share/uv"
+      "$HOME/.local/share/uv",
+      "$HOME/.local/share/billion-context",
+      "$HOME/.local/state/billion-context"
     ],
     "read": [
       "$HOME/.local/share/mise",
@@ -24,7 +26,10 @@
       "$HOME/.config/gh",
       "$HOME/.bun",
       "$HOME/Library/Application Support/Code",
-      "$HOME/Applications"
+      "$HOME/Applications",
+      "$HOME/.config/billion-context",
+      "$HOME/.config/chisle",
+      "$HOME/.plannotator"
     ],
     "read_file": [
       "$HOME/.zshrc",

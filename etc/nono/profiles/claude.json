@@ -11,7 +11,9 @@
         "when": "linux"
       },
       "$WORKDIR",
-      "$HOME/.config/configent/claude-code"
+      "$HOME/.config/configent/claude-code",
+      "$HOME/.local/share/billion-context",
+      "$HOME/.local/state/billion-context"
     ],
     "read": [
       "$HOME/.agents",
@@ -29,7 +31,10 @@
       {
         "path": "$HOME/Library/Application Support/BraveSoftware/Brave-Browser",
         "when": "macos"
-      }
+      },
+      "$HOME/.config/billion-context",
+      "$HOME/.config/chisle",
+      "$HOME/.plannotator"
     ],
     "allow_file": [
       "$HOME/.config/ccstatusline/settings.json"
@@ -96,6 +101,9 @@
       "CONTEXT7_API_KEY",
       "EXA_API_KEY"
     ]
+  },
+  "env_credentials": {
+    "env://ANTHROPIC_API_KEY": "ANTHROPIC_API_KEY"
   },
   "unsafe_macos_seatbelt_rules": [
     "(allow user-preference-read)"
