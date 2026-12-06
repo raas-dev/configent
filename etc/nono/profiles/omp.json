@@ -27,7 +27,11 @@
       "$HOME/.profile"
     ],
     "suppress_save_prompt": [
-      "$HOME"
+      "$HOME",
+      {
+        "path": "/Users",
+        "when": "macos"
+      }
     ],
     "bypass_protection": [
       "$HOME/.zshrc",

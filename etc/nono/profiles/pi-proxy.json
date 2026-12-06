@@ -5,7 +5,11 @@
   },
   "extends": "pi",
   "network": {
-    "open_port": [7172, 8787, 19876],
+    "open_port": [
+      7172,
+      8787,
+      19876
+    ],
     "credentials": [
       "github",
       "context7",
@@ -42,5 +46,12 @@
         "credential_format": "Bearer {}"
       }
     }
-  }
+  },
+  "unsafe_macos_seatbelt_rules": [
+    "(allow user-preference-read)",
+    "(allow system-socket (socket-domain 32) (socket-type 2) (socket-protocol 2))",
+    "(allow process-exec (subpath \"${HOME}/.local/share/mise\"))",
+    "(allow process-exec* (subpath \"${HOME}/.local/share/mise\"))",
+    "(allow network-outbound)"
+  ]
 }

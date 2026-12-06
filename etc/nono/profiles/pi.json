@@ -31,10 +31,18 @@
       "$HOME/.zprofile",
       "$HOME/.bashrc",
       "$HOME/.bash_profile",
-      "$HOME/.profile"
+      "$HOME/.profile",
+      {
+        "path": "$HOME/.CFUserTextEncoding",
+        "when": "macos"
+      }
     ],
     "suppress_save_prompt": [
-      "$HOME"
+      "$HOME",
+      {
+        "path": "/Users",
+        "when": "macos"
+      }
     ],
     "bypass_protection": [
       "$HOME/.zshrc",
@@ -72,5 +80,11 @@
       "MINIMAX_API_KEY",
       "MINIMAX_API_HOST"
     ]
-  }
+  },
+  "unsafe_macos_seatbelt_rules": [
+    "(allow user-preference-read)",
+    "(allow system-socket (socket-domain 32) (socket-type 2) (socket-protocol 2))",
+    "(allow process-exec (subpath \"${HOME}/.local/share/mise\"))",
+    "(allow process-exec* (subpath \"${HOME}/.local/share/mise\"))"
+  ]
 }
