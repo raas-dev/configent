@@ -44,5 +44,8 @@
         "credential_format": "Bearer {}"
       }
     }
+  },
+  "linux": {
+    "sandbox_policy": "external"
   }
 }
