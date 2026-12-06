@@ -277,91 +277,102 @@ finalize_commit_message() {
     }'
 }
 
-if [ -z "$commit_message" ]; then
-  omp_stderr=$(mktemp) || exit 1
-  trap 'rm -f "$diff_file" "$omp_stderr"' EXIT INT TERM
+while :; do
+  if [ -z "$commit_message" ]; then
+    omp_stderr=$(mktemp) || exit 1
+    trap 'rm -f "$diff_file" "$omp_stderr"' EXIT INT TERM
 
-  omp_status=0
-  _prompt="/skill:caveman-commit
+    omp_status=0
+    _prompt="/skill:caveman-commit
 
 $(build_omp_prompt)"
-  raw="$(omp \
-    --allow-home \
-    --no-extensions \
-    --no-rules \
-    --no-session \
-    --no-title \
-    --model "$OMP_MODEL" \
-    --print \
-    "$_prompt" \
-    2>"$omp_stderr")" || omp_status=$?
+    raw="$(omp \
+      --allow-home \
+      --no-extensions \
+      --no-rules \
+      --no-session \
+      --no-title \
+      --model "$OMP_MODEL" \
+      --print \
+      "$_prompt" \
+      2>"$omp_stderr")" || omp_status=$?
 
-  if [ "$omp_status" -ne 0 ]; then
-    use_heuristic=0
-    if [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != 0 ] && [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != no ] &&
-      [ -s "$omp_stderr" ] && grep -qiE 'context window|input exceeds' "$omp_stderr"; then
-      use_heuristic=1
+    if [ "$omp_status" -ne 0 ]; then
+      use_heuristic=0
+      if [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != 0 ] && [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != no ] &&
+        [ -s "$omp_stderr" ] && grep -qiE 'context window|input exceeds' "$omp_stderr"; then
+        use_heuristic=1
+      fi
+      if [ "$use_heuristic" -eq 1 ]; then
+        printf "%somp failed (exit %s) — likely input size; using heuristic commit message.%s\n" \
+          "$yellow" "$omp_status" "$normal"
+        commit_message="$(heuristic_commit_message)"
+      else
+        printf "%sError: omp failed (exit %s).\n" "$red" "$omp_status"
+        [ -s "$omp_stderr" ] && printf "%s%s\n" "$yellow" "$(cat "$omp_stderr")"
+        rm -f "$omp_stderr"
+        trap 'rm -f "$diff_file"' EXIT INT TERM
+        exit 1
+      fi
     fi
-    if [ "$use_heuristic" -eq 1 ]; then
-      printf "%somp failed (exit %s) — likely input size; using heuristic commit message.%s\n" \
-        "$yellow" "$omp_status" "$normal"
-      commit_message="$(heuristic_commit_message)"
-    else
-      printf "%sError: omp failed (exit %s).\n" "$red" "$omp_status"
-      [ -s "$omp_stderr" ] && printf "%s%s\n" "$yellow" "$(cat "$omp_stderr")"
-      rm -f "$omp_stderr"
-      trap 'rm -f "$diff_file"' EXIT INT TERM
-      exit 1
+
+    if [ -z "$commit_message" ]; then
+      commit_message="$(printf '%s\n' "$raw" | finalize_commit_message)"
     fi
+  fi
+
+  if [ -z "$commit_message" ] && [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != 0 ] &&
+    [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != no ]; then
+    printf "%sNo usable model commit line; using heuristic message from git --shortstat.%s\n" "$yellow" "$normal"
+    commit_message="$(heuristic_commit_message)"
   fi
 
   if [ -z "$commit_message" ]; then
-    commit_message="$(printf '%s\n' "$raw" | finalize_commit_message)"
+    printf "%sError: Generated commit message is empty.%s No conventional subject line (type(scope)?: summary) after noise strip.\n" \
+      "$red" "$normal"
+    if [ -n "${raw:-}" ]; then
+      printf "%sModel stdout (for debugging):%s\n" "$yellow" "$normal"
+      printf "%s\n" "$raw"
+    elif [ -n "${omp_stderr:-}" ] && [ -s "$omp_stderr" ]; then
+      printf "%somp stderr (stdout was empty):%s\n" "$yellow" "$normal"
+      head -40 "$omp_stderr" 2>/dev/null || true
+      printf "%s\n" "$normal"
+    fi
+    [ -n "${omp_stderr:-}" ] && rm -f "$omp_stderr"
+    trap 'rm -f "$diff_file"' EXIT INT TERM
+    exit 1
   fi
-fi
 
-if [ -z "$commit_message" ] && [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != 0 ] &&
-  [ "${AI_COMMIT_HEURISTIC_FALLBACK:-1}" != no ]; then
-  printf "%sNo usable model commit line; using heuristic message from git --shortstat.%s\n" "$yellow" "$normal"
-  commit_message="$(heuristic_commit_message)"
-fi
-
-if [ -z "$commit_message" ]; then
-  printf "%sError: Generated commit message is empty.%s No conventional subject line (type(scope)?: summary) after noise strip.\n" \
-    "$red" "$normal"
-  if [ -n "${raw:-}" ]; then
-    printf "%sModel stdout (for debugging):%s\n" "$yellow" "$normal"
-    printf "%s\n" "$raw"
-  elif [ -n "${omp_stderr:-}" ] && [ -s "$omp_stderr" ]; then
-    printf "%somp stderr (stdout was empty):%s\n" "$yellow" "$normal"
-    head -40 "$omp_stderr" 2>/dev/null || true
-    printf "%s\n" "$normal"
+  if [ -n "${omp_stderr:-}" ]; then
+    rm -f "$omp_stderr"
+    trap 'rm -f "$diff_file"' EXIT INT TERM
   fi
-  [ -n "${omp_stderr:-}" ] && rm -f "$omp_stderr"
-  trap 'rm -f "$diff_file"' EXIT INT TERM
-  exit 1
-fi
 
-if [ -n "${omp_stderr:-}" ]; then
-  rm -f "$omp_stderr"
-  trap 'rm -f "$diff_file"' EXIT INT TERM
-fi
+  if [ -z "$choice" ]; then
+    printf "%s%s%s\n" "$normal" "$commit_message" "$normal"
+  fi
 
-if [ -z "$choice" ]; then
-  printf "%s%s%s\n" "$normal" "$commit_message" "$normal"
-fi
+  if [ -z "$NONINTERACTIVE" ] && [ -z "$choice" ]; then
+    printf "\n%sCommit (y), edit (e), new (n), quit (q) %s> " "${bold}${cyan}" "$normal"
+    trap 'printf "\n"; exit 130' INT
+    read -r choice || {
+      printf "\n"
+      exit 130
+    }
+    trap - INT
+  elif [ -n "$NONINTERACTIVE" ]; then
+    choice=y
+  fi
 
-if [ -z "$NONINTERACTIVE" ] && [ -z "$choice" ]; then
-  printf "\n%sCommit (y), edit (e), quit (q) %s> " "${bold}${cyan}" "$normal"
-  trap 'printf "\n"; exit 130' INT
-  read -r choice || {
-    printf "\n"
-    exit 130
-  }
-  trap - INT
-elif [ -n "$NONINTERACTIVE" ]; then
-  choice=y
-fi
+  case "$choice" in
+  [nN])
+    commit_message=""
+    choice=""
+    continue
+    ;;
+  esac
+  break
+done
 
 case "$choice" in
 [yY])
