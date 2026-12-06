@@ -551,7 +551,7 @@ Output (from the run on 2026-11-18, 23:56 UTC):
 python 3.12 | isEol False | eolFrom 2028-10-31 | isMaintained True | latest 3.12.16 2026-10-25
 node latest -> 26 (LTS) | LTS True | latest 26.13.1 2026-11-11 | eolFrom 2029-04-30
 node (no -L) -> HTTP 301 text/plain Location https://endoflife.date/api/v1/products/nodejs/
-HTTP/2 200
+HTTP/2 200 
 access-control-allow-origin: *
 cache-control: public,max-age=0,must-revalidate
 content-type: application/json

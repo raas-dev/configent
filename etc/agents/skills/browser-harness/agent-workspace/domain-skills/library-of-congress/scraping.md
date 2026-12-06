@@ -425,11 +425,11 @@ robots.txt HTTP 200, Crawl-Delay for '*': 5
 'erie canal' on loc.gov, 2026-11-20 00:15 UTC, 5 items per format, 6.5 s between requests
   photos: 270 online images, 1 page(s) read
   maps: 22 online images, 1 page(s) read
-  photos 2017821363 1941 Oct               Erie Canal, New York                     rights: No known restrictions. For information, see
+  photos 2017821363 1941 Oct               Erie Canal, New York                     rights: No known restrictions. For information, see 
   photos 2016794880 [between 1900 and 1906 Erie Canal, Rochester, N.Y.              rights: No known restrictions on publication.
   photos 2016813914 [between 1900 and 1910 Erie Canal, Tonawanda, N.Y.              rights: No known restrictions on publication.
   photos 2016797468 [between 1880 and 1897 Erie Canal at Little Falls               rights: No known restrictions on publication.
-  photos 2017821365 1941 Oct               Erie Canal lock, New York                rights: No known restrictions. For information, see
+  photos 2017821365 1941 Oct               Erie Canal lock, New York                rights: No known restrictions. For information, see 
   maps   gm70004800 1862                   Map shewing the several routes proposed  rights: The content of the Library of Congress Geogr
   maps   98688674   1847                   Map of the proposed Great Western and La rights: The content of the Library of Congress Geogr
   maps   98688769   1852                   Map representing the route of the Philad rights: The content of the Library of Congress Geogr
@@ -507,7 +507,7 @@ maps chesapeake bay: 107 online images
   https://www.loc.gov/item/94683953/ | None | Chesapeake Bay wetlands : take pride in Chesapeake Bay
   https://www.loc.gov/item/2017588252/ | 1862 | Chesapeake Bay
   https://www.loc.gov/item/88690563/ | 1987 | Chesapeake Bay program, monitoring vital signs of the bay
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 access-control-allow-origin: *
 x-nearside-cache: MISS
@@ -517,7 +517,7 @@ server: cloudflare
 item: Erie Canal, New York | 1941 Oct. | rights_advisory: No known restrictions. For information, see U.S. Farm Security Administration/Office of War Information Black & White Photographs https://www.loc.gov/rr/print/res/071_fsab.html
   biggest image: https://tile.loc.gov/storage-services/service/pnp/fsa/8c33000/8c33500/8c33505v.jpg
 unknown item -> HTTP 404 application/json exception: not found
-no fo=json -> HTTP 403 text/html; charset=UTF-8 <title>Just a moment...</title>
+no fo=json -> HTTP 403 text/html; charset=UTF-8 <title>Just a moment...</title> 
 ```
 
 ## Fields

@@ -557,7 +557,7 @@ NFL 2026 week 9: top 25 adds, last 24 h, all Sleeper leagues
   7 Gardner Minshew II QB ARI            555,780              free agent
   8 Houston Texans DEF HOU               525,450              on tobrepeels
   9 Malik Willis QB MIA                  479,297              free agent
- 10 New Orleans Saints DEF NO            457,120              on PA champ. 💩
+ 10 New Orleans Saints DEF NO            457,120              on PA champ. 💩 
  11 Tyler Bass K BUF                     396,180              free agent
  12 Cairo Santos K CHI                   388,150              free agent
  13 Joe Milton QB PHI                    352,316              free agent

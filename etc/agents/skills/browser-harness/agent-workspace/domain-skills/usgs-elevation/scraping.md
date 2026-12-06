@@ -277,7 +277,7 @@ https://apps.nationalmap.gov/robots.txt HTTP 403: 'This XML file does not appear
 https://nationalmap.gov/robots.txt HTTP 200: '# As a condition of accessing this website, you agree to abide by the following # content '
    33 User-agent lines; '*' -> ['Content-Signal: search=yes,ai-train=no,use=reference'] + 'Allow: /'; disallowed named agents include ['Bytespider', 'CCBot', 'ClaudeBot', 'Google-Extended', 'GPTBot', 'anthropic-ai']; not named: ['ChatGPT-User', 'OAI-SearchBot', 'Claude-User', 'PerplexityBot']
 
-EPQS page HTTP 200: The Elevation Point Query Service returns the elevation in international feet or meters for a specific latitude/longitude (NAD 1983) point from the USGS Elevation Service hosted at the NGTOC. Input parameters: x (longitude), y (latitude), units (Feet, Meters), output (XML, JSON). Latitude and longitude must be specified in decimal degrees with southern latitudes and western longitudes represented
+EPQS page HTTP 200: The Elevation Point Query Service returns the elevation in international feet or meters for a specific latitude/longitude (NAD 1983) point from the USGS Elevation Service hosted at the NGTOC. Input parameters: x (longitude), y (latitude), units (Feet, Meters), output (XML, JSON). Latitude and longitude must be specified in decimal degrees with southern latitudes and western longitudes represented 
 links: [['API Documentation', 'https://epqs.nationalmap.gov/v1/docs'], ['Bulk Point Query', 'https://apps.nationalmap.gov/bulkpqs/'], ['Legal', 'https://www.usgs.gov/policies-and-notices']]
 
 /v1/docs HTTP 200: documented default units = Feet; formats [('json', 'xml')]
@@ -498,7 +498,7 @@ Output (from the run on 2026-11-18, 00:46 UTC):
 
 ```text
 5,275.99 ft = 1,608.12 m, resolution 1 acquired 2/6/2021
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 access-control-allow-origin: *
 x-cache: Miss from cloudfront

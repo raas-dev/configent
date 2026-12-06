@@ -125,14 +125,14 @@ Output observed on 2026-11-04 UTC:
 ```text
 420 chains; top 10 by TVL:
  1. Ethereum         $  43.76B  ETH
- 2. Base             $   5.94B
+ 2. Base             $   5.94B  
  3. Solana           $   5.41B  SOL
  4. BSC              $   5.15B  BNB
  5. Tron             $   5.01B  TRX
  6. Bitcoin          $   4.10B  BTC
  7. Hyperliquid L1   $   2.58B  HYPE
  8. Arbitrum         $   1.45B  ARB
- 9. Robinhood Chain  $   1.08B
+ 9. Robinhood Chain  $   1.08B  
 10. Monad            $   0.91B  MON
 
 8843 protocols (all categories except CEX); top 10 by TVL:

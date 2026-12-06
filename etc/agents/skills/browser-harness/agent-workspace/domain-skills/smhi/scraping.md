@@ -797,7 +797,7 @@ grid point [12.984395, 55.614259] created 2026-11-21T23:34:15Z
   2026-11-22T03:00:00Z 3.2 C 7.2 m/s gust 11.0 0.0 mm
   2026-11-22T04:00:00Z 3.0 C 7.5 m/s gust 11.5 0.0 mm
   2026-11-22T05:00:00Z 2.9 C 7.9 m/s gust 12.2 0.0 mm
-HTTP/2 200
+HTTP/2 200 
 expires: Sun, 22 Nov 2026 00:36:16 GMT
 cache-control: max-age=3600,public
 content-type: application/json

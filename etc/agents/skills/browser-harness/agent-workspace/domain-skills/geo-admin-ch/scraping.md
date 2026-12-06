@@ -590,13 +590,13 @@ Rue du Mont-Blanc 18 1201 Genève | lat 46.20835 lon 6.14543 | E 2500195.0 N 111
 "1114.8";"504.8";"2600520.5";"1198410.5"
 "2229.5";"628.5";"2600618.0";"1197300.0"
 -- api/SearchServer?searchText=Bern&type=locations&limit=1
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 access-control-allow-origin: *
 cache-control: public, max-age=600
 x-cache: Hit from cloudfront
 -- height?easting=2600423&northing=1199521&sr=2056
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 access-control-allow-origin: *
 cache-control: public, max-age=86400

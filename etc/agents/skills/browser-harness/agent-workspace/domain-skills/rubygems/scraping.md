@@ -604,13 +604,13 @@ homepage https://sidekiq.org | source https://github.com/sidekiq/sidekiq | chang
 dependents 716 | first 3 ['sidekiq-reliable-fetch', 'inst_data_shipper', 'sidekiq-middleware']
 dependents?only=runtime 592 | first 3 ['sidekiq-middleware', 'catena', 'karafka-sidekiq-backend']
 search page 1: 30 hits
-  background_jobs 0.2.1 12128 ['MIT']
+  background_jobs 0.2.1 12128 ['MIT'] 
   thecore_background_jobs 3.0.11 47853 [] https://github.com/gabrieletassoni/thecore_background_jobs
-  ctt-background-jobs 0.8.1 8548 ['MIT']
+  ctt-background-jobs 0.8.1 8548 ['MIT'] 
   job-iteration 1.18.1 11729410 ['MIT'] https://github.com/shopify/job-iteration
 versions/nokogiri.json gzip -> HTTP 200, 128929 bytes
 same with If-None-Match -> HTTP 304, 0 bytes
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json; charset=utf-8
 access-control-allow-origin: *
 access-control-allow-methods: GET

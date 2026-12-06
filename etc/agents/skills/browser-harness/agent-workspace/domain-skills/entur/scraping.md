@@ -437,7 +437,7 @@ GraphQL typo (field 'nam')           HTTP 200 application/json: {"errors":[{"mes
 unknown stop id                      HTTP 200 application/json: {"data":{"stopPlace":null}}
 stop id without NSR prefix           HTTP 200 application/json: {"data":{"stopPlace":null}}
 337 (the docs' Nationaltheatret id)  HTTP 200 application/json: {"data":{"a":{"id":"NSR:StopPlace:337","name":"Oslo S","parent":{"id":"NSR:StopPlace:59872","name":"Oslo S"}},"b":{"id":"NSR:StopPlace:58404","name":"
-geocoder v3, focus lat without lon   HTTP 400 application/problem+json: {"status":400,"title":"Bad Request","detail":"Invalid parameters. Focus parameters (lat, lon, radius, weight) form a bundle: lat and lon must both be
+geocoder v3, focus lat without lon   HTTP 400 application/problem+json: {"status":400,"title":"Bad Request","detail":"Invalid parameters. Focus parameters (lat, lon, radius, weight) form a bundle: lat and lon must both be 
 geocoder v3, empty q, no filter      HTTP 200 application/json: {"type":"FeatureCollection","features":[],"metadata":{"query":{"text":"","limit":10,"lang":"no"},"resultCount":0,"timestamp":"2026-11-22T00:25:50.2659
 geocoder v1 (deprecated 12.06.2026)  HTTP 200 application/json: {"geocoding":{"version":"0.2","attribution":"http://pelias.mapzen.com/v1/attribution","engine":{"name":"Photon","author":"Komoot","version":"1.2.0"},"
 geocoder headers visible to fetch(): ['cache-control', 'content-type', 'expires', 'pragma']
@@ -728,15 +728,15 @@ Output (from the run on 2026-11-22, 00:27 UTC):
 NSR:StopPlace:59983 | Bergen stasjon, Bergen | parent | [5.333511, 60.390434]
 NSR:StopPlace:398 | Arna stasjon, Bergen | standalone | [5.46609, 60.420097]
 NSR:StopPlace:59169 | Garnes stasjon, Bergen | standalone | [5.470124, 60.446715]
-2026-11-22T01:57:00+01:00 rail L4 Arna platform 1 aimed 01:57 realtime
-2026-11-22T02:27:00+01:00 rail L4 Arna platform 1 aimed 02:27 realtime
-2026-11-22T05:42:00+01:00 rail L4 Arna platform 1 aimed 05:42 realtime
-2026-11-22T07:04:00+01:00 rail R40 Voss platform 2 aimed 07:04 realtime
-2026-11-22T07:27:00+01:00 rail L4 Arna platform 1 aimed 07:27 realtime
+2026-11-22T01:57:00+01:00 rail L4 Arna platform 1 aimed 01:57 realtime 
+2026-11-22T02:27:00+01:00 rail L4 Arna platform 1 aimed 02:27 realtime 
+2026-11-22T05:42:00+01:00 rail L4 Arna platform 1 aimed 05:42 realtime 
+2026-11-22T07:04:00+01:00 rail R40 Voss platform 2 aimed 07:04 realtime 
+2026-11-22T07:27:00+01:00 rail L4 Arna platform 1 aimed 07:27 realtime 
 routingErrors []
 2026-11-23T08:00:00+01:00 -> 2026-11-23T11:04:00+01:00 184 min | rail FLY1 Oslo S-Oslo lufthavn stasjon > air  Oslo lufthavn-Trondheim lufthavn > bus FB73 Trondheim lufthavn-Gildheim > bus 70 Gildheim-Trondheim S
 2026-11-23T08:00:00+01:00 -> 2026-11-23T11:08:00+01:00 188 min | rail FLY1 Oslo S-Oslo lufthavn stasjon > air  Oslo lufthavn-Trondheim lufthavn > bus 311 Trondheim lufthavn-Trondheim S
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 cache-control: no-cache, no-store, max-age=0, must-revalidate
 rate-limit-allowed: 2000

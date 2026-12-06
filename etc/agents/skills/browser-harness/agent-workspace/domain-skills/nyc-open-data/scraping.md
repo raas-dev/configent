@@ -668,8 +668,8 @@ Content-Type: application/json;charset=utf-8
 Access-Control-Allow-Origin: *
 X-SODA2-Types: ["text","text","text","text","text","text","text","text","floating_timestamp","text","text","text","text","number","text","floating_timestamp","floating_timestamp","text","number","number","text","text","text","text","text","text","point"]
 Last-Modified: Wed, 18 Nov 2026 23:15:47 GMT
-"errorCode":"query.soql.type-mismatch"  <- HTTP 400
-"code" : "query.compiler.malformed"  <- HTTP 400
+"errorCode":"query.soql.type-mismatch"  <- HTTP 400 
+"code" : "query.compiler.malformed"  <- HTTP 400 
 ```
 
 ## Fields

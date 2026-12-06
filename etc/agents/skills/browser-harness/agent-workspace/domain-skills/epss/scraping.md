@@ -536,7 +536,7 @@ CVE-2024-9340 0.009700000 0.625770000 2026-11-18
 cve,epss,percentile,date
 CVE-2024-9340,0.009700000,0.625770000,2026-11-18
 CVE-2024-3400,0.999990000,1.000000000,2026-11-18
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json; charset=utf-8
 x-total: 1
 cache-control: public, max-age=86400, s-maxage=86400

@@ -613,12 +613,12 @@ tokio default 1.54.1 | downloads 1223086474 | 90 days 322790561 | https://github
 dependents 83814 [('futures-util', 'dev', False), ('hyper', 'normal', False), ('tokio-macros', 'dev', False), ('h2', 'normal', False), ('tokio-util', 'normal', False)]
 index lines 201 | last 1.54.1 2026-10-21T21:05:43Z | yanked 6
 index If-None-Match -> HTTP 304, 0 bytes
-HTTP/2 200
+HTTP/2 200 
 access-control-allow-origin: *
 content-type: application/json
 server: Heroku
 via: 1.1 heroku-router, 1.1 varnish
-default curl UA -> HTTP 403 text/html; charset=utf-8 0 bytes
+default curl UA -> HTTP 403 text/html; charset=utf-8 0 bytes 
 no User-Agent -> HTTP 403 {"errors":[{"detail":"We require that all requests include a `User-Agent` header.  To allow us to determine the impact y
 unknown crate -> HTTP 404 {"errors":[{"detail":"crate `tokyo-runtime` does not exist"}]}
 per_page=101 -> HTTP 400 {"errors":[{"detail":"cannot request more than 100 items"}]}

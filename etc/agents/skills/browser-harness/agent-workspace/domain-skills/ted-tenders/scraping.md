@@ -687,7 +687,7 @@ open notices (deadline date today or later) 4
     https://ted.europa.eu/en/notice/-/detail/787043-2026
 medical equipment (CPV 33000000), deadline date today or later, published in the last 7 days: 963
 {"notices":[],"totalNoticeCount":null,"iterationNextToken":null,"timedOut":false} <- HTTP 200
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 cache-control: no-cache, no-store, max-age=0, must-revalidate
 via: 1.1 a0b427283378586768b4d5106d110a84.cloudfront.net (CloudFront), 1.1 07376b66dca155058b0aef79e9ec035a.cloudfront.net (CloudFront)

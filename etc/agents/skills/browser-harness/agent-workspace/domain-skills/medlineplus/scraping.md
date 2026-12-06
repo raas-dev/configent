@@ -559,12 +559,12 @@ Output (from the run on 2026-11-18, 00:08 UTC):
 ```text
 56 topics; https://medlineplus.gov/asthma.html | Asthma | Asthma is a chronic (long-term) lung disease. It affects your airways, the tubes that carr
 <content name="title">&lt;span class="qt0"&gt;Asthma&lt;/span&gt;</content>
-HTTP/2 200
+HTTP/2 200 
 content-type: text/xml; charset=UTF-8
 cache-control: max-age=3600, public
 <?xml version="1.0" encoding="UTF-8"?><nlmSearchResult>  <term>asthmaa</term>  <count>0</count>  <spellingCorrection>asthma</spellingCorrection></nlmSearchResult> <- HTTP 200
 <?xml version="1.0" encoding="UTF-8"?><nlmSearchResult>  <term>asthma</term>  <count>0</count></nlmSearchResult> <- HTTP 200
-<?xml version="1.0" encoding="UTF-8"?> <nlmSearchResult> <error-msg> The “term” parameter is missing in your request. This is a required parameter. See the MedlinePlus Web service documentation for more information about using the Web service. </error-msg> </nlmSearchResult> <- HTTP 200
+<?xml version="1.0" encoding="UTF-8"?> <nlmSearchResult> <error-msg> The “term” parameter is missing in your request. This is a required parameter. See the MedlinePlus Web service documentation for more information about using the Web service. </error-msg> </nlmSearchResult> <- HTTP 200 
 ```
 
 ## Fields (`/ws/query`, default `rettype=brief`)

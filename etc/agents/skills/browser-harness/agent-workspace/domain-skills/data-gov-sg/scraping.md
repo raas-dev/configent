@@ -372,17 +372,17 @@ data.gov.sg/datasets/d_66b77726bbae1b33f218db6 HTTP 200: found: 'Minute-by-minut
 data.gov.sg/datasets/d_66b77726bbae1b33f218db6 HTTP 200: found: 'Updated every 5 minutes'
 data.gov.sg/datasets/d_66b77726bbae1b33f218db6 HTTP 200: found: 'There could be instances when there are gaps in the data due to te'
 
-two-hr-forecast          HTTP 200 code 0   5960 chars  data keys ['area_metadata', 'items']  lists {'area_metadata': 47, 'items': 1}
+two-hr-forecast          HTTP 200 code 0   5960 chars  data keys ['area_metadata', 'items']  lists {'area_metadata': 47, 'items': 1} 
                          item keys ['forecasts', 'timestamp', 'update_timestamp', 'valid_period']; forecast values now ['Cloudy', 'Light Rain']
-twenty-four-hr-forecast  HTTP 200 code 0   1537 chars  data keys ['records']  lists {'records': 1}
+twenty-four-hr-forecast  HTTP 200 code 0   1537 chars  data keys ['records']  lists {'records': 1} 
 air-temperature          HTTP 200 code 0   2671 chars  data keys ['readingType', 'readingUnit', 'readings', 'stations']  lists {'stations': 17, 'readings': 1} {'readingType': 'DBT 1M F', 'readingUnit': 'deg C'}
 rainfall                 HTTP 200 code 0  12570 chars  data keys ['readingType', 'readingUnit', 'readings', 'stations']  lists {'stations': 87, 'readings': 1} {'readingType': 'TB1 Rainfall 5 Minute Total F', 'readingUnit': 'mm'}
 relative-humidity        HTTP 200 code 0   2669 chars  data keys ['readingType', 'readingUnit', 'readings', 'stations']  lists {'stations': 17, 'readings': 1} {'readingType': 'RH 1M F', 'readingUnit': 'percentage'}
 wind-speed               HTTP 200 code 0   2631 chars  data keys ['readingType', 'readingUnit', 'readings', 'stations']  lists {'stations': 17, 'readings': 1} {'readingType': 'Wind Speed AVG(S)10M M1M', 'readingUnit': 'knots'}
-uv                       HTTP 200 code 0    211 chars  data keys ['records']  lists {'records': 1}
-psi                      HTTP 200 code 0   1442 chars  data keys ['items', 'regionMetadata']  lists {'regionMetadata': 5, 'items': 1}
+uv                       HTTP 200 code 0    211 chars  data keys ['records']  lists {'records': 1} 
+psi                      HTTP 200 code 0   1442 chars  data keys ['items', 'regionMetadata']  lists {'regionMetadata': 5, 'items': 1} 
                          readings keys ['co_eight_hour_max', 'co_sub_index', 'no2_one_hour_max', 'o3_eight_hour_max']...; regions ['central', 'east', 'north', 'south', 'west'] (no 'national')
-pm25                     HTTP 200 code 0    619 chars  data keys ['items', 'regionMetadata']  lists {'regionMetadata': 5, 'items': 1}
+pm25                     HTTP 200 code 0    619 chars  data keys ['items', 'regionMetadata']  lists {'regionMetadata': 5, 'items': 1} 
                          readings keys ['pm25_one_hourly']; regions ['central', 'east', 'north', 'south', 'west'] (no 'national')
 response headers (pm25): {'content-type': 'application/json; charset=utf-8'}
 
@@ -659,7 +659,7 @@ Bukit Timah -> Cloudy | 8.00 am to 10.00 am | issued 2026-11-21T08:06:51+08:00
 PSI 24h 2026-11-21T08:00:00+08:00 {'north': 38, 'south': 43, 'west': 55, 'east': 38, 'central': 45}
 PM2.5 1h 2026-11-21T08:00:00+08:00 {'north': 9, 'south': 3, 'west': 7, 'east': 9, 'central': 14}
 at 06:00: 6.00 am to 8.00 am issued 2026-11-21T06:06:52+08:00
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json; charset=utf-8
 access-control-allow-origin: *
 content-encoding: br

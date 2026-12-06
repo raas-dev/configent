@@ -684,16 +684,16 @@ Output (from the run on 2026-11-20, 23:39 UTC):
 14709 2026 2026-11-10 ['month', 'contents', 'year']
 14708 2026M10 2026-11-10 ['derived series', 'contents', 'month']
 14702 2026M10 2026-11-10 ['derived series', 'delivery sector', 'contents', 'month']
-Kjonn = 'sex' | optional | {'0': 'Both sexes', '2': 'Females', '1': 'Males'}
-Alder = 'age' | optional | {'15-74': '15-74 years', '15-24': '15-24 years', '25-74': '25-74 years'}
-Justering = 'type of adjustment' | required | {'T': 'Trend', '3MGG': 'Seasonal adjusted, 3-months moving average', 'S': 'Seasonally adjusted', 'IS': 'Not seasonally adjusted'}
+Kjonn = 'sex' | optional | {'0': 'Both sexes', '2': 'Females', '1': 'Males'} 
+Alder = 'age' | optional | {'15-74': '15-74 years', '15-24': '15-24 years', '25-74': '25-74 years'} 
+Justering = 'type of adjustment' | required | {'T': 'Trend', '3MGG': 'Seasonal adjusted, 3-months moving average', 'S': 'Seasonally adjusted', 'IS': 'Not seasonally adjusted'} 
 ContentsCode = 'contents' | required | {'Arbeidsstyrken': 'Labour force (1000 persons)', 'Sysselsatte': 'Total employment (1000 persons)', 'Ukeverk': 'Man-weeks worked of 37.5 hours (1000)', 'Arbeidsledige': 'Unemployment (LFS) (1000 persons)'} +4 more
 Tid = 'month' | required | {'2006M01': '2006M01', '2006M02': '2006M02', '2006M03': '2006M03', '2006M04': '2006M04'} +245 more
 13760: Labour force, employment, unemplo | ['2026M09'] [5] | updated 2026-10-22T06:00:00Z
 "VareTjenesteGrp","Tolvmanedersendring 2026M08","Tolvmanedersendring 2026M09","Tolvmanedersendring 2026M10"
 "00",3.3,3.4,3.6
 
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json; charset=utf-8
 x-ratelimit-resource: SB_API_1MIN
 x-ratelimit-limit: 40

@@ -445,7 +445,7 @@ CISA KEV catalog 2026.11.18 (1786 entries): HTTP 200 in 0.15 s, 204,849 bytes gz
 
 Fortinet FortiOS: 15 entries, 12 with knownRansomwareCampaignUse 'Known'; years added {'2021': 4, '2022': 4, '2023': 2, '2024': 1, '2025': 3, '2026': 1}
   added      due        CVE              ransom  cwes            vulnerabilityName
-  2026-07-27 2026-08-10 CVE-2025-68686   Unknown CWE-200         Fortinet FortiOS Exposure of Sensitive Information to an Unauthorized
+  2026-07-27 2026-08-10 CVE-2025-68686   Unknown CWE-200         Fortinet FortiOS Exposure of Sensitive Information to an Unauthorized 
   2025-06-25 2025-07-16 CVE-2019-6693    Known   CWE-798         Fortinet FortiOS Use of Hard-Coded Credentials Vulnerability
   2025-03-18 2025-04-08 CVE-2025-24472   Known   CWE-288         Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability
   2025-01-14 2025-01-21 CVE-2024-55591   Known   CWE-288         Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability
@@ -530,7 +530,7 @@ catalogVersion 2026.11.18, count 1786; dateAdded >= 2026-11-13:
   2026-11-13 due 2026-11-16 CVE-2026-114713 UnrealIRCd / UnrealIRCd ransomware Unknown
   2026-11-13 due 2026-11-16 CVE-2026-123039 Check Point / Multiple Products ransomware Unknown
 Ivanti, ransomware 'Known': 12 of 38: CVE-2025-22457, CVE-2025-0282, CVE-2021-44529, CVE-2024-21893, CVE-2023-35082, CVE-2023-46805, CVE-2024-21887, CVE-2023-38035, CVE-2023-35078, CVE-2021-22893, CVE-2019-11510, CVE-2019-11539
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 last-modified: Wed, 18 Nov 2026 19:17:40 GMT
 etag: "1c70eb-66091dd613278"

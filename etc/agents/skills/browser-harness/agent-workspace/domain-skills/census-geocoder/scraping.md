@@ -541,7 +541,7 @@ Output (from the run on 2026-11-17, 00:39 UTC):
 "1","1600 Pennsylvania Ave NW, Washington, DC, 20500","Match","Exact","1600 PENNSYLVANIA AVE NW, WASHINGTON, DC, 20500","-77.035189204737,38.898702605246","76225813","L","11","001","980000","1034"
 "2","200 N Spring St, Los Angeles, CA, 90012","Match","Non_Exact","200 S SPRING ST, LOS ANGELES, CA, 90012","-118.245593523439,34.051622610747","141618119","L","06","037","207306","1000"
 "3","123 Nowhere Rd, Faketown, ZZ, 00000","No_Match"
-HTTP/1.1 200
+HTTP/1.1 200 
 Content-Type: application/json
 Cache-Control: private, no-store
 Vary: Origin

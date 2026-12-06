@@ -491,7 +491,7 @@ Output (from the run on 2026-11-17, 00:04 UTC):
 2026-11-17T23:45:00 DK1 134.229996 EUR/MWh 1.003 DKK/kWh
 2026-11-17T23:30:00 DK1 144.259995 EUR/MWh 1.078 DKK/kWh
 2026-11-17T22:45:00 DK1 159.770004 EUR/MWh 1.194 DKK/kWh
-HTTP/2 200  cache-control: public, must-revalidate, max-age=59 access-control-allow-origin: * x-cache-status: MISS
+HTTP/2 200  cache-control: public, must-revalidate, max-age=59 access-control-allow-origin: * x-cache-status: MISS 
 { "statusCode": 429, "message": "Rate limit is exceeded. Try again in 59 seconds." } <- HTTP 429
 {'resolution': '15 minutes (PT15M)', 'updateFrequency': 'P1D', 'dataFrom': '2025-10-01T00:00:00', 'dataTo': '2026-11-17T23:45:00', 'lastDataUpdate': '2026-11-16T13:07:28'}
 ```

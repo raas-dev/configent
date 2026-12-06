@@ -327,8 +327,8 @@ Premier League 26/27 (17, 96668) {'appearances': 9, 'minutesPlayed': 800, 'goals
 Premier League 25/26 (17, 76986) {'appearances': 35, 'minutesPlayed': 2958, 'goals': 27, 'expectedGoals': 25.4326, 'assists': 8, 'totalShots': 126, 'rating': 7.3114285714286}
 Manchester City 0-1 Brighton & Hove Albion | Ended 2026-10-31 Premier League | Etihad Stadium | ref Craig Pawson
    11' goal regular away Yasin Ayari assist: Maxim De Cuyper 0-1
-   20' card yellow away Chema Andrés assist: None
-   49' card yellow away Maxim De Cuyper assist: None
+   20' card yellow away Chema Andrés assist: None 
+   49' card yellow away Maxim De Cuyper assist: None 
    55' sub home in: Rayan Cherki out: Ayyoub Bouaddi
    64' sub away in: Jaouen Hadjam out: Olivier Boscagli
    64' sub away in: Mats Wieffer out: Chema Andrés
@@ -337,7 +337,7 @@ Manchester City 0-1 Brighton & Hove Albion | Ended 2026-10-31 Premier League | E
    72' sub away in: Jack Hinshelwood out: Charalampos Kostoulas
    79' sub home in: Allan out: Iliman Ndiaye
    79' sub home in: Phil Foden out: Joško Gvardiol
-   81' card yellow away Pascal Groß assist: None
+   81' card yellow away Pascal Groß assist: None 
    84' sub away in: Georginio Rutter out: Diego Gómez
 home 4-3-3 11 starters: 1 Gianluigi Donnarumma (G, 7.4); 27 Matheus Nunes (D, 6.5); 45 Abdukodir Khusanov (D, 7) ... | bench: 9 | missing: ['Antoine Semenyo']
 away 4-2-3-1 11 starters: 1 Bart Verbruggen (G, 9.6); 20 Costinha (D, 7); 44 Luka Vušković (D, 7.1) ... | bench: 9 | missing: ['Evan Ferguson', 'Femi Azeez', 'Ferdi Kadıoğlu']

@@ -177,13 +177,13 @@ Output (from the run on 2026-11-17, 23:43 UTC):
     firm:   Peony Design Co., of Howell, MI
     units:  'About 52' -> 52 in the US
     hazard: The snap can detach from the recalled bibs and stroller bags, posing a risk of serious injury or death from a choking hazard to young childr
-    remedy: Refund: Consumers should take the recalled baby bibs and stroller bags away from children immediately, stop using them, and contact Peony Design to
+    remedy: Refund: Consumers should take the recalled baby bibs and stroller bags away from children immediately, stop using them, and contact Peony Design to 
     notice: https://www.cpsc.gov/Recalls/2026/Peony-Design-Recalls-Personalized-Baby-Bibs-and-Stroller-Bags-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Hazard
 - 26569 2026-06-18 [RecallTitle] CooCooBaby Baby Loungers
     title:  Joolz Recalls Aer2 Car Seat Adapters for Strollers Due to Risk of Serious Injury or Death from Suffocation and Fall Hazards; Violates Mandatory Standard for Infant Sleep Products  <- DOES NOT MATCH THE NOTICE URL, read the notice
     firm:   CooCooBaby, of China
     units:  'About 2,355' -> 2,355 in the US
-    hazard: The baby loungers violate the mandatory standard for Infant Sleep Products because the sides are shorter than the minimum side height limit
+    hazard: The baby loungers violate the mandatory standard for Infant Sleep Products because the sides are shorter than the minimum side height limit 
     remedy: Refund: Consumers should stop using the baby loungers immediately and contact CooCooBaby for a full refund. Consumers should remove the sleeping pad
     notice: https://www.cpsc.gov/Recalls/2026/CooCooBaby-Baby-Loungers-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Suffocation-and-Fall-Hazards-Violates-Mandatory-Standard-for-Infant-Sleep-Products
 - 26568 2026-06-18 [ProductName+RecallTitle] Joolz Aer2 Car Seat Adapters for Joolz Aer 2 Stroller
@@ -204,7 +204,7 @@ Output (from the run on 2026-11-17, 23:43 UTC):
     title:  AliExpress Recalls Convertible Strollers Due to Risk of Serious Injury or Death from Fall Hazard; Violates Mandatory Standard for Strollers
     firm:   AliExpress, of San Mateo, California
     units:  'About 15' -> 15 in the US
-    hazard: The stroller violates the mandatory standard for strollers because the restraint system can fail, posing a risk of serious injury or deadly
+    hazard: The stroller violates the mandatory standard for strollers because the restraint system can fail, posing a risk of serious injury or deadly 
     remedy: Refund: Consumers should immediately stop using the recalled stroller and contact AliExpress to receive a full refund. Consumers will be required to
     notice: https://www.cpsc.gov/Recalls/2026/AliExpress-Recalls-Convertible-Strollers-Due-to-Risk-of-Serious-Injury-or-Death-from-Fall-Hazard-Violates-Mandatory-Standard-for-Strollers
 - 26044 2025-10-23 [RecallTitle] Pack-N-Stroll Premium Folding Utility Wagon
@@ -242,7 +242,7 @@ ANSWER 'stroller': yes, newest 26639 on 2026-07-23: Personalized Baby Bibs and S
     title:  Allstar Recalls Sharper Image Tabletop and Infinity Fire Pits Due to Risk of Serious Injury from Burn and Fire Hazards
     firm:   Allstar Marketing Group, LLC, of Winston-Salem, North Carolina
     units:  'About 265,000' -> 265,000 in the US
-    hazard: Ignited flammable liquid can escape from the recalled fire pits or trigger flame jetting from the fuel containers, posing a risk of serious
+    hazard: Ignited flammable liquid can escape from the recalled fire pits or trigger flame jetting from the fuel containers, posing a risk of serious 
     remedy: Refund: Consumers should stop using the recalled fire pits immediately and contact Allstar for a full refund. Consumers will be asked to register at
     notice: https://www.cpsc.gov/Recalls/2027/Allstar-Recalls-Sharper-Image-Tabletop-and-Infinity-Fire-Pits-Due-to-Risk-of-Serious-Injury-from-Burn-and-Fire-Hazards
 - 26687 2026-08-13 [ProductName+RecallTitle] Brookstone-branded Tabletop Fire Pits
@@ -599,12 +599,12 @@ Output (from the run on 2026-11-18, 00:46 UTC):
 27082 2026-11-12 About 265,000 | Ignited flammable liquid can escape from the recalled fire pits or tri | Refund
 26687 2026-08-13 About 48,700 | Use of the fire pits can result in uncontrolled pool fires where flame | Refund
 25467 2025-09-18 About 66,000 | Alcohol fuel can splash or leak out of the fire pit reservoir during u | Refund
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json; charset=utf-8
 access-control-allow-origin: *
 cache-control: no-cache
 Title=fire pit -> HTTP 200 2924873 B
-[{"RecallID":0,"RecallNumber":null,"RecallDate":null,"Description":null,"URL":null,"Title":"Error retrieving Recalls: An error occurred while reading
+[{"RecallID":0,"RecallNumber":null,"RecallDate":null,"Description":null,"URL":null,"Title":"Error retrieving Recalls: An error occurred while reading 
 ```
 
 ## Fields (Recall API, format=json)

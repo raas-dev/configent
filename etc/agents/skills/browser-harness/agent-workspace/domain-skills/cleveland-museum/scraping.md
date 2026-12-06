@@ -673,7 +673,7 @@ CC0 | Two Poplars in the Alpilles near Saint-Rémy | 1889 | Vincent van Gogh (Du
 1958.39_web.jpg -> HTTP 200 image/jpeg bytes 232571
 1958.39_print.jpg -> HTTP 200 image/jpeg bytes 3757896
 1958.39_full.tif -> HTTP 200 image/tiff bytes 506883100
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 server: cloudflare
 x-cache-status: HIT

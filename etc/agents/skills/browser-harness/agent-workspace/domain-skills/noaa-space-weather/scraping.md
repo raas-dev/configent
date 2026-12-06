@@ -647,7 +647,7 @@ Scale levels).
 S1 or greater    1%      1%      1%
 R1-R2           15%           15%           15%
 R3 or greater    5%            5%            5%
-HTTP/2 200
+HTTP/2 200 
 content-type: application/json
 content-length: 922701
 etag: "e144d-660a9b5d6ea33"
