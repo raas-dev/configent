@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # config.toml
 if [ ! -r "$backup_path/.config/herdr/config.toml" ]; then
-  if [ -r "$HOME/.config/herdr/config.toml" ]; then
+  if [ -r "$HOME/.config/herdr/config.toml" ] && [ ! -L "$HOME/.config/herdr/config.toml" ]; then
     mkdir -p "$backup_path/.config/herdr"
-    cp -P "$HOME/.config/herdr/config.toml" \
+    cp "$HOME/.config/herdr/config.toml" \
       "$backup_path/.config/herdr/config.toml"
   fi
 fi
@@ -27,7 +27,7 @@ ln -sfnv "$config_path/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
 # plugins/config dir
 if [ ! -r "$backup_path/.config/herdr/plugins/config" ]; then
-  if [ -r "$HOME/.config/herdr/plugins/config" ]; then
+  if [ -r "$HOME/.config/herdr/plugins/config" ] && [ ! -L "$HOME/.config/herdr/plugins/config" ]; then
     mkdir -p "$backup_path/.config/herdr/plugins"
     cp -RP "$HOME/.config/herdr/plugins/config" \
       "$backup_path/.config/herdr/plugins/config"
@@ -42,9 +42,9 @@ ln -sfnv "$config_path/herdr/plugins/config" \
 
 # hosts.toml
 if [ ! -r "$backup_path/.config/herdr-nvim/config.toml" ]; then
-  if [ -r "$HOME/.config/herdr-nvim/config.toml" ]; then
+  if [ -r "$HOME/.config/herdr-nvim/config.toml" ] && [ ! -L "$HOME/.config/herdr-nvim/config.toml" ]; then
     mkdir -p "$backup_path/.config/herdr-nvim"
-    cp -P "$HOME/.config/herdr-nvim/config.toml" \
+    cp "$HOME/.config/herdr-nvim/config.toml" \
       "$backup_path/.config/herdr-nvim/config.toml"
   fi
 fi
@@ -56,9 +56,9 @@ ln -sfnv "$config_path/herdr/plugins/config/chmarax.herdr-nvim/config.toml" \
 
 # preferences.json
 if [ ! -r "$backup_path/.config/ovis/preferences.json" ]; then
-  if [ -r "$HOME/.config/ovis/preferences.json" ]; then
+  if [ -r "$HOME/.config/ovis/preferences.json" ] && [ ! -L "$HOME/.config/ovis/preferences.json" ]; then
     mkdir -p "$backup_path/.config/ovis"
-    cp -P "$HOME/.config/ovis/preferences.json" \
+    cp "$HOME/.config/ovis/preferences.json" \
       "$backup_path/.config/ovis/preferences.json"
   fi
 fi

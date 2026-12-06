@@ -13,7 +13,7 @@ config_path="$HOME/.config/configent"
 # dirs
 for dir in commands hooks rules; do
   if [ ! -r "$backup_path/.cursor/$dir" ]; then
-    if [ -r "$HOME/.cursor/$dir" ]; then
+    if [ -r "$HOME/.cursor/$dir" ] && [ ! -L "$HOME/.cursor/$dir" ]; then
       mkdir -p "$backup_path/.cursor"
       cp -RP "$HOME/.cursor/$dir" "$backup_path/.cursor/$dir"
     fi
@@ -26,9 +26,9 @@ done
 # files
 for file in hooks.json mcp.json; do
   if [ ! -r "$backup_path/.cursor/$file" ]; then
-    if [ -r "$HOME/.cursor/$file" ]; then
+    if [ -r "$HOME/.cursor/$file" ] && [ ! -L "$HOME/.cursor/$file" ]; then
       mkdir -p "$backup_path/.cursor"
-      cp -P "$HOME/.cursor/$file" "$backup_path/.cursor/$file"
+      cp "$HOME/.cursor/$file" "$backup_path/.cursor/$file"
     fi
   fi
   mkdir -p "$HOME/.cursor"

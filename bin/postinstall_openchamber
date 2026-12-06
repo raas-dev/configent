@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # settings.json
 if [ ! -r "$backup_path/.config/openchamber/settings.json" ]; then
-  if [ -r "$HOME/.config/openchamber/settings.json" ]; then
+  if [ -r "$HOME/.config/openchamber/settings.json" ] && [ ! -L "$HOME/.config/openchamber/settings.json" ]; then
     mkdir -p "$backup_path/.config/openchamber"
-    cp -P "$HOME/.config/openchamber/settings.json" \
+    cp "$HOME/.config/openchamber/settings.json" \
       "$backup_path/.config/openchamber/settings.json"
   fi
 fi

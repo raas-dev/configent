@@ -26,9 +26,9 @@ pip install rich
 
 # Backup sitecustomize.py in $HOME/.config/python
 if [ ! -r "$backup_path/.config/python/sitecustomize.py" ]; then
-  if [ -r "$HOME/.config/python/sitecustomize.py" ]; then
+  if [ -r "$HOME/.config/python/sitecustomize.py" ] && [ ! -L "$HOME/.config/python/sitecustomize.py" ]; then
     mkdir -p "$backup_path/.config/python"
-    cp -P "$HOME/.config/python/sitecustomize.py" \
+    cp "$HOME/.config/python/sitecustomize.py" \
       "$backup_path/.config/python/sitecustomize.py"
   fi
 fi
@@ -47,9 +47,9 @@ ln -sfnv "$HOME/.config/configent/python/sitecustomize.py" \
 
 # backup
 if [ ! -r "$backup_path/.config/ptpython/config.py" ]; then
-  if [ -r "$HOME/.config/ptpython/config.py" ]; then
+  if [ -r "$HOME/.config/ptpython/config.py" ] && [ ! -L "$HOME/.config/ptpython/config.py" ]; then
     mkdir -p "$backup_path/.config/ptpython"
-    cp -P "$HOME/.config/ptpython/config.py" \
+    cp "$HOME/.config/ptpython/config.py" \
       "$backup_path/.config/ptpython/config.py"
   fi
 fi
@@ -62,9 +62,9 @@ ln -sfnv "$config_path/ptpython/config.py" "$HOME/.config/ptpython/config.py"
 
 # backup previous Python version preference if any
 if [ ! -r "$backup_path/.config/uv/.python-version" ]; then
-  if [ -r "$HOME/.config/uv/.python-version" ]; then
+  if [ -r "$HOME/.config/uv/.python-version" ] && [ ! -L "$HOME/.config/uv/.python-version" ]; then
     mkdir -p "$backup_path/.config/uv"
-    cp -P "$HOME/.config/uv/.python-version" \
+    cp "$HOME/.config/uv/.python-version" \
       "$backup_path/.config/uv/.python-version"
   fi
 fi

@@ -19,7 +19,7 @@ if [ ! -r "$backup_path/.config/codebase-memory-mcp/config.json" ]; then
   if [ -r "$HOME/.config/codebase-memory-mcp/config.json" ] &&
     [ ! -L "$HOME/.config/codebase-memory-mcp/config.json" ]; then
     mkdir -p "$backup_path/.config/codebase-memory-mcp"
-    cp -P "$HOME/.config/codebase-memory-mcp/config.json" \
+    cp "$HOME/.config/codebase-memory-mcp/config.json" \
       "$backup_path/.config/codebase-memory-mcp/config.json"
   fi
 fi

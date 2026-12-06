@@ -22,9 +22,9 @@ system_plist_path="/Library/Preferences/com.apple.keyboardtype.plist"
 ### Backup system-wide keyboard type ###########################################
 
 if [ ! -r "$backup_path/com.apple.keyboardtype.plist" ]; then
-  if [ -r "$system_plist_path" ]; then
+  if [ -r "$system_plist_path" ] && [ ! -L "$system_plist_path" ]; then
     mkdir -p "$backup_path"
-    cp -P "$system_plist_path" "$backup_path/com.apple.keyboardtype.plist"
+    cp "$system_plist_path" "$backup_path/com.apple.keyboardtype.plist"
   fi
 fi
 

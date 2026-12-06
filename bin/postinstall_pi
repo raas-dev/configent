@@ -20,9 +20,9 @@ for file in auth.json settings.json keybindings.json models.json \
   mcp.json mcp-adapter.json open-tui.json todo.json \
   tool-view.json web-search.json zentui.json; do
   if [ ! -r "$backup_path/.pi/agent/$file" ]; then
-    if [ -r "$HOME/.pi/agent/$file" ]; then
+    if [ -r "$HOME/.pi/agent/$file" ] && [ ! -L "$HOME/.pi/agent/$file" ]; then
       mkdir -p "$backup_path/.pi/agent"
-      cp -P "$HOME/.pi/agent/$file" "$backup_path/.pi/agent/$file"
+      cp "$HOME/.pi/agent/$file" "$backup_path/.pi/agent/$file"
     fi
   fi
   mkdir -p "$HOME/.pi/agent"
@@ -32,7 +32,7 @@ done
 # dirs
 for dir in agents extensions prompts skills themes profiles; do
   if [ ! -r "$backup_path/.pi/agent/$dir" ]; then
-    if [ -r "$HOME/.pi/agent/$dir" ]; then
+    if [ -r "$HOME/.pi/agent/$dir" ] && [ ! -L "$HOME/.pi/agent/$dir" ]; then
       mkdir -p "$backup_path/.pi/agent/$dir"
       cp -RP "$HOME/.pi/agent/$dir" "$backup_path/.pi/agent/$dir"
     fi
@@ -45,7 +45,7 @@ done
 ### ~/.agents dir ##############################################################
 
 if [ ! -r "$backup_path/.agents" ]; then
-  if [ -r "$HOME/.agents" ]; then
+  if [ -r "$HOME/.agents" ] && [ ! -L "$HOME/.agents" ]; then
     mkdir -p "$backup_path/.agents"
     cp -RP "$HOME/.agents" "$backup_path/.agents"
   fi
@@ -57,9 +57,9 @@ ln -sfnv "$config_path/agents" "$HOME/.agents"
 ### AGENTS.md ##################################################################
 
 if [ ! -r "$backup_path/.pi/agent/AGENTS.md" ]; then
-  if [ -r "$HOME/.pi/agent/AGENTS.md" ]; then
+  if [ -r "$HOME/.pi/agent/AGENTS.md" ] && [ ! -L "$HOME/.pi/agent/AGENTS.md" ]; then
     mkdir -p "$backup_path/.pi/agent"
-    cp -P "$HOME/.pi/agent/AGENTS.md" "$backup_path/.pi/agent/AGENTS.md"
+    cp "$HOME/.pi/agent/AGENTS.md" "$backup_path/.pi/agent/AGENTS.md"
   fi
 fi
 mkdir -p "$HOME/.pi/agent"
@@ -70,9 +70,9 @@ ln -sfnv "$config_path/agents/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 
 # workflows/settings.json
 if [ ! -r "$backup_path/.pi/workflows/settings.json" ]; then
-  if [ -r "$HOME/.pi/workflows/settings.json" ]; then
+  if [ -r "$HOME/.pi/workflows/settings.json" ] && [ ! -L "$HOME/.pi/workflows/settings.json" ]; then
     mkdir -p "$backup_path/.pi/workflows"
-    cp -P "$HOME/.pi/workflows/settings.json" \
+    cp "$HOME/.pi/workflows/settings.json" \
       "$backup_path/.pi/workflows/settings.json"
   fi
 fi

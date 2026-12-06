@@ -17,9 +17,9 @@ config_path="$HOME/.config/configent"
 # files
 for file in config.yml mcp.json keybindings.yml i-have-adhd.json; do
   if [ ! -r "$backup_path/.omp/agent/$file" ]; then
-    if [ -r "$HOME/.omp/agent/$file" ]; then
+    if [ -r "$HOME/.omp/agent/$file" ] && [ ! -L "$HOME/.omp/agent/$file" ]; then
       mkdir -p "$backup_path/.omp/agent"
-      cp -P "$HOME/.omp/agent/$file" "$backup_path/.omp/agent/$file"
+      cp "$HOME/.omp/agent/$file" "$backup_path/.omp/agent/$file"
     fi
   fi
   mkdir -p "$HOME/.omp/agent"
@@ -29,7 +29,7 @@ done
 # dirs
 for dir in agents commands extensions hooks modules skills themes; do
   if [ ! -r "$backup_path/.omp/agent/$dir" ]; then
-    if [ -r "$HOME/.omp/agent/$dir" ]; then
+    if [ -r "$HOME/.omp/agent/$dir" ] && [ ! -L "$HOME/.omp/agent/$dir" ]; then
       mkdir -p "$backup_path/.omp/agent/$dir"
       cp -RP "$HOME/.omp/agent/$dir" "$backup_path/.omp/agent/$dir"
     fi
@@ -42,7 +42,7 @@ done
 ### ~/.agents dir ##############################################################
 
 if [ ! -r "$backup_path/.agents" ]; then
-  if [ -r "$HOME/.agents" ]; then
+  if [ -r "$HOME/.agents" ] && [ ! -L "$HOME/.agents" ]; then
     mkdir -p "$backup_path/.agents"
     cp -RP "$HOME/.agents" "$backup_path/.agents"
   fi

@@ -16,7 +16,7 @@ config_path="$HOME/.config/configent"
 
 # themes dir
 if [ ! -r "$backup_path/.config/bat/themes" ]; then
-  if [ -r "$HOME/.config/bat/themes" ]; then
+  if [ -r "$HOME/.config/bat/themes" ] && [ ! -L "$HOME/.config/bat/themes" ]; then
     mkdir -p "$backup_path/.config/bat"
     cp -RP "$HOME/.config/bat/themes" "$backup_path/.config/bat/themes"
   fi

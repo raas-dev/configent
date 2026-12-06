@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # settings.json
 if [ ! -r "$backup_path/.config/zed/settings.json" ]; then
-  if [ -r "$HOME/.config/zed/settings.json" ]; then
+  if [ -r "$HOME/.config/zed/settings.json" ] && [ ! -L "$HOME/.config/zed/settings.json" ]; then
     mkdir -p "$backup_path/.config/zed"
-    cp -P "$HOME/.config/zed/settings.json" \
+    cp "$HOME/.config/zed/settings.json" \
       "$backup_path/.config/zed/settings.json"
   fi
 fi
@@ -27,9 +27,9 @@ ln -sfnv "$config_path/zed/settings.json" "$HOME/.config/zed/settings.json"
 
 # keymap.json
 if [ ! -r "$backup_path/.config/zed/keymap.json" ]; then
-  if [ -r "$HOME/.config/zed/keymap.json" ]; then
+  if [ -r "$HOME/.config/zed/keymap.json" ] && [ ! -L "$HOME/.config/zed/keymap.json" ]; then
     mkdir -p "$backup_path/.config/zed"
-    cp -P "$HOME/.config/zed/keymap.json" \
+    cp "$HOME/.config/zed/keymap.json" \
       "$backup_path/.config/zed/keymap.json"
   fi
 fi

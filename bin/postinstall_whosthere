@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.config/whosthere/config.yaml" ]; then
-  if [ -r "$HOME/.config/whosthere/config.yaml" ]; then
+  if [ -r "$HOME/.config/whosthere/config.yaml" ] && [ ! -L "$HOME/.config/whosthere/config.yaml" ]; then
     mkdir -p "$backup_path/.config/whosthere"
-    cp -P "$HOME/.config/whosthere/config.yaml" \
+    cp "$HOME/.config/whosthere/config.yaml" \
       "$backup_path/.config/whosthere/config.yaml"
   fi
 fi

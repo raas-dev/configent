@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.plannotator/config.json" ]; then
-  if [ -r "$HOME/.plannotator/config.json" ]; then
+  if [ -r "$HOME/.plannotator/config.json" ] && [ ! -L "$HOME/.plannotator/config.json" ]; then
     mkdir -p "$backup_path/.plannotator"
-    cp -P "$HOME/.plannotator/config.json" \
+    cp "$HOME/.plannotator/config.json" \
       "$backup_path/.plannotator/config.json"
   fi
 fi

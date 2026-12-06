@@ -17,9 +17,9 @@ config_path="$HOME/.config/configent"
 # files
 for file in opencode.jsonc opencode.json cli.json herdr-tui-session.js; do
   if [ ! -r "$backup_path/.config/opencode/$file" ]; then
-    if [ -r "$HOME/.config/opencode/$file" ]; then
+    if [ -r "$HOME/.config/opencode/$file" ] && [ ! -L "$HOME/.config/opencode/$file" ]; then
       mkdir -p "$backup_path/.config/opencode"
-      cp -P "$HOME/.config/opencode/$file" "$backup_path/.config/opencode/$file"
+      cp "$HOME/.config/opencode/$file" "$backup_path/.config/opencode/$file"
     fi
   fi
   mkdir -p "$HOME/.config/opencode"
@@ -29,7 +29,7 @@ done
 # dirs
 for dir in agents commands opencode-quota plugins profiles skills; do
   if [ ! -r "$backup_path/.config/opencode/$dir" ]; then
-    if [ -r "$HOME/.config/opencode/$dir" ]; then
+    if [ -r "$HOME/.config/opencode/$dir" ] && [ ! -L "$HOME/.config/opencode/$dir" ]; then
       mkdir -p "$backup_path/.config/opencode/$dir"
       cp -RP "$HOME/.config/opencode/$dir" "$backup_path/.config/opencode/$dir"
     fi
@@ -42,9 +42,9 @@ done
 ### AGENTS.md ##################################################################
 
 if [ ! -r "$backup_path/.config/opencode/AGENTS.md" ]; then
-  if [ -r "$HOME/.config/opencode/AGENTS.md" ]; then
+  if [ -r "$HOME/.config/opencode/AGENTS.md" ] && [ ! -L "$HOME/.config/opencode/AGENTS.md" ]; then
     mkdir -p "$backup_path/.config/opencode"
-    cp -P "$HOME/.config/opencode/AGENTS.md" \
+    cp "$HOME/.config/opencode/AGENTS.md" \
       "$backup_path/.config/opencode/AGENTS.md"
   fi
 fi
@@ -55,7 +55,7 @@ ln -sfnv "$config_path/agents/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 ### ~/.agents dir ##############################################################
 
 if [ ! -r "$backup_path/.agents" ]; then
-  if [ -r "$HOME/.agents" ]; then
+  if [ -r "$HOME/.agents" ] && [ ! -L "$HOME/.agents" ]; then
     mkdir -p "$backup_path/.agents"
     cp -RP "$HOME/.agents" "$backup_path/.agents"
   fi

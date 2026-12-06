@@ -15,7 +15,7 @@ config_path="$HOME/.config/configent"
 ### configs ####################################################################
 
 # backup dir
-if [ ! -d "$backup_path/.config/nvim" ] && [ -d "$HOME/.config/nvim" ]; then
+if [ ! -d "$backup_path/.config/nvim" ] && [ -d "$HOME/.config/nvim" ] && [ ! -L "$HOME/.config/nvim" ]; then
   mkdir -p "$backup_path/.config"
   cp -RP "$HOME/.config/nvim" "$backup_path/.config/nvim"
 fi

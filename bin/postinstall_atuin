@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.config/atuin/config.toml" ]; then
-  if [ -r "$HOME/.config/atuin/config.toml" ]; then
+  if [ -r "$HOME/.config/atuin/config.toml" ] && [ ! -L "$HOME/.config/atuin/config.toml" ]; then
     mkdir -p "$backup_path/.config/atuin"
-    cp -P "$HOME/.config/atuin/config.toml" \
+    cp "$HOME/.config/atuin/config.toml" \
       "$backup_path/.config/atuin/config.toml"
   fi
 fi

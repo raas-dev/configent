@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.config/starship.toml" ]; then
-  if [ -r "$HOME/.config/starship.toml" ]; then
+  if [ -r "$HOME/.config/starship.toml" ] && [ ! -L "$HOME/.config/starship.toml" ]; then
     mkdir -p "$backup_path/.config"
-    cp -P "$HOME/.config/starship.toml" "$backup_path/.config/starship.toml"
+    cp "$HOME/.config/starship.toml" "$backup_path/.config/starship.toml"
   fi
 fi
 

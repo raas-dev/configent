@@ -20,7 +20,7 @@ mkdir -p "$HOME/.vim/undo"
 ### Install Vim plugins ########################################################
 
 # backup .vim  (.vimrc is already symlinked and backed up by symlink_dotfiles)
-if [ ! -d "$backup_path/.vim" ] && [ -d "$HOME/.vim" ]; then
+if [ ! -d "$backup_path/.vim" ] && [ -d "$HOME/.vim" ] && [ ! -L "$HOME/.vim" ]; then
   mkdir -p "$backup_path"
   cp -RP "$HOME/.vim" "$backup_path/.vim"
 fi

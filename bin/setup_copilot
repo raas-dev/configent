@@ -12,7 +12,7 @@ config_path="$HOME/.config/configent"
 
 for dir in agents hooks instructions skills; do
   if [ ! -r "$backup_path/.copilot/$dir" ]; then
-    if [ -r "$HOME/.copilot/$dir" ]; then
+    if [ -r "$HOME/.copilot/$dir" ] && [ ! -L "$HOME/.copilot/$dir" ]; then
       mkdir -p "$backup_path/.copilot"
       cp -RP "$HOME/.copilot/$dir" "$backup_path/.copilot/$dir"
     fi

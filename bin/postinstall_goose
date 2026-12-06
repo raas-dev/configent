@@ -16,7 +16,7 @@ config_path="$HOME/.config/configent"
 
 # backup dir
 if [ ! -r "$backup_path/.config/goose" ]; then
-  if [ -r "$HOME/.config/goose" ]; then
+  if [ -r "$HOME/.config/goose" ] && [ ! -L "$HOME/.config/goose" ]; then
     mkdir -p "$backup_path/.config"
     cp -RP "$HOME/.config/goose" "$backup_path/.config/goose"
   fi

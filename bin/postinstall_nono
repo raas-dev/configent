@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # config.toml
 if [ ! -r "$backup_path/.config/nono/config.toml" ]; then
-  if [ -r "$HOME/.config/nono/config.toml" ]; then
+  if [ -r "$HOME/.config/nono/config.toml" ] && [ ! -L "$HOME/.config/nono/config.toml" ]; then
     mkdir -p "$backup_path/.config/nono"
-    cp -P "$HOME/.config/nono/config.toml" \
+    cp "$HOME/.config/nono/config.toml" \
       "$backup_path/.config/nono/config.toml"
   fi
 fi
@@ -28,7 +28,7 @@ ln -sfnv "$config_path/nono/config.toml" "$HOME/.config/nono/config.toml"
 
 # profiles dir
 if [ ! -r "$backup_path/.config/nono/profiles" ]; then
-  if [ -r "$HOME/.config/nono/profiles" ]; then
+  if [ -r "$HOME/.config/nono/profiles" ] && [ ! -L "$HOME/.config/nono/profiles" ]; then
     mkdir -p "$backup_path/.config/nono"
     cp -RP "$HOME/.config/nono/profiles" \
       "$backup_path/.config/nono/profiles"

@@ -16,7 +16,7 @@ config_path="$HOME/.config/configent"
 
 # backup dir
 if [ ! -d "$backup_path/.config/powershell" ] &&
-  [ -d "$HOME/.config/powershell" ]; then
+  [ -d "$HOME/.config/powershell" ] && [ ! -L "$HOME/.config/powershell" ]; then
   mkdir -p "$backup_path/.config"
   cp -RP "$HOME/.config/powershell" "$backup_path/.config/powershell"
 fi

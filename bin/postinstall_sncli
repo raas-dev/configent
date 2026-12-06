@@ -16,8 +16,8 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.snclirc" ]; then
-  if [ -r "$HOME/.snclirc" ]; then
-    cp -P "$HOME/.snclirc" "$backup_path/.snclirc"
+  if [ -r "$HOME/.snclirc" ] && [ ! -L "$HOME/.snclirc" ]; then
+    cp "$HOME/.snclirc" "$backup_path/.snclirc"
   fi
 fi
 

@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # mcoporter.jsonc
 if [ ! -r "$backup_path/.mcporter/mcporter.jsonc" ]; then
-  if [ -r "$HOME/.mcporter/mcporter.jsonc" ]; then
+  if [ -r "$HOME/.mcporter/mcporter.jsonc" ] && [ ! -L "$HOME/.mcporter/mcporter.jsonc" ]; then
     mkdir -p "$backup_path/.mcporter"
-    cp -P "$HOME/.mcporter/mcporter.jsonc" \
+    cp "$HOME/.mcporter/mcporter.jsonc" \
       "$backup_path/.mcporter/mcporter.jsonc"
   fi
 fi

@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.config/tlrc/config.toml" ]; then
-  if [ -r "$HOME/.config/tlrc/config.toml" ]; then
+  if [ -r "$HOME/.config/tlrc/config.toml" ] && [ ! -L "$HOME/.config/tlrc/config.toml" ]; then
     mkdir -p "$backup_path/.config/tlrc"
-    cp -P "$HOME/.config/tlrc/config.toml" \
+    cp "$HOME/.config/tlrc/config.toml" \
       "$backup_path/.config/tlrc/config.toml"
   fi
 fi

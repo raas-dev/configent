@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.config/hunk/config.toml" ]; then
-  if [ -r "$HOME/.config/hunk/config.toml" ]; then
+  if [ -r "$HOME/.config/hunk/config.toml" ] && [ ! -L "$HOME/.config/hunk/config.toml" ]; then
     mkdir -p "$backup_path/.config/hunk"
-    cp -P "$HOME/.config/hunk/config.toml" \
+    cp "$HOME/.config/hunk/config.toml" \
       "$backup_path/.config/hunk/config.toml"
   fi
 fi

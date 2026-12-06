@@ -18,9 +18,9 @@ config_path="$HOME/.config/configent"
 # shellcheck disable=SC2043
 for file in settings.json; do
   if [ ! -r "$backup_path/.claude/$file" ]; then
-    if [ -r "$HOME/.claude/$file" ]; then
+    if [ -r "$HOME/.claude/$file" ] && [ ! -L "$HOME/.claude/$file" ]; then
       mkdir -p "$backup_path/.claude"
-      cp -P "$HOME/.claude/$file" "$backup_path/.claude/$file"
+      cp "$HOME/.claude/$file" "$backup_path/.claude/$file"
     fi
   fi
   mkdir -p "$HOME/.claude"
@@ -30,7 +30,7 @@ done
 # dirs
 for dir in commands agents hooks; do
   if [ ! -r "$backup_path/.claude/$dir" ]; then
-    if [ -r "$HOME/.claude/$dir" ]; then
+    if [ -r "$HOME/.claude/$dir" ] && [ ! -L "$HOME/.claude/$dir" ]; then
       mkdir -p "$backup_path/.claude/$dir"
       cp -RP "$HOME/.claude/$dir" "$backup_path/.claude/$dir"
     fi
@@ -42,7 +42,7 @@ done
 
 # skills; shared with standard agent skills dir
 if [ ! -r "$backup_path/.claude/skills" ]; then
-  if [ -r "$HOME/.claude/skills" ]; then
+  if [ -r "$HOME/.claude/skills" ] && [ ! -L "$HOME/.claude/skills" ]; then
     mkdir -p "$backup_path/.claude/skills"
     cp -RP "$HOME/.claude/skills" "$backup_path/.claude/skills"
   fi
@@ -53,9 +53,9 @@ ln -sfnv "$config_path/agents/skills" "$HOME/.claude/skills"
 
 # CLAUDE.md; shared with standard AGENTS.md
 if [ ! -r "$backup_path/.claude/CLAUDE.md" ]; then
-  if [ -r "$HOME/.claude/CLAUDE.md" ]; then
+  if [ -r "$HOME/.claude/CLAUDE.md" ] && [ ! -L "$HOME/.claude/CLAUDE.md" ]; then
     mkdir -p "$backup_path/.claude"
-    cp -P "$HOME/.claude/CLAUDE.md" "$backup_path/.claude/CLAUDE.md"
+    cp "$HOME/.claude/CLAUDE.md" "$backup_path/.claude/CLAUDE.md"
   fi
 fi
 mkdir -p "$HOME/.claude"
@@ -65,9 +65,9 @@ ln -sfnv "$config_path/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 # token-optimizer config; freezes hook self-heal throttle so launching omp
 # does not mutate claude-code settings.json (see etc/claude-code/token-optimizer)
 if [ ! -r "$backup_path/.claude/token-optimizer/config.json" ]; then
-  if [ -r "$HOME/.claude/token-optimizer/config.json" ]; then
+  if [ -r "$HOME/.claude/token-optimizer/config.json" ] && [ ! -L "$HOME/.claude/token-optimizer/config.json" ]; then
     mkdir -p "$backup_path/.claude/token-optimizer"
-    cp -P "$HOME/.claude/token-optimizer/config.json" \
+    cp "$HOME/.claude/token-optimizer/config.json" \
       "$backup_path/.claude/token-optimizer/config.json"
   fi
 fi
@@ -84,9 +84,9 @@ fi
 
 # ccstatusline/settings.json
 if [ ! -r "$backup_path/.config/ccstatusline/settings.json" ]; then
-  if [ -r "$HOME/.config/ccstatusline/settings.json" ]; then
+  if [ -r "$HOME/.config/ccstatusline/settings.json" ] && [ ! -L "$HOME/.config/ccstatusline/settings.json" ]; then
     mkdir -p "$backup_path/.config/ccstatusline"
-    cp -P "$HOME/.config/ccstatusline/settings.json" \
+    cp "$HOME/.config/ccstatusline/settings.json" \
       "$backup_path/.config/ccstatusline/settings.json"
   fi
 fi
@@ -97,7 +97,7 @@ ln -sfnv "$config_path/claude-code/ccstatusline/settings.json" \
 ### ~/.agents dir ##############################################################
 
 if [ ! -r "$backup_path/.agents" ]; then
-  if [ -r "$HOME/.agents" ]; then
+  if [ -r "$HOME/.agents" ] && [ ! -L "$HOME/.agents" ]; then
     mkdir -p "$backup_path/.agents"
     cp -RP "$HOME/.agents" "$backup_path/.agents"
   fi

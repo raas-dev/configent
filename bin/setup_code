@@ -33,7 +33,7 @@ else
   backup_path="$repo_path/.backup/.config/$APP_NAME/User"
 fi
 
-if [ ! -d "$backup_path" ] && [ -d "$user_path" ] &&
+if [ ! -d "$backup_path" ] && [ -d "$user_path" ] && [ ! -L "$user_path" ] &&
   mkdir -p "$backup_path" 2>/dev/null; then
   rm -rf "$backup_path"
   cp -RP "$user_path" "$backup_path"

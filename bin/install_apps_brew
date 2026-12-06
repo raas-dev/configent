@@ -40,9 +40,9 @@ backup_path="$this_path/../.backup"
 config_path="$HOME/.config/configent"
 
 if [ ! -r "$backup_path/.homebrew/brew.env" ]; then
-  if [ -r "$HOME/.homebrew/brew.env" ]; then
+  if [ -r "$HOME/.homebrew/brew.env" ] && [ ! -L "$HOME/.homebrew/brew.env" ]; then
     mkdir -p "$backup_path/.homebrew"
-    cp -P "$HOME/.homebrew/brew.env" "$backup_path/.homebrew/brew.env"
+    cp "$HOME/.homebrew/brew.env" "$backup_path/.homebrew/brew.env"
   fi
 fi
 mkdir -p "$HOME/.homebrew"

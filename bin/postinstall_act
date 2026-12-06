@@ -16,9 +16,9 @@ config_path="$HOME/.config/configent"
 
 # backup
 if [ ! -r "$backup_path/.actrc" ]; then
-  if [ -r "$HOME/.actrc" ]; then
+  if [ -r "$HOME/.actrc" ] && [ ! -L "$HOME/.actrc" ]; then
     mkdir -p "$backup_path"
-    cp -P "$HOME/.actrc" "$backup_path/.actrc"
+    cp "$HOME/.actrc" "$backup_path/.actrc"
   fi
 fi
 

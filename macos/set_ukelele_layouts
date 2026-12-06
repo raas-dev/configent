@@ -20,9 +20,9 @@ user_plist_path="$HOME/Library/Preferences/com.apple.HIToolbox.plist"
 ### Backup user's keyboard configuration #######################################
 
 if [ ! -r "$backup_path/com.apple.HIToolbox.plist" ]; then
-  if [ -r "$user_plist_path" ]; then
+  if [ -r "$user_plist_path" ] && [ ! -L "$user_plist_path" ]; then
     mkdir -p "$backup_path"
-    cp -P "$user_plist_path" "$backup_path/com.apple.HIToolbox.plist"
+    cp "$user_plist_path" "$backup_path/com.apple.HIToolbox.plist"
   fi
 fi
 

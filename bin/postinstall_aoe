@@ -25,7 +25,7 @@ if [ ! -r "$backup_path/.agent-of-empires/config.toml" ]; then
   if [ -r "$aoe_path/config.toml" ] &&
     [ ! -L "$aoe_path/config.toml" ]; then
     mkdir -p "$backup_path/.agent-of-empires"
-    cp -aP "$aoe_path/config.toml" "$backup_path/.agent-of-empires/config.toml"
+    cp -RP "$aoe_path/config.toml" "$backup_path/.agent-of-empires/config.toml"
   fi
 fi
 
@@ -34,9 +34,9 @@ ln -sfnv "$config_path/agent-of-empires/config.toml" "$aoe_path/config.toml"
 
 # profiles dir
 if [ ! -r "$backup_path/.agent-of-empires/profiles" ]; then
-  if [ -r "$aoe_path/profiles" ]; then
+  if [ -r "$aoe_path/profiles" ] && [ ! -L "$aoe_path/profiles" ]; then
     mkdir -p "$backup_path/.agent-of-empires"
-    cp -aP "$aoe_path/profiles" "$backup_path/.agent-of-empires/profiles"
+    cp -RP "$aoe_path/profiles" "$backup_path/.agent-of-empires/profiles"
   fi
 fi
 
@@ -46,9 +46,9 @@ ln -sfnv "$config_path/agent-of-empires/profiles" "$aoe_path/profiles"
 
 # sandbox dir
 if [ ! -r "$backup_path/.agent-of-empires/sandbox" ]; then
-  if [ -r "$aoe_path/sandbox" ]; then
+  if [ -r "$aoe_path/sandbox" ] && [ ! -L "$aoe_path/sandbox" ]; then
     mkdir -p "$backup_path/.agent-of-empires"
-    cp -aP "$aoe_path/sandbox" "$backup_path/.agent-of-empires/sandbox"
+    cp -RP "$aoe_path/sandbox" "$backup_path/.agent-of-empires/sandbox"
   fi
 fi
 
