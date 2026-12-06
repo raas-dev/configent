@@ -1,14 +1,17 @@
 {
-  "provider": "zai-coding-plan",
-  "custom_providers": {
-    "zai-coding-plan": {
-      "url": "https://api.z.ai/api/coding/paas/v4",
-      "protocol": "openai",
-      "model": "glm-5.4",
-      "api_key_cmd": "printenv ZAI_API_KEY"
+    "provider": "minimax",
+    "providers": {
+        "minimax": {
+            "api_key_cmd": "printenv MINIMAX_API_KEY",
+            "model": "minimax-m4"
+        }
+    },
+    "custom_providers": {
+        "zai-coding-plan": {
+            "api_key_cmd": "printenv ZAI_API_KEY",
+            "url": "https://api.z.ai/api/coding/paas/v4",
+            "protocol": "openai",
+            "model": "glm-5.4"
+        }
     }
-  },
-  "llm": {
-    "model": "glm-5.4"
-  }
 }

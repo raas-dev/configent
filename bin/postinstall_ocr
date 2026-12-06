@@ -16,9 +16,10 @@ config_path="$HOME/.config/configent"
 
 # config.json
 if [ ! -r "$backup_path/.opencodereview/config.json" ]; then
-  if [ -r "$HOME/.opencodereview/config.json" ]; then
+  if [ -r "$HOME/.opencodereview/config.json" ] &&
+    [ ! -L "$HOME/.opencodereview/config.json" ]; then
     mkdir -p "$backup_path/.opencodereview"
-    cp -P "$HOME/.opencodereview/config.json" \
+    cp "$HOME/.opencodereview/config.json" \
       "$backup_path/.opencodereview/config.json"
   fi
 fi
