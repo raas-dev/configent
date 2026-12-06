@@ -1,41 +1,32 @@
 {
   "meta": {
     "name": "pi",
-    "description": "Pi Coding Agent"
+    "description": "Pi Coding Agent (configent)"
   },
-  "extends": "default",
-  "groups": {
-    "include": [
-      "git_config"
-    ]
-  },
+  "extends": "nolabs-ai/pi",
   "filesystem": {
     "allow": [
+      {
+        "path": "/tmp",
+        "when": "linux"
+      },
       "$WORKDIR",
-      "$HOME/.pi",
       "$HOME/.pi-lens",
       "$HOME/.npm",
       "$HOME/.config/configent/pi",
-      "$HOME/.cache/uv",
-      "$HOME/.local/share/uv",
-      "/tmp"
+      "$HOME/.local/share/uv"
     ],
     "read": [
-      "$HOME/.agents",
       "$HOME/.local/share/mise",
       "$HOME/.local/configent/bin",
       "$HOME/.config/configent/mcp",
       "$HOME/.zai",
       "$HOME/.config/gh",
-      "$HOME/.cargo",
       "$HOME/.bun",
       "$HOME/Library/Application Support/Code",
-      "$HOME/Library/pnpm",
       "$HOME/Applications"
     ],
     "read_file": [
-      "/etc/debian_version",
-      "/etc/mime.types",
       "$HOME/.zshrc",
       "$HOME/.zprofile",
       "$HOME/.bashrc",

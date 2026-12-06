@@ -1,43 +1,30 @@
 {
   "meta": {
     "name": "opencode",
-    "description": "OpenCode"
+    "description": "OpenCode (configent)"
   },
-  "extends": "default",
+  "extends": "nolabs-ai/opencode",
   "allow_parent_of_protected": true,
-  "groups": {
-    "include": [
-      "git_config"
-    ]
-  },
   "filesystem": {
     "allow": [
+      {
+        "path": "/tmp",
+        "when": "linux"
+      },
       "$WORKDIR",
-      "$HOME/.cache",
-      "$HOME/.claude",
-      "$HOME/.config/opencode",
-      "$HOME/.local/share/opencode",
-      "$HOME/.local/share/opentui",
       "$HOME/.local/share/opencode-goal-plugin",
       "$HOME/.local/share/uv/tools",
       "$HOME/.local/state",
       "$HOME/.config/configent/opencode",
-      "/tmp",
-      "$HOME/.npm",
       "$HOME/.zai"
     ],
     "read": [
-      "$HOME/.agents",
       "$HOME/.local/share/mise",
-      "$HOME/.local/share/uv",
       "$HOME/.config/uv",
       "$HOME/.local/configent/bin",
       "$HOME/.config/configent/claude-code",
       "$HOME/.config/configent/mcp",
       "$HOME/.config/gh"
-    ],
-    "allow_file": [
-      "$HOME/.claude.json"
     ],
     "read_file": [
       "$HOME/.zshrc",
@@ -81,9 +68,6 @@
       "EXA_API_KEY",
       "ZAI_API_KEY",
       "MINIMAX_API_KEY"
-    ],
-    "set_vars": {
-      "npm_config_script_shell": "/bin/sh"
-    }
+    ]
   }
 }

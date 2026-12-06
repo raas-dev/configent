@@ -5,9 +5,6 @@
   },
   "extends": "omp",
   "filesystem": {
-    "read_file": [
-      "$HOME/.CFUserTextEncoding"
-    ],
     "suppress_save_prompt": [
       "/Users"
     ]

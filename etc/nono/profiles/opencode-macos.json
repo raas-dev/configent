@@ -6,7 +6,6 @@
   "extends": "opencode",
   "filesystem": {
     "read": [
-      "$HOME/Library/Caches/bun",
       "$HOME/Library/Application Support/Zed/db/0-stable"
     ],
     "read_file": [

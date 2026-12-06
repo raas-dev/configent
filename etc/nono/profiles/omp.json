@@ -1,38 +1,30 @@
 {
   "meta": {
     "name": "omp",
-    "description": "oh-my-pi"
+    "description": "oh-my-pi (configent)"
   },
-  "extends": "default",
-  "groups": {
-    "include": [
-      "git_config"
-    ]
-  },
+  "extends": "nolabs-ai/omp",
   "filesystem": {
     "allow": [
+      {
+        "path": "/tmp",
+        "when": "linux"
+      },
       "$WORKDIR",
-      "$HOME/.omp",
-      "$HOME/.config/configent/omp",
-      "/tmp"
+      "$HOME/.config/configent/omp"
     ],
     "read": [
-      "$HOME/.agents",
-      "$HOME/.claude",
-      "$HOME/.local/share/mise",
       "$HOME/.local/configent/bin",
       "$HOME/.config/configent/claude-code",
       "$HOME/.config/configent/mcp"
     ],
     "read_file": [
+      "$HOME/.config/opencode/opencode.json",
       "$HOME/.zshrc",
       "$HOME/.zprofile",
       "$HOME/.bashrc",
       "$HOME/.bash_profile",
-      "$HOME/.profile",
-      "$HOME/.cargo/bin/cargo",
-      "$HOME/.claude/settings.json",
-      "$HOME/.config/opencode/opencode.json"
+      "$HOME/.profile"
     ],
     "suppress_save_prompt": [
       "$HOME"

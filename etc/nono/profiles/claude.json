@@ -1,20 +1,17 @@
 {
   "meta": {
     "name": "claude",
-    "description": "Claude Code CLI"
+    "description": "Claude Code CLI (configent)"
   },
-  "extends": "default",
-  "groups": {
-    "include": [
-      "git_config"
-    ]
-  },
+  "extends": "nolabs-ai/claude",
   "filesystem": {
     "allow": [
+      {
+        "path": "/tmp",
+        "when": "linux"
+      },
       "$WORKDIR",
-      "$HOME/.claude",
-      "$HOME/.config/configent/claude-code",
-      "/tmp"
+      "$HOME/.config/configent/claude-code"
     ],
     "read": [
       "$HOME/.agents",
@@ -23,7 +20,6 @@
       "$HOME/.config/configent/mcp"
     ],
     "allow_file": [
-      "$HOME/.claude.json",
       "$HOME/.config/ccstatusline/settings.json"
     ],
     "read_file": [
@@ -31,8 +27,7 @@
       "$HOME/.zprofile",
       "$HOME/.bashrc",
       "$HOME/.bash_profile",
-      "$HOME/.profile",
-      "$HOME/.claude.json.lock"
+      "$HOME/.profile"
     ],
     "suppress_save_prompt": [
       "$HOME"
