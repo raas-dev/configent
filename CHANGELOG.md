@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.0](https://github.com/raas-dev/configent/compare/1.254.5...1.255.0) (2026-12-06)
+
+### Features
+
+* **ai-commit:** add n to regenerate message ([6f9f68a](https://github.com/raas-dev/configent/commit/6f9f68abd944ca6a65ffc0a46f93191a65645482))
+
+### Fixes
+
+* **install:** skip symlinked configs when backing up ([77700a2](https://github.com/raas-dev/configent/commit/77700a29659b4f7391eee222c13832856637245d))
+
 ## [1.254.5](https://github.com/raas-dev/configent/compare/1.254.4...1.254.5) (2026-12-06)
 
 ### Fixes
