@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.254.5](https://github.com/raas-dev/configent/compare/1.254.4...1.254.5) (2026-12-06)
+
+### Fixes
+
+* **nono:** allow billion-context, chisle, plannotator paths ([e989fb3](https://github.com/raas-dev/configent/commit/e989fb3e6c8271888809766acd48832e2c4f2d6c))
+* **nono:** expose configent dir and scope state path ([9c04aed](https://github.com/raas-dev/configent/commit/9c04aedcf2aa87362d8b710d55d56fefb1342af8))
+* **nono:** set external sandbox policy on Linux for proxy profiles ([f64a027](https://github.com/raas-dev/configent/commit/f64a027b05811422ceeadb1eb6f0056b1bf78ab1))
+* **telemetry:** scrub secrets from all events ([6afb90a](https://github.com/raas-dev/configent/commit/6afb90a997d7bf5b1edc95ee50015ba0d570e4d8))
+
 ## [1.254.4](https://github.com/raas-dev/configent/compare/1.254.3...1.254.4) (2026-12-05)
 
 ### Fixes
