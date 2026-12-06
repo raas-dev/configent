@@ -3,7 +3,7 @@
     "providers": {
         "minimax": {
             "api_key_cmd": "printenv MINIMAX_API_KEY",
-            "model": "minimax-m4"
+            "model": "MiniMax-M3.1-Flash"
         }
     },
     "custom_providers": {
