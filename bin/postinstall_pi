@@ -84,3 +84,6 @@ ln -sfnv "$config_path/pi/workflows/settings.json" \
 
 # (pre-)install or update extensions (requires npm in PATH)
 command -v mise >/dev/null && mise exec node -- pi update --extensions
+
+# refresh built-in provider model catalog (avoids "No models match pattern")
+command -v mise >/dev/null && mise exec node -- pi update --models
