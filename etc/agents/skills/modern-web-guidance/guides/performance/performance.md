@@ -2,7 +2,7 @@
 
 ## Critical Rendering Path (CRP) Optimization
 
-The Critical Rendering Path dictates how quickly the browser converts HTML, CSS, and JavaScript into painted pixels.
+The Critical Rendering Path dictates how quickly the browser converts HTML, CSS, and JavaScript into painted pixels. 
 
 ### DOs
 *   **DO inline critical CSS**: Extract styles necessary for above-the-fold content and inject them directly into the HTML `<head>`. Defer the rest of the stylesheet.
@@ -67,11 +67,11 @@ LCP measures the time required to render the largest visible text or image block
 **HTML: LCP Image Optimization**
 ```html
 <!-- Standard LCP Image -->
-<img
-  src="/images/hero.webp"
-  alt="Hero Product"
-  fetchpriority="high"
-  width="1200"
+<img 
+  src="/images/hero.webp" 
+  alt="Hero Product" 
+  fetchpriority="high" 
+  width="1200" 
   height="600"
 >
 
@@ -84,7 +84,7 @@ LCP measures the time required to render the largest visible text or image block
 
 ## Interaction to Next Paint (INP) & Main Thread Unblocking
 
-INP measures the latency of all interactive events across the page's lifecycle. Poor INP is caused by long-running JavaScript tasks blocking the main thread.
+INP measures the latency of all interactive events across the page's lifecycle. Poor INP is caused by long-running JavaScript tasks blocking the main thread. 
 
 ### DOs
 *   **DO break up long tasks**: Any JavaScript execution exceeding 50ms should be split. Yield to the main thread frequently so the browser can process pending user inputs.
@@ -113,7 +113,7 @@ async function yieldToMain() {
 async function processLargeList(items) {
   for (let i = 0; i < items.length; i++) {
     processItem(items[i]);
-
+    
     // Yield every 50 iterations to allow rendering/interaction
     if (i % 50 === 0) {
       await yieldToMain();
@@ -218,12 +218,12 @@ Images typically represent the largest payload on a given web page. Optimization
   <!-- Modern Formats with Source Negotiation -->
   <source type="image/avif" srcset="hero-400w.avif 400w, hero-800w.avif 800w" sizes="(max-width: 600px) 100vw, 50vw">
   <source type="image/webp" srcset="hero-400w.webp 400w, hero-800w.webp 800w" sizes="(max-width: 600px) 100vw, 50vw">
-
+  
   <!-- Fallback + Dimensions + Priority for Above-The-Fold -->
-  <img
-    src="hero-800w.jpg"
-    alt="Descriptive text"
-    width="800"
+  <img 
+    src="hero-800w.jpg" 
+    alt="Descriptive text" 
+    width="800" 
     height="600"
     fetchpriority="high"
     loading="eager"
@@ -231,10 +231,10 @@ Images typically represent the largest payload on a given web page. Optimization
 </picture>
 
 <!-- Below-The-Fold Image -->
-<img
-    src="footer-icon.png"
-    alt="Footer Logo"
-    width="100"
+<img 
+    src="footer-icon.png" 
+    alt="Footer Logo" 
+    width="100" 
     height="100"
     loading="lazy"
 >
@@ -346,11 +346,11 @@ Video payloads are among the heaviest assets. Optimization focuses on reducing b
 
 **HTML: Accessible and Dynamic Video Loader**
 ```html
-<video
-  controls
-  width="1200"
+<video 
+  controls 
+  width="1200" 
   height="675"
-  poster="/images/video-poster.webp"
+  poster="/images/video-poster.webp" 
   preload="none"
   loading="lazy"
 >

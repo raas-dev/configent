@@ -49,7 +49,7 @@ Add `scroll-padding-top` to the scrollport and set the value to be equal or grea
 ```css
 html {
   /* Accounts for the height of the header */
-  scroll-padding-top: var(--header-height);
+  scroll-padding-top: var(--header-height); 
 }
 ```
 
@@ -126,21 +126,21 @@ function getScrollParent(node) {
 
 document.querySelectorAll('.sticky-container').forEach(container => {
   const root = getScrollParent(container);
-
+  
   const topOffset = parseFloat(getComputedStyle(container).top) || 0;
-
+  
   const observer = new IntersectionObserver(
     ([e]) => {
       // Toggle the fallback class on the sticky header container
       e.target.classList.toggle('is-stuck', e.intersectionRatio < 1);
     },
-    {
+    { 
       root: root,
       threshold: [1],
-      rootMargin: `-${topOffset + 1}px 0px 0px 0px`
+      rootMargin: `-${topOffset + 1}px 0px 0px 0px` 
     }
   );
-
+  
   observer.observe(container);
 });
 ```

@@ -26,9 +26,9 @@ Apply `content-visibility: auto` to large, self-contained containers that repres
 .board-column {
   /* Apply containment boundaries */
   content-visibility: auto;
-
+  
   /* Mandatory: Provide a placeholder size to prevent layouts shifts.
-     For a vertical column, define a reasonable width and height.
+     For a vertical column, define a reasonable width and height. 
      - 'auto' is optional and enables the browser to remember the actual size
        once rendered. It must be paired with a <length> value to be used for
        the first render.
@@ -52,8 +52,8 @@ Ensure that interactions occurring inside the column benefit from the containmen
 function moveItemToColumn(itemId, columnId) {
   const item = document.getElementById(itemId);
   const column = document.getElementById(columnId);
-
-  // The browser will only reflow this specific column,
+  
+  // The browser will only reflow this specific column, 
   // not the entire board layout!
   column.appendChild(item);
 }

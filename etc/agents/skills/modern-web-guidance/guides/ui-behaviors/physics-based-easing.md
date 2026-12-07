@@ -77,7 +77,7 @@ For browsers that do not support `linear()`, provide a standard easing function 
 .element {
   /* Fallback for older browsers (standard smooth exit) */
   transition: transform 0.8s ease-out;
-
+  
   /* Modern browsers will override with the physics-based easing */
   transition-timing-function: linear(0, 1.1, 0.95, 1.02, 1);
 }
@@ -95,7 +95,7 @@ Optional: If a high-fidelity physics animation is critical even in older browser
 const supportsLinearEasing = window.CSS && CSS.supports('animation-timing-function', 'linear(0, 1)');
 
 if (!supportsLinearEasing) {
-  /*
+  /* 
      Example using Motion (motion.dev) for a spring fallback.
      This should only be initialized if native CSS support is missing.
   */

@@ -200,7 +200,7 @@ if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &
       animation.currentTime = progress;
     });
   };
-
+    
   scroller.addEventListener('scroll', tick);
   tick();
 }

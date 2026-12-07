@@ -40,7 +40,7 @@ The `contain-intrinsic-size` CSS shorthand property acts as a placeholder dimens
 .heavy-section-deferred {
   /* MANDATORY: Skips rendering calculations when off-screen */
   content-visibility: auto;
-
+  
   /* Mandatory: Provide an estimated size to prevent layouts shifts.
     - 'auto' is optional and enables the browser to remember the actual size
       once rendered. It must be paired with a <length> value to be used for
@@ -50,7 +50,7 @@ The `contain-intrinsic-size` CSS shorthand property acts as a placeholder dimens
     - '150px' is the estimated height of this element. This can be any valid
       CSS <length> value.
    */
-  contain-intrinsic-size: auto none auto 150px;
+  contain-intrinsic-size: auto none auto 150px; 
 }
 ```
 

@@ -77,7 +77,7 @@ When a content card links to a primary destination, also contains other interact
 }
 ```
 
-- Elevate interactive elements with `position: relative; z-index: 1` so they remain operable. Target types of elements (e.g. `a, button`) rather than requiring opt-in via classes.
+- Elevate interactive elements with `position: relative; z-index: 1` so they remain operable. Target types of elements (e.g. `a, button`) rather than requiring opt-in via classes. 
 - Do NOT apply `z-index` to entire containers as that would make them capture pointer events that don't produce any action.
 
 ```css
@@ -99,7 +99,7 @@ When a content card links to a primary destination, also contains other interact
 			outline: none; /* Draw it on the card instead */
 		}
 	}
-
+	
 	&:has(a.card-link:focus-visible) {
 		/* Focus ring */
 	}

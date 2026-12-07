@@ -61,7 +61,7 @@ Avoid using the detector on very short phrases or single words, as accuracy drop
 ## Security and Environment
 
 - **Iframes:** Cross-origin iframes require an explicit Permissions Policy to access the API.
-
+  
   ```html
   <iframe
     src="https://cross-origin.example.com/"

@@ -33,7 +33,7 @@ Give the wrapper a `role="region"` attribute to communicate its purpose. Provide
     </thead>
     <tbody>
       <tr>
-        <!-- Row header remains sticky horizontally on desktop,
+        <!-- Row header remains sticky horizontally on desktop, 
              and becomes a sticky card header on mobile -->
         <th>Alex Rivera</th>
         <td>Engineer</td>

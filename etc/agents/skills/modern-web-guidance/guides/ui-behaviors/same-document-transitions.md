@@ -12,7 +12,7 @@ The **View Transitions API** allows you to specify element pairs that exist in d
 
 ### Step 1: Wrap State Changes in `startViewTransition`
 
-For Single-Page Applications (SPAs) or simple state changes, wrap the logic that updates the DOM in `document.startViewTransition`. The browser captures a snapshot of the current state, runs the update, and then captures the new state.
+For Single-Page Applications (SPAs) or simple state changes, wrap the logic that updates the DOM in `document.startViewTransition`. The browser captures a snapshot of the current state, runs the update, and then captures the new state. 
 
 ```javascript
 function navigate(view) {
@@ -47,7 +47,7 @@ function updateDOM(clickedTransitionName){
 
 2. **Dynamic list item:** Assign the element on the detail page a `view-transition-name`, and apply that name to the item on the list page when it is selected. Remove the `view-transition-name` from the item on the list page when returning to the list page.
 
-The `#hero` element on the detail page and the selected `.thumbnail` element on the list page share a `view-transition-name`.
+The `#hero` element on the detail page and the selected `.thumbnail` element on the list page share a `view-transition-name`. 
 
 ```css
 #hero{
@@ -77,7 +77,7 @@ function goFromListToDetail(e){
     document.body.classList.add("detail");
     // MANDATORY Accessibility Routing: Route focus to the newly revealed heading to announce context and preserve logical tab flow
     document.getElementById("detail-heading")?.focus();
-    return; // MANDATORY: End function execution if view transitions are not supported.
+    return; // MANDATORY: End function execution if view transitions are not supported.  
   }
   const transition = document.startViewTransition(() => {
     document.body.classList.add("detail");

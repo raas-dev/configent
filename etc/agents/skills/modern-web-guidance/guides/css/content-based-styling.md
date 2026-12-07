@@ -96,7 +96,7 @@ If server-side rendering is not an option, you must use a small script with `CSS
     flex-direction: row;
     align-items: center;
   }
-
+  
   .article-card:not(.has-image) {
     background-color: #f9f9f9;
   }
@@ -109,7 +109,7 @@ If server-side rendering is not an option, you must use a small script with `CSS
 if (!CSS.supports('selector(:has(*))')) {
   // Find all components that need checking
   const cards = document.querySelectorAll('.article-card');
-
+  
   cards.forEach(card => {
     // If the critical content exists, manually add the fallback class
     if (card.querySelector('img')) {

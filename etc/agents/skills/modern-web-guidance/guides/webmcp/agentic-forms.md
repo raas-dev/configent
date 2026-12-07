@@ -8,7 +8,7 @@ The Declarative API transforms standard HTML `<form>` elements into WebMCP tools
 
 *   `toolname`: Unique name for the tool.
 *   `tooldescription`: What the tool does and when an agent should use it. Do not list the form's fields, options, or limits: the browser already includes them in the schema it builds from the form controls.
-*   `toolautosubmit`: (Optional) If present, the agent can submit the form without waiting for user interaction.
+*   `toolautosubmit`: (Optional) If present, the agent can submit the form without waiting for user interaction. 
 *   `toolparamdescription`: (Optional) Provides a way to define a property description within the JSON Schema. Use it to explain what the value means (for example, with sample values), not to repeat the control's options or limits.
     *   **Resolution Order**: The browser uses `toolparamdescription` if present. In its absence, it uses the `textContent` of the associated `<label>` (skipping labelable descendants). If no label exists, it falls back to the `aria-description`.
     *   **Grouping (Fieldsets)**: To attach a description to a group of related elements (like `<input type="radio">` buttons), place `toolparamdescription` on the nearest parent `<fieldset>` element so it applies to the parameter group as a whole.
@@ -16,15 +16,15 @@ The Declarative API transforms standard HTML `<form>` elements into WebMCP tools
 ### Example
 
 ```html
-<form toolname="search-cars"
-      tooldescription="Perform a car make/model search"
+<form toolname="search-cars" 
+      tooldescription="Perform a car make/model search" 
       toolautosubmit>
   <label for="make">Vehicle Make</label>
   <input type="text" id="make" name="make" required>
-
+  
   <label for="model">Vehicle Model</label>
   <input type="text" id="model" name="model" toolparamdescription="e.g., 330i, F-150" required>
-
+  
   <button type="submit">Search</button>
 </form>
 ```

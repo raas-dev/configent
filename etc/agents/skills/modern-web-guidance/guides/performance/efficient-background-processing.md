@@ -25,7 +25,7 @@ Set `content-visibility: auto` on the heavy container and provide a placeholder 
 .heavy-component {
   /* Defer rendering work when off-screen */
   content-visibility: auto;
-
+  
   /* Mandatory: Provide a placeholder size to prevent layouts shifts.
     - 'auto' is optional and enables the browser to remember the actual size
       once rendered. It must be paired with a <length> value to be used for

@@ -44,7 +44,7 @@ const options = supportsDevicePixelContentBox
 observer.observe(canvas, options);
 ```
 
-4. Render the HTML content to the canvas inside a `canvas.onpaint` event handler.
+4. Render the HTML content to the canvas inside a `canvas.onpaint` event handler. 
 - In 2D context, use the `drawElementImage` method. It draws the last snapshot of a `drawable` element, and its drawable subtree (excluding other drawable children), starting at the element's border box, before CSS transforms:
 
 ```js
@@ -255,7 +255,7 @@ Use these options to control hit testing:
     <canvas id="canvas" style="width: 400px; height: 200px;" content="drawable">
         <input id="element" drawable>
     </canvas>
-
+    
     <button id="download">Download Image</button>
 
     <script>
@@ -287,8 +287,8 @@ Use these options to control hit testing:
             canvas.height = dpc ? dpc[0].blockSize : Math.round(entry.contentRect.height * window.devicePixelRatio);
             canvas.requestPaint();
         });
-        const supportsDevicePixelContentBox =
-            typeof ResizeObserverEntry !== 'undefined' &&
+        const supportsDevicePixelContentBox = 
+            typeof ResizeObserverEntry !== 'undefined' && 
             'devicePixelContentBoxSize' in ResizeObserverEntry.prototype;
         const options = supportsDevicePixelContentBox ? { box: 'device-pixel-content-box' } : {};
         observer.observe(canvas, options);
@@ -319,8 +319,8 @@ Unsupported in: Firefox and Safari.
 
 The HTML-in-Canvas API is not currently supported in all modern browsers, thus a fallback strategy is typically required. However, given the improved performance benefits of this API, HTML-in-Canvas should be used if the browser supports it.
 
-For the use case where HTML content needs to be exported from a canvas, use libraries like `html2canvas`, `dom-to-image`, or `snapdom`.
+For the use case where HTML content needs to be exported from a canvas, use libraries like `html2canvas`, `dom-to-image`, or `snapdom`. 
 
-To capture HTML interactions frame by frame, for example, for streaming, capture DOM mutations using libraries like `rrweb`.
+To capture HTML interactions frame by frame, for example, for streaming, capture DOM mutations using libraries like `rrweb`. 
 
 Alternatively, implement a warning that HTML media export is not supported in the browser because it doesn't support HTML-in-Canvas.

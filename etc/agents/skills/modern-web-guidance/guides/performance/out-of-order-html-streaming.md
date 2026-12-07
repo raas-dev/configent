@@ -109,7 +109,7 @@ The browser provides a suite of 24 methods (6 actions, each with 4 variations) t
 
 #### Key Concepts
 
-* **Safe vs. Unsafe**:
+* **Safe vs. Unsafe**: 
   * **Safe** methods (e.g., `setHTML()`) use a built-in sanitizer by default to strip potentially dangerous content like `<script>` tags. You can pass a custom `Sanitizer` object in the options to apply in addition to the default sanitizer.
   * **Unsafe** methods (e.g., `setHTMLUnsafe()`) do not sanitize by default, but you can still pass a custom `Sanitizer`. To allow scripts to execute in the new content, you must explicitly pass `{ runScripts: true }` in the options. **IMPORTANT**: Only use unsafe methods with trusted content where safe methods would not work.
 * **Static vs. Streaming**:
@@ -158,7 +158,9 @@ Browser support for HTML setter methods: Limited availability.
 Supported by: Chrome 157 (Nov 2026) and Edge 157 (Nov 2026).
 Unsupported in: Firefox and Safari.
 
-HTML streaming setters is not natively supported by any major browser yet.
+Browser support for HTML streaming setters: Limited availability.
+Supported by: Chrome 157 (Nov 2026) and Edge 157 (Nov 2026).
+Unsupported in: Firefox and Safari.
 
 Browser support for HTML processing instructions: Limited availability.
 Supported by: Chrome 150 (Jun 2026) and Edge 150 (Jul 2026).

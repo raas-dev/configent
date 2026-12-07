@@ -44,7 +44,7 @@ Using `maskContentUnits="objectBoundingBox"` inside the SVG mask ensures that th
   width: 200px;
   height: 200px;
   object-fit: cover;
-
+  
   /* Apply the SVG mask ID with standard and webkit-prefixed properties */
   -webkit-mask-image: url(#splat-mask);
   mask-image: url(#splat-mask);

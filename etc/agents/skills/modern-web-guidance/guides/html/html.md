@@ -33,7 +33,7 @@
 - **DON'T** use generic `<div>` or `<span>` when semantic elements exist, for instance for interactive elements, headings, or independently reusable self-contained content.
 - **DON'T** use boolean attributes with redundant values (e.g., use `disabled`, not `disabled="disabled"`).
 - **DON'T** use generic elements with added ARIA roles or states when native elements with built-in semantics and behavior exist.
-- **DON'T** change the native semantics of elements with ARIA unless it is a critical requirement.
+- **DON'T** change the native semantics of elements with ARIA unless it is a critical requirement. 
 - **DON'T** use `role="presentation"` or `aria-hidden="true"` on focusable elements or their parents and ancestors.
 - **DON'T** disable page zooming capabilities.
 - **DON'T** use more than one `banner`, `main`, or `contentinfo` landmark per page
@@ -109,8 +109,8 @@
 
 <!-- Image with caption -->
 <figure>
-  <img
-    src="architecture-diagram.webp"
+  <img 
+    src="architecture-diagram.webp" 
     alt="Diagram showing the flow between Client, API Gateway, and Microservices"
     width="800"
     height="450"
@@ -144,7 +144,7 @@
 - **DO** apply `loading="lazy"` to off-screen images and iframes to defer bandwidth.
 - **DO** specify `width` and `height` on all `<img>` tags to preserve aspect ratio and prevent Layout Shifts (CLS).
 - **DO** use the `srcset` attribute on `<img>`s for adding multiple versions of the same image at different sizes.
-- **DO** use the `<picture>` element with a fallback `<img>` for more fine-grained image control like switching between image formats, image sizes, and cropping images at different device sizes.
+- **DO** use the `<picture>` element with a fallback `<img>` for more fine-grained image control like switching between image formats, image sizes, and cropping images at different device sizes. 
 
 - **DON'T** apply `loading="lazy"` to above-the-fold or hero images. This delays LCP.
 - **DON'T** overuse `fetchpriority="high"`; prioritization is a zero-sum mechanism. Use `fetchpriority="low"` to demote non-critical trackers or later carousel items.
@@ -153,52 +153,52 @@
 
 ```html
 <!-- High-priority hero image with responsive sizes -->
-<img
-  src="hero-large.webp"
+<img 
+  src="hero-large.webp" 
   srcset="hero-small.webp 480w, hero-medium.webp 800w, hero-large.webp 1200w"
   sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 70vw"
-  alt="Main product view"
-  fetchpriority="high"
-  width="1200"
+  alt="Main product view" 
+  fetchpriority="high" 
+  width="1200" 
   height="600"
 >
 
 <!-- Art direction and format switching with <picture> -->
 <picture>
   <!-- Mobile Art Direction: Different aspect ratio (square) and format (AVIF) -->
-  <source
-    media="(max-width: 600px)"
-    srcset="hero-mobile.avif 1x, hero-mobile-2x.avif 2x"
+  <source 
+    media="(max-width: 600px)" 
+    srcset="hero-mobile.avif 1x, hero-mobile-2x.avif 2x" 
     type="image/avif"
-    width="600"
+    width="600" 
     height="600"
   >
-  <source
-    media="(max-width: 600px)"
+  <source 
+    media="(max-width: 600px)" 
     srcset="hero-mobile.webp 1x, hero-mobile-2x.webp 2x"
-    width="600"
+    width="600" 
     height="600"
   >
-
+  
   <!-- Desktop: Modern format for primary layout -->
   <source srcset="hero-desktop.avif" type="image/avif">
 
   <!-- Fallback img defines the default aspect ratio (2:1) -->
-  <img
-    src="hero-desktop.webp"
-    alt="Platform dashboard overview"
-    width="1200"
+  <img 
+    src="hero-desktop.webp" 
+    alt="Platform dashboard overview" 
+    width="1200" 
     height="600"
     loading="lazy"
   >
 </picture>
 
 <!-- Low-priority decorative footer image -->
-<img
-  src="footer-art.png"
-  alt=""
-  loading="lazy"
-  width="200"
+<img 
+  src="footer-art.png" 
+  alt="" 
+  loading="lazy" 
+  width="200" 
   height="100"
 >
 ```
@@ -240,10 +240,10 @@ See `declarative-dialog-popover-control` (via `npx -y modern-web-guidance@latest
 <script>
   const dialog = document.getElementById("fav-modal");
   const openModal = document.getElementById("show-dialog");
-
+  
   // Show modal dialog
   openModal.addEventListener('click', () => dialog.showModal());
-
+  
   // Listen for the 'close' event to retrieve the user's choice (returnValue)
   dialog.addEventListener('close', () => {
     console.log(dialog.returnValue); // "confirm" or "cancel"
@@ -366,7 +366,7 @@ See `forms` (via `npx -y modern-web-guidance@latest retrieve "forms"`) for more 
 - **DO** set `width` and `height` to prevent layout shifts (CLS) on `<video>` elements.
 - **DO** provide a `poster` image fallback for videos.
 - **DO** include subtitles and captions with `<track>`.
-- **DO** ensure background videos are `muted`, provide users with full control over playback, and use `role="none"` or `aria-hidden="true"`. The `controls` attribute must also be omitted to make sure the video is not focusable.
+- **DO** ensure background videos are `muted`, provide users with full control over playback, and use `role="none"` or `aria-hidden="true"`. The `controls` attribute must also be omitted to make sure the video is not focusable.  
 
 - **DON'T** rely on JS for basic video controls if native `controls` attribute is sufficient.
 - **DON'T** apply `role="none"` or `aria-hidden="true"` to focusable elements (such as embedded interactive `<iframe>` components). Hiding elements from the assistive technology tree while leaving them accessible to sequential keyboard navigation violates core accessibility heuristics. The background video exception holds solely because omitting the `controls` attribute renders the `<video>` element fully non-focusable.
@@ -375,10 +375,10 @@ See `forms` (via `npx -y modern-web-guidance@latest retrieve "forms"`) for more 
 ### Code Example
 
 ```html
-<video
-  controls
-  width="800"
-  height="450"
+<video 
+  controls 
+  width="800" 
+  height="450" 
   poster="poster.webp"
 >
   <source src="intro.webm" type="video/webm">
@@ -410,8 +410,8 @@ See `forms` (via `npx -y modern-web-guidance@latest retrieve "forms"`) for more 
     const updateProgress = (percent, hue) => {
       const bar = document.querySelector('.loading-bar');
       bar.value = percent;
-
-      // Update dynamic style variable
+      
+      // Update dynamic style variable 
       if (hue) bar.style.setProperty('--brand-hue', hue);
     };
 

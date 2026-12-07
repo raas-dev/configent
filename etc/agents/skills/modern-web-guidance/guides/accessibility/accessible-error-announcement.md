@@ -1,7 +1,7 @@
 # Accessible Error Announcement
 
 ## The Problem
-Standard HTML5 validation provides visual feedback (via `:invalid` or `:user-invalid`), but it doesn't automatically synchronize with accessibility attributes like `aria-invalid`.
+Standard HTML5 validation provides visual feedback (via `:invalid` or `:user-invalid`), but it doesn't automatically synchronize with accessibility attributes like `aria-invalid`. 
 
 If you use standard `:invalid` styling, screen readers might announce "Invalid entry" the moment a user tabs into a required field that is currently empty. This creates a disruptive experience for users using assistive technologies, as the error is announced before interaction has occurred.
 
@@ -26,10 +26,10 @@ Link your input to its error message by setting the input's `data-error` attribu
 <form>
   <div class="field">
     <label for="email">Email</label>
-    <input
-      type="email"
-      id="email"
-      required
+    <input 
+      type="email" 
+      id="email" 
+      required 
       data-error="email-error"
     >
     <span id="email-error" class="error-msg">

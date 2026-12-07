@@ -110,7 +110,7 @@ If the tooltip text is particularly long, use an inner container in the tooltip 
 .tooltip-content-inner {
   max-block-size: calc(50dvb - var(--trigger-height));
   overflow-block: auto;
-}
+} 
 ```
 
 ## Best practices

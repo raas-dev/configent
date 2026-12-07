@@ -1,5 +1,5 @@
 # Custom Button Actions
-The Invoker Commands API allows buttons to trigger actions on target elements declaratively using HTML attributes.
+The Invoker Commands API allows buttons to trigger actions on target elements declaratively using HTML attributes. 
 This approach reduces the need for manual event listeners and decouples the UI from implementation details.
 For custom, application-specific actions, you can define your own command names. Custom commands must be prefixed with a double dash (`--`) to avoid collisions with future built-in browser commands.
 
@@ -127,7 +127,7 @@ document.getElementById('action-target').addEventListener('command', (event) => 
 
   if (command === '--spin') {
     const isSpun = target.classList.toggle('is-spun');
-
+    
     // Polyfill tip: Manually update ARIA to match the new state
     source?.setAttribute('aria-pressed', isSpun);
   }
@@ -168,8 +168,8 @@ if (!globalThis.CommandEvent) {
     const command = button.getAttribute('command');
 
     if (target && command) {
-      target.dispatchEvent(new CommandEvent('command', {
-        command,
+      target.dispatchEvent(new CommandEvent('command', { 
+        command, 
         source: button,
       }));
     }

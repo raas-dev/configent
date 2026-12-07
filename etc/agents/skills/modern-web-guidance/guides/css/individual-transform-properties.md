@@ -44,7 +44,7 @@ The primary benefit is the ability to define overlapping animations or transitio
 .card {
   /* Define independent animations that don't overwrite each other */
   animation: float 3s infinite ease-in-out;
-
+  
   /* Transition only the scale property for hover states */
   transition: scale 0.3s ease;
 

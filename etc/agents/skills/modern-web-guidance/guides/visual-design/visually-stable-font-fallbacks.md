@@ -22,7 +22,7 @@ Apply the property to the element or a parent container. This ensures that if th
   font-size: 1rem;
 
   /* MANDATORY: Normalize the font size based on the primary font's x-height.
-     This ensures that if 'Arial' is used as a fallback, it is scaled
+     This ensures that if 'Arial' is used as a fallback, it is scaled 
      to match the x-height of 'MyWebFont'. */
   font-size-adjust: from-font;
 }
@@ -46,6 +46,6 @@ Ensure that the `font-size-adjust` value correctly aligns the fallback. You can 
 Baseline status for font-size-adjust: Newly available. It's been Baseline since 2024-07-25.
 Supported by: Chrome 127 (Jul 2024), Edge 127 (Jul 2024), Firefox 118 (Sep 2023), and Safari 17 (Sep 2023).
 
-In browsers that do not support `font-size-adjust`, the font will be rendered at its default scale. This may result in layout shifts or changes in readability during font swaps.
+In browsers that do not support `font-size-adjust`, the font will be rendered at its default scale. This may result in layout shifts or changes in readability during font swaps. 
 
 To mitigate this without `font-size-adjust`, you can use the `@font-face` descriptors `size-adjust`, `ascent-override`, and `descent-override` to manually tune fallback fonts, though these are more complex to calculate than a single `font-size-adjust` value.

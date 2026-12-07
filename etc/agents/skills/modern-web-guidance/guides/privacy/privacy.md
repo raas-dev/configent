@@ -91,21 +91,21 @@ Clear-Site-Data: "*"
 ```
 
 ### 3. Security and Data Handling for Privacy
-
+ 
 Privacy relies on a foundation of secure coding. Vulnerabilities in the application or insecure storage directly lead to privacy violations.
-
+ 
 #### DOs:
 *   **DO** scrub Personally Identifiable Information (PII) from application logs. Use automated masking for emails, tokens, and IDs.
 *   **DO** use `HttpOnly` flags for cookies storing session identifiers to prevent other scripts from accessing them.
 *   **DO** implement rate limiting on sensitive endpoints (e.g., user search or profile views) to prevent bulk data scraping.
 *   **DO** use **CHIPS (Cookies Having Independent Partitioned State)** by appending the `Partitioned` attribute for 1:1 embeds that do not share state across top-level sites.
-
+ 
 #### DON'Ts:
 *   **DON'T** store sensitive tokens or PII in `localStorage`, as it is accessible by any embedded script.
 *   **DON'T** rely on unpartitioned `SameSite=None` cookies.
-
+ 
 #### Code Examples:
-
+ 
 **Secure Session Cookie (HTTP)**
 ```http
 Set-Cookie: session_id=xyz123; Secure; HttpOnly; SameSite=Lax
@@ -136,7 +136,7 @@ Third-party scripts and resources are a common source of privacy leaks. You are 
 **Privacy-Preserving Social Sharing (HTML)**
 ```html
 <!-- No JS SDK required -->
-<a href="https://x.com/intent/tweet?text=Check%20this%20out&url=https%3A%2F%2Fexample.com"
+<a href="https://x.com/intent/tweet?text=Check%20this%20out&url=https%3A%2F%2Fexample.com" 
    rel="noopener" target="_blank">
    Share on X
 </a>

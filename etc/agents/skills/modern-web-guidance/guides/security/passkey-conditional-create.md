@@ -4,7 +4,7 @@ This guide details how to automatically and silently register a passkey for a us
 
 ## The Right Trigger Moment
 
-Automatic passkey creation (also known as Conditional Create or silent post-login promotion) MUST only be triggered **immediately after a successful, full sign-in that involved a password**.
+Automatic passkey creation (also known as Conditional Create or silent post-login promotion) MUST only be triggered **immediately after a successful, full sign-in that involved a password**. 
 * Do not attempt conditional creation for passwordless flows (e.g., magic links, SMS OTP, or identity federation).
 * If multi-factor authentication is required, you MUST wait until all factors have succeeded before initiating conditional creation.
 * Ensure a valid, authenticated user session is active before making requests to creation endpoints.
@@ -61,14 +61,14 @@ async function triggerConditionalCreate(loginAbortController) {
   let credential;
   try {
     // 3. Invoke silent credentials creation prompt
-    credential = await navigator.credentials.create({
+    credential = await navigator.credentials.create({ 
       publicKey,
       mediation: 'conditional' // Silent background creation mediation
     });
   } catch (e) {
     // 4. Silently swallow common WebAuthn browser exceptions
     if (['InvalidStateError', 'NotAllowedError', 'AbortError'].includes(e.name)) {
-      return;
+      return; 
     }
     console.error('Unexpected conditional create error:', e);
     return;

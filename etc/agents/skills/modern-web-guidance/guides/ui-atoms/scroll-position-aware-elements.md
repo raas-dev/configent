@@ -81,7 +81,7 @@ If `container-scroll-state-queries` is not supported, the floating element will 
     visibility: hidden;
     opacity: 0;
   }
-
+  
   @container scroll-state(scrollable: top) {
     .back-to-top {
       visibility: visible;

@@ -123,8 +123,8 @@ MANDATORY: Define the complexity rule using a Regex Lookahead pattern in the `pa
 
 ```css
 /* DO: State the default styling as neutral */
-.rules-list {
-  color: #5f6368;
+.rules-list { 
+  color: #5f6368; 
   margin-bottom: 0.5rem;
 }
 

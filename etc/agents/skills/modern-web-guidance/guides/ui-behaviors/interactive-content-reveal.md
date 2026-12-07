@@ -1,6 +1,6 @@
 # Interactive Content Reveal
 
-Add performant, interactive reveal effects to your site with CSS masks and registered custom properties. By using a radial gradient as a mask and registering its stop values, we can smoothly transition the entry and exit, while following a user's pointer with minimal JavaScript.
+Add performant, interactive reveal effects to your site with CSS masks and registered custom properties. By using a radial gradient as a mask and registering its stop values, we can smoothly transition the entry and exit, while following a user's pointer with minimal JavaScript. 
 
 ## Implementation
 
@@ -29,7 +29,7 @@ Apply the `mask-image` to the element you want to reveal. Use a `radial-gradient
 ```css
 .reveal-layer {
   /* Only transition the size properties, NOT the position variables */
-  transition: --inner-size 0.2s ease-in-out, --outer-size 0.2s ease-in-out;
+  transition: --inner-size 0.2s ease-in-out, --outer-size 0.2s ease-in-out;  
 
   /* The spotlight is defined by the transparent center of the mask */
   mask-image: radial-gradient(

@@ -55,7 +55,7 @@ Here’s how to create a basic parallax effect:
     }
     ```
 
-5.  **Stagger the animations:** To make the layers move at different speeds, you can use one of two main approaches: **staggering in the keyframes**, or **staggering the `animation-range`**.
+5.  **Stagger the animations:** To make the layers move at different speeds, you can use one of two main approaches: **staggering in the keyframes**, or **staggering the `animation-range`**. 
 
     Choose **staggering in the keyframes** when layers share a common animation timeline and range but require distinct travel distances (simplest for a fixed number of layers). Choose **staggering the `animation-range`** when layers should enter and exit at different scroll thresholds across a long container.
 
@@ -216,7 +216,7 @@ if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &
 
     if (scrollY >= wrapperTop - windowHeight && scrollY <= wrapperTop + wrapperHeight) {
       const scrollPercent = (scrollY - (wrapperTop - windowHeight)) / (wrapperHeight + windowHeight);
-
+      
       layers.forEach((layer, index) => {
         // This matches the effect as defined in the CSS example above.
         // Customize this further if needed.
