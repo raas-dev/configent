@@ -40,14 +40,14 @@
       "updatedAt": "2026-12-05T09:15:11.843Z"
     },
     "browser-harness": {
-      "commit": "e9741b29f5fcabf24a7118f787ea5f7079a41834",
+      "commit": "7080b112d508459236a4124d874637f980b44ba3",
       "installedAt": "2026-08-16T07:42:44.093Z",
-      "skillFolderHash": "e9741b29f5fcabf24a7118f787ea5f7079a41834",
+      "skillFolderHash": "7080b112d508459236a4124d874637f980b44ba3",
       "skillPath": "SKILL.md",
       "source": "browser-use/browser-harness",
       "sourceType": "github",
       "sourceUrl": "https://github.com/browser-use/browser-harness.git",
-      "updatedAt": "2026-12-06T08:57:21.560Z"
+      "updatedAt": "2026-12-07T07:11:05.202Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
