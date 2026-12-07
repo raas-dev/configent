@@ -103,7 +103,7 @@ brew install nmap
 # For speech-to-text
 brew install portaudio
 
-# For rsync_tmbackup.sh
+# For rsync-time-machine
 brew install rsync
 
 # Maintained ctags implementation
