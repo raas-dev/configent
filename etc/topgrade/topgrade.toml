@@ -17,8 +17,8 @@ disable = ["pi"]
 # Run specific steps - same options as the command line flag
 #only = ["system", "emacs"]
 
-# Do not ask to retry failed steps (default: false)
-no_retry = true
+# Don't ask to retry failed steps
+ask_retry = false
 
 # Sudo command to be used
 #sudo_command = "sudo"
@@ -50,9 +50,6 @@ run_in_tmux = false
 
 # Cleanup temporary or old files
 cleanup = true
-
-# Skip sending a notification at the end of a run
-skip_notify = true
 
 # Whether to self update (this is ignored if the binary has been built without self update support, available also via setting the environment variable TOPGRADE_NO_SELF_UPGRADE)
 #no_self_update = true
