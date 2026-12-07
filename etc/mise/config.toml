@@ -36,6 +36,7 @@ zoxide = 'latest'
 'cargo:tlrc' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_tlrc" } # no linux-aarch64 release
 'pipx:glances' = { version = 'latest', extras = "containers,gpu,web,wifi" }
 'pipx:sncli' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_sncli" }
+'pipx:rsync-time-machine' = 'latest'
 #'vfox:mise-plugins/vfox-clang' = '18.1.8'
 
 # ai coding platforms
