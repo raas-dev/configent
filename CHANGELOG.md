@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.1](https://github.com/raas-dev/configent/compare/1.255.0...1.255.1) (2026-12-08)
+
+### Fixes
+
+* **git-guard:** prompt for approval on refusal ([0522a21](https://github.com/raas-dev/configent/commit/0522a219ae6c27860dfb9c2351db3aae6cb60b86))
+* **topgrade:** use ask_retry, drop skip_notify ([0c06919](https://github.com/raas-dev/configent/commit/0c06919844cbf3eb38fd6471008e03612feaf1c5))
+* **vscode:** set editor.lineHeight to 15 ([e879922](https://github.com/raas-dev/configent/commit/e879922d014597a5c2bfdf41f33dc44c36403458))
+
 ## [1.255.0](https://github.com/raas-dev/configent/compare/1.254.5...1.255.0) (2026-12-06)
 
 ### Features
