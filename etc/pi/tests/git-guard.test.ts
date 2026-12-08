@@ -131,7 +131,7 @@ const ctx = {
 	hasUI: true,
 	ui: {
 		notify: (message: string) => notes.push(message),
-		confirm: async () => true,
+		confirm: async () => false,
 		select: async () => "",
 		input: async () => "",
 	},
@@ -206,6 +206,22 @@ check("asked stash list is not consent", await asked("run git stash list", "git 
 check("asked without --force is not consent", await asked("git checkout main is fine", "git checkout -f main"), true);
 check("forbidden stays blocked", await asked("don't run git stash here", "git stash"), true);
 check("mention is not consent", await asked("why is git stash blocked?", "git stash"), true);
+check("asked revert runs checkout", await asked("revert bin/postinstall_herdr and etc/herdr/config.toml", "git checkout -- bin/postinstall_herdr etc/herdr/config.toml"), false);
+check("asked undo runs restore", await asked("undo the config edits", "git restore etc/herdr/config.toml"), false);
+check("asked revert commit is not consent", await asked("revert the commit abc123", "git checkout etc/herdr/config.toml"), true);
+check("asked revert is not consent for stash", await asked("revert bin/x", "git stash"), true);
+check("asked revert is not consent for --force", await asked("revert bin/x", "git checkout -f bin/x"), true);
+
+// Prompt: declined or headless stays blocked; approved runs once.
+let answer = false;
+const prompted: string[] = [];
+const promptCtx = { ...ctx, hasUI: true, ui: { ...ctx.ui, confirm: async (_t: string, body: string) => { prompted.push(body); return answer; } } };
+check("prompt declined blocks", await blockedThrough(promptCtx, "git checkout etc/herdr/config.toml"), true);
+check("prompt shows the command", prompted.at(-1)?.includes("git checkout etc/herdr/config.toml"), true);
+answer = true;
+check("prompt approved runs", await blockedThrough(promptCtx, "git checkout etc/herdr/config.toml"), false);
+check("headless skips prompt", await blockedThrough({ ...promptCtx, hasUI: false }, "git checkout etc/herdr/config.toml"), true);
+check("consented skips prompt", await asked("run git checkout main", "git checkout main"), false);
 check("quoted request is not consent", await asked("> run git stash\nthat was the model, not me", "git stash"), true);
 check("no user message stays blocked", await blockedThrough({ ...ctx, sessionManager: { getBranch: () => [] } }, "git stash"), true);
 

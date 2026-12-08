@@ -16,9 +16,11 @@
  * unstage. Nothing else about git is judged.
  *
  * A refusal is waived when the user's latest message itself asks for that git
- * command ("run git stash", "you can use `git reset --hard`"). Consent is read
- * from the user's words, not the model's claim, and covers only the subcommand
- * named there.
+ * command ("run git stash", "you can use `git reset --hard`", or, for checkout
+ * and restore, "revert/undo/discard <files>"). Consent is read from the
+ * user's words, not the model's claim, and covers only the subcommand named
+ * there. Otherwise, when the session has a UI, the user is asked to approve
+ * the exact command; a declined or headless prompt stays refused.
  *
  * On by default. Turn it off for one session with `PI_GIT_GUARD=0`, or
  * persistently with `/git-guard off` (global settings) or `/git-guard project-off`
@@ -543,7 +545,8 @@ function message(refusal: Refusal, sub: Sub): string {
 	return (
 		`${refusalText(refusal, sub)}\n` +
 		`It runs only when the user's own message asks for that exact git command (for example "run git ${sub}"); ` +
-		"your belief that the user wants it is not enough, so ask them instead of working around this.\n"
+		"your belief that the user wants it is not enough, so ask them instead of working around this. " +
+		"In an interactive session, approving the prompt runs it once.\n"
 	);
 }
 
@@ -780,6 +783,9 @@ const CONSENT = /\b(allow(?:ed)?|permit(?:ted)?|approv(?:e|ed|al)|okay|\bok\b|ex
 /** What precedes a consent word when the user forbids rather than asks. */
 const WITHHELD = /\b(?:not|never|no|avoid|without|stop|instead of|(?:do|does|did|is|are|was|were|ca|should|wo)n'?t|cannot)\W*$/i;
 
+/** A user asking in their own words to discard working-tree edits; names checkout/restore. */
+const DISCARD_ASK = /\b(?:revert|undo|discard|roll\s?back|throw\s?away)\b(?!\s+(?:the\s+)?(?:commit|pr\b|merge))/gi;
+
 /** Whether `text` names the refused git command. */
 function askedFor(refusal: Refusal, sub: Sub): RegExp {
 	const rest = "[^\n;]*";
@@ -787,6 +793,10 @@ function askedFor(refusal: Refusal, sub: Sub): RegExp {
 	if (refusal === "destructive") {
 		const flags = sub === "reset" ? "--hard" : "(?:--force\b|--discard-changes|\s-\w*f)";
 		return new RegExp(`\\bgit\\s+${sub}\\b${rest}${flags}`, "i");
+	}
+	// Discarding working-tree edits in the user's own words also names checkout/restore.
+	if ((refusal === "outsideConflict" || refusal === "redirected") && (sub === "checkout" || sub === "restore")) {
+		return /\bgit\s+(?:checkout|restore)\b/i;
 	}
 	return new RegExp(`\\bgit\\s+${sub}\\b`, "i");
 }
@@ -814,7 +824,17 @@ export function latestUserText(entries: unknown[]): string | undefined {
  * ("don't run git stash") with no other consenting phrase does not count.
  */
 export function userConsented(text: string | undefined, refusal: Refusal, sub: Sub): boolean {
-	if (!text || !askedFor(refusal, sub).test(text)) return false;
+	if (!text || !askedFor(refusal, sub).test(text)) {
+		// Asking to discard edits is itself the consent; no other ask word needed.
+		const raw = text?.replace(/<[^>]*>/g, "").replace(/^\s*>.*$/gm, "") ?? "";
+		if (!raw || !(refusal === "outsideConflict" || refusal === "redirected") || !(sub === "checkout" || sub === "restore")) return false;
+		DISCARD_ASK.lastIndex = 0;
+		for (let match = DISCARD_ASK.exec(raw); match; match = DISCARD_ASK.exec(raw)) {
+			if (!WITHHELD.test(raw.slice(Math.max(0, match.index - 24), match.index))) return true;
+			DISCARD_ASK.lastIndex = match.index + 1;
+		}
+		return false;
+	}
 	// Quoted or forwarded lines are someone else's words.
 	const body = text.replace(/<[^>]*>/g, "").replace(/^\s*>.*$/gm, "");
 	const asks = CONSENT; // Global, so lastIndex steps past a negated match.
@@ -906,6 +926,14 @@ export default function (pi: ExtensionAPI) {
 			return undefined;
 		}
 		const reason = message(refusal.refusal, refusal.sub);
+		if (ctx.hasUI && ctx.ui?.confirm) {
+			const shown = command.length > 300 ? `${command.slice(0, 300)}…` : command;
+			const approved = await ctx.ui.confirm("Git guard", `Allow this git command?\n${shown}`);
+			if (approved) {
+				ctx.ui.notify(`Git guard: git ${refusal.sub} allowed by the user`, "info");
+				return undefined;
+			}
+		}
 		ctx.ui.notify("Git guard refused a command", "warning");
 		return { block: true, reason };
 	});
