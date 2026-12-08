@@ -43,7 +43,8 @@
     "npm:@normful/pi-auto-name",
     "git:github.com/alexgreensh/token-optimizer",
     "git:github.com/ayghri/i-have-adhd",
-    "git:github.com/iodic/pi-ayu-themes"
+    "git:github.com/iodic/pi-ayu-themes",
+    "git:github.com/miqdadbadjuber/anti-slop"
   ],
   "quietStartup": true,
   "workspaceHistory": {
