@@ -30,14 +30,14 @@
       "updatedAt": "2026-11-22T09:23:11.016Z"
     },
     "answer-me-with-html": {
-      "commit": "ac643beaae7a9a858b1e4a3f6d8fbdba51f213ef",
+      "commit": "a136347b021405d4387aa0c48eb5152675fb779d",
       "installedAt": "2026-11-03T21:15:14.662Z",
-      "skillFolderHash": "433fe5d1f6ef970d0f6722301f2e08610af8b814",
+      "skillFolderHash": "6e450370bb7a7d44ba14748be72858a0058c2ba8",
       "skillPath": "skills/answer-me-with-html/SKILL.md",
       "source": "QingYunA/answer-me-with-html",
       "sourceType": "github",
       "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
-      "updatedAt": "2026-12-08T10:27:49.313Z"
+      "updatedAt": "2026-12-08T11:14:07.201Z"
     },
     "browser-harness": {
       "commit": "7080b112d508459236a4124d874637f980b44ba3",
