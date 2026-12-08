@@ -1,14 +1,14 @@
 modelRoles:
-  default: zai/glm-5.4:low
-  smol: zai/glm-5.4:low
-  slow: zai/glm-5.4:low
-  vision: zai/glm-5.4:low
-  plan: zai/glm-5.4:low
-  commit: zai/glm-5.4:low
-  tiny: zai/glm-5.4:low
-  designer: zai/glm-5.4:low
-  task: zai/glm-5.4:low
-  advisor: zai/glm-5.4:low
+  default: zai/glm-5.4:minimal
+  smol: zai/glm-5.4:minimal
+  slow: zai/glm-5.4:minimal
+  vision: zai/glm-5.4:minimal
+  plan: zai/glm-5.4:minimal
+  commit: zai/glm-5.4:minimal
+  tiny: zai/glm-5.4:minimal
+  designer: zai/glm-5.4:minimal
+  task: zai/glm-5.4:minimal
+  advisor: zai/glm-5.4:minimal
   web: web/exa
 renderMermaid:
   enabled: true
@@ -27,7 +27,7 @@ providers:
   tinyModelDevice: default
   autoThinkingMaxEffort: xhigh
   fetch: auto
-defaultThinkingLevel: auto
+defaultThinkingLevel: minimal
 disabledProviders:
   - cursor
   - opencode
@@ -226,16 +226,16 @@ exa:
 modelPresets:
   zai:
     modelRoles:
-      default: zai/glm-5.4:low
-      smol: zai/glm-5.4:low
-      slow: zai/glm-5.4:low
-      vision: zai/glm-5.4:low
-      plan: zai/glm-5.4:low
-      commit: zai/glm-5.4:low
-      tiny: zai/glm-5.4:low
-      designer: zai/glm-5.4:low
-      task: zai/glm-5.4:low
-      advisor: zai/glm-5.4:low
+      default: zai/glm-5.4:minimal
+      smol: zai/glm-5.4:minimal
+      slow: zai/glm-5.4:minimal
+      vision: zai/glm-5.4:minimal
+      plan: zai/glm-5.4:minimal
+      commit: zai/glm-5.4:minimal
+      tiny: zai/glm-5.4:minimal
+      designer: zai/glm-5.4:minimal
+      task: zai/glm-5.4:minimal
+      advisor: zai/glm-5.4:minimal
       web: web/exa
   minimax:
     modelRoles:
