@@ -16,9 +16,9 @@
 - do NOT add comments
 
 ## debug
-- you run commands, user does not
-- search web for latest info on issue
-- leave only the working fix in the code
+- command safe → Run. else ask
+- search web for latest info
+- leave only the working fix in
 
 ## verify
 - test by using e2e before "done"
