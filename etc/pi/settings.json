@@ -181,7 +181,7 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-image-view\",\"scope\":\"user\"}": "0.5.0",
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.9",
+    "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.4.10",
     "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.3",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@hk_net/pi-usage-bars\",\"scope\":\"user\"}": "0.8.0",
