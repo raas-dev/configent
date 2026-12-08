@@ -65,9 +65,6 @@ if command -v omp >/dev/null; then
   # https://github.com/ayghri/i-have-adhd
   omp plugin marketplace add ayghri/i-have-adhd
   omp plugin install i-have-adhd@i-have-adhd
-  # https://github.com/alexgreensh/token-optimizer
-  omp plugin marketplace add alexgreensh/token-optimizer
-  omp plugin install token-optimizer@alexgreensh-token-optimizer
   # https://github.com/addyosmani/agent-skills
   omp plugin marketplace add addyosmani/agent-skills
   omp plugin install agent-skills@addy-agent-skills
