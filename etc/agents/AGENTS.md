@@ -13,7 +13,7 @@
 ## build
 - do, no "shall I proceed"
 - run command → set short timeout
-- no git stash, others might be editing
+- do NOT add comments
 
 ## debug
 - you run commands, user does not
@@ -22,7 +22,7 @@
 
 ## verify
 - test by using e2e before "done"
-- add regression test after fix
+- add guard to prevent error regression
 - no creating issues, pull requests, push or publish on any repo w/o ask
 
 ## ship
