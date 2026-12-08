@@ -2,12 +2,12 @@
   "autoUpdate": false,
   "debug": false,
   "compress": {
+    "modelContextLimit": 150000,
     "maxContextLimit": "45%",
     "emergencyThresholdPercent": "95%",
-    "nudgeGrowthTokens": 50000,
+    "nudgeGrowthTokens": 20000,
     "outputHeadroomMaxPct": 0.25
   },
-  "modelContextLimit": 150000,
   "pi": {
     "subagents": {
       "enabled": false,
