@@ -261,6 +261,10 @@ export TOKEN_OPTIMIZER_DATA_DIR="$HOME/.local/share/token-optimizer"
 # openchamber
 export OPENCHAMBER_OPENCODE_PORT=4096
 
+# skillspector
+export SKILLSPECTOR_PROVIDER="${SKILLSPECTOR_PROVIDER:-minimax}"
+export SKILLSPECTOR_MODEL="${SKILLSPECTOR_MODEL:-MiniMax-M3.1-Flash}"
+
 # CloakBrowser
 if command -v cloakbrowser >/dev/null 2>&1; then
   _cb_bin="$(cloakbrowser info 2>/dev/null | awk '/^Binary:/ {print $2}')"
