@@ -6,7 +6,7 @@
     "maxContextLimit": "45%",
     "emergencyThresholdPercent": "95%",
     "nudgeGrowthTokens": 20000,
-    "outputHeadroomMaxPct": 0.25
+    "outputHeadroomMaxPct": 0.15
   },
   "pi": {
     "subagents": {
