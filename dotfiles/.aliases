@@ -432,22 +432,22 @@ alias semgrep='uvx semgrep'
 
 ### ai
 
-# Linter for agent skills and AI coding assistant configs
+# Linter for agent skills and AI coding assistant configs (deterministic)
 alias agnix='uvx agnix'
 
 # Huggingface CLI
 alias huggingface-cli='uvx --from huggingface-hub huggingface-cli'
 
-# Static analysis for AI agent configs
+# Static analysis for AI agent configs (deterministic)
 alias lintlang='uvx lintlang'
 
 # Reactive notebook
 alias marimo='uvx marimo'
 
-# Security scanner for AI agent skills (pass --no-llm for static-only review)
+# Security scanner for AI agent skills (pass --no-llm for deterministic)
 alias skillspector='uvx skillspector'
 
-# Local-first scanner that finds AI-code mistakes (no llm required)
+# Local-first scanner that finds AI-code mistakes (deterministic)
 alias skylos='uvx skylos'
 
 ### dev
