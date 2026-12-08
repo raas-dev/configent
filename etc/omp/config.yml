@@ -63,7 +63,7 @@ async:
 mcp:
   notifications: true
 secrets:
-  enabled: true
+  enabled: on
 statusLine:
   preset: custom
   separator: none
