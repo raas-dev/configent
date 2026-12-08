@@ -16,3 +16,12 @@ providers:
         api: openai-completions
       glm-4.7:
         api: openai-completions
+  minimax:
+    baseUrl: https://api.minimax.io/v1
+    modelOverrides:
+      MiniMax-M4:
+        api: openai-completions
+      MiniMax-M3.1-Flash:
+        api: openai-completions
+      MiniMax-M3:
+        api: openai-completions
