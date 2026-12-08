@@ -438,6 +438,9 @@ alias agnix='uvx agnix'
 # Huggingface CLI
 alias huggingface-cli='uvx --from huggingface-hub huggingface-cli'
 
+# Static analysis for AI agent configs
+alias lintlang='uvx lintlang'
+
 # Reactive notebook
 alias marimo='uvx marimo'
 
