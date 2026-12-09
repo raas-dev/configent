@@ -1,12 +1,12 @@
 {
-  "vscode_ext_disabled": true,
-  "last_daemon_ensure_attempt": 1793875500,
-  "vscode_ext_last_check": 1793875504.765784,
-  "last_hook_heal_check": 2147483648,
+  "last_daemon_ensure_attempt": 1796795164,
+  "vscode_ext_last_check": 1796795165.8925061,
+  "last_hook_heal_check": 1796795168,
   "enterprise_consent_shown": true,
   "v5_welcome_shown": true,
   "autoupdate_nudge_shown": true,
-  "last_daemon_midsession_probe": 1793886764,
-  "v5_structure_map_beta": true,
-  "last_daemon_midsession_revive": 1793886656
+  "last_daemon_midsession_probe": 1796796251,
+  "keepwarm_notice_usd": 3.0,
+  "vscode_ext_disabled": true,
+  "v5_structure_map_beta": true
 }

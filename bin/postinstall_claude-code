@@ -62,18 +62,6 @@ mkdir -p "$HOME/.claude"
 rm -rf "$HOME/.claude/CLAUDE.md"
 ln -sfnv "$config_path/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 
-# token-optimizer config (etc/claude-code/token-optimizer/config.json)
-if [ ! -r "$backup_path/.claude/token-optimizer/config.json" ]; then
-  if [ -r "$HOME/.claude/token-optimizer/config.json" ] && [ ! -L "$HOME/.claude/token-optimizer/config.json" ]; then
-    mkdir -p "$backup_path/.claude/token-optimizer"
-    cp "$HOME/.claude/token-optimizer/config.json" \
-      "$backup_path/.claude/token-optimizer/config.json"
-  fi
-fi
-mkdir -p "$HOME/.claude/token-optimizer"
-ln -sfnv "$config_path/claude-code/token-optimizer/config.json" \
-  "$HOME/.claude/token-optimizer/config.json"
-
 ### ccstatusline ###############################################################
 
 # ccstatusline binary
@@ -121,3 +109,17 @@ if command -v claude >/dev/null; then
   claude plugin marketplace add alexgreensh/token-optimizer
   claude plugin install token-optimizer@alexgreensh-token-optimizer
 fi
+
+# token-optimizer config (etc/claude-code/token-optimizer/config.json)
+to_data="$HOME/.claude/plugins/data/token-optimizer-alexgreensh-token-optimizer/config"
+for to_dir in "$to_data" "$HOME/.claude/token-optimizer"; do
+  to_backup="$backup_path/${to_dir#"$HOME"}"
+  if [ ! -r "$to_backup/config.json" ]; then
+    if [ -r "$to_dir/config.json" ] && [ ! -L "$to_dir/config.json" ]; then
+      mkdir -p "$to_backup"
+      cp "$to_dir/config.json" "$to_backup/config.json"
+    fi
+  fi
+  mkdir -p "$to_dir"
+  ln -sfnv "$config_path/claude-code/token-optimizer/config.json" "$to_dir/config.json"
+done
