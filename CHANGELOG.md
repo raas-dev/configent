@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.3](https://github.com/raas-dev/configent/compare/1.255.2...1.255.3) (2026-12-09)
+
+### Fixes
+
+* **headroom:** install omp-headroom plugin in postinstall ([0a7a89a](https://github.com/raas-dev/configent/commit/0a7a89acdf6c14fa8066fb14950f43369268a071))
+
 ## [1.255.2](https://github.com/raas-dev/configent/compare/1.255.1...1.255.2) (2026-12-09)
 
 ### Fixes
