@@ -242,7 +242,7 @@ _bin_precedence
 # dynamic-mcp
 export DYNAMIC_MCP_CONFIG="$HOME/.config/configent/mcp/mcp.json"
 
-# pi, omp: token-optimizer
+# pi: token-optimizer
 export TOKEN_OPTIMIZER_PI_HOME="$HOME/.config/configent/token-optimizer"
 export TOKEN_OPTIMIZER_ROUTING=0
 
