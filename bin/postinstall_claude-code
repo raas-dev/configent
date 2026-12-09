@@ -15,8 +15,7 @@ config_path="$HOME/.config/configent"
 ### configs ####################################################################
 
 # files
-# shellcheck disable=SC2043
-for file in settings.json; do
+for file in settings.json .i-have-adhd-always; do
   if [ ! -r "$backup_path/.claude/$file" ]; then
     if [ -r "$HOME/.claude/$file" ] && [ ! -L "$HOME/.claude/$file" ]; then
       mkdir -p "$backup_path/.claude"
@@ -108,6 +107,9 @@ if command -v claude >/dev/null; then
   # https://github.com/alexgreensh/token-optimizer
   claude plugin marketplace add alexgreensh/token-optimizer
   claude plugin install token-optimizer@alexgreensh-token-optimizer
+  # https://github.com/ayghri/i-have-adhd
+  claude plugin marketplace add ayghri/i-have-adhd
+  claude plugin install i-have-adhd@i-have-adhd
 fi
 
 # token-optimizer config (etc/claude-code/token-optimizer/config.json)

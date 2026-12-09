@@ -107,7 +107,8 @@
     "plannotator@plannotator": true,
     "chisle@chisle": true,
     "codebase-memory@codebase-memory": true,
-    "token-optimizer@alexgreensh-token-optimizer": true
+    "token-optimizer@alexgreensh-token-optimizer": true,
+    "i-have-adhd@i-have-adhd": true
   },
   "extraKnownMarketplaces": {
     "plannotator": {
@@ -132,6 +133,12 @@
       "source": {
         "source": "github",
         "repo": "alexgreensh/token-optimizer"
+      }
+    },
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
       }
     }
   },
