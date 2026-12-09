@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.2](https://github.com/raas-dev/configent/compare/1.255.1...1.255.2) (2026-12-09)
+
+### Fixes
+
+* **claude-code:** link token-optimizer config under plugin data dir ([da222fd](https://github.com/raas-dev/configent/commit/da222fdf918f190e763f460f9d045bf507281c54))
+* **omp:** add minimax provider overrides to models.yml ([dac527f](https://github.com/raas-dev/configent/commit/dac527f1528d2ab3e7aad02a5238abde27288761))
+* **omp:** add models.yml to postinstall backup ([243c658](https://github.com/raas-dev/configent/commit/243c658cfadd2de1921d7789cd77da7351e6953b))
+* **token-optimizer:** remove pi token-optimizer plugin and config ([012e7d1](https://github.com/raas-dev/configent/commit/012e7d127a3b51ce1d48989e5910ec1016f730d1))
+
 ## [1.255.1](https://github.com/raas-dev/configent/compare/1.255.0...1.255.1) (2026-12-08)
 
 ### Fixes
