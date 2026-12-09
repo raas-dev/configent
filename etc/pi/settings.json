@@ -43,6 +43,7 @@
     "npm:@normful/pi-auto-name",
     "git:github.com/ayghri/i-have-adhd",
     "git:github.com/iodic/pi-ayu-themes"
+
   ],
   "quietStartup": true,
   "workspaceHistory": {

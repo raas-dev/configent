@@ -15,7 +15,7 @@ config_path="$HOME/.config/configent"
 ### configs ####################################################################
 
 # files
-for file in config.yml models.yml mcp.json keybindings.yml i-have-adhd.json; do
+for file in config.yml models.yml mcp.json keybindings.yml headroom.yml i-have-adhd.json; do
   if [ ! -r "$backup_path/.omp/agent/$file" ]; then
     if [ -r "$HOME/.omp/agent/$file" ] && [ ! -L "$HOME/.omp/agent/$file" ]; then
       mkdir -p "$backup_path/.omp/agent"
@@ -62,6 +62,10 @@ if command -v omp >/dev/null; then
 
   # claude code marketplaces
   omp plugin marketplace update
+  # https://github.com/asyrjasalo/omp-headroom
+  # omp plugin install github:asyrjasalo/omp-headroom
+  # local development:
+  # omp plugin link "$HOME/dev/github-asyrjasalo/omp-headroom"
   # https://github.com/ayghri/i-have-adhd
   omp plugin marketplace add ayghri/i-have-adhd
   omp plugin install i-have-adhd@i-have-adhd
