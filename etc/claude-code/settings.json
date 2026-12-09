@@ -38,17 +38,6 @@
   },
   "enableAllProjectMcpServers": true,
   "hooks": {
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$(ls -d ~/.omp/plugins/cache/plugins/alexgreensh-token-optimizer___token-optimizer___* | sort -V | tail -1)/skills/token-optimizer/scripts/measure.py\" session-end-flush --trigger end",
-            "async": true
-          }
-        ]
-      }
-    ],
     "SessionStart": [
       {
         "matcher": "^(startup|resume|clear|compact|fork)$",
@@ -117,7 +106,8 @@
   "enabledPlugins": {
     "plannotator@plannotator": true,
     "chisle@chisle": true,
-    "codebase-memory@codebase-memory": true
+    "codebase-memory@codebase-memory": true,
+    "token-optimizer@alexgreensh-token-optimizer": true
   },
   "extraKnownMarketplaces": {
     "plannotator": {
@@ -136,6 +126,12 @@
       "source": {
         "source": "github",
         "repo": "DeusData/codebase-memory-mcp"
+      }
+    },
+    "alexgreensh-token-optimizer": {
+      "source": {
+        "source": "github",
+        "repo": "alexgreensh/token-optimizer"
       }
     }
   },
