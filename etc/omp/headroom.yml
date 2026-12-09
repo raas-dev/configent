@@ -1,4 +1,4 @@
-min_tool_chars: 12000
+min_tool_chars: 6000
 anthropic_min_tool_chars: 8000
 min_provider_chars: 1000
 
