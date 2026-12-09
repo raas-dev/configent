@@ -254,6 +254,9 @@ export OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 # disable ~/.claude/CLAUDE.md
 # opencode: token-optimizer
 export TOKEN_OPTIMIZER_DATA_DIR="$HOME/.local/share/token-optimizer"
 
+# claude-code: token-optimizer
+export TOKEN_OPTIMIZER_ROUTING=0 # do not override CLAUDE.md
+
 # openchamber
 export OPENCHAMBER_OPENCODE_PORT=4096
 
