@@ -7,7 +7,6 @@ answer:
 
 build:
 - test end-to-end before "done"
-- acceptance test driven development
 - no "shall I proceed" or "you run command"
 - no code comments
 - no create issues, pull requests, push or publish w/o ask
