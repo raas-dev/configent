@@ -98,16 +98,6 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
       "updatedAt": "2026-12-07T19:30:00.274Z"
-    },
-    "open-code-review": {
-      "commit": "de86a3b8461833376ede9c1ad03cf267d9056432",
-      "installedAt": "2026-11-22T09:21:42.714Z",
-      "skillFolderHash": "9ffe15b469f68d670f7a5f6a03ab2342d333656a",
-      "skillPath": "skills/open-code-review/SKILL.md",
-      "source": "alibaba/open-code-review",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/alibaba/open-code-review.git",
-      "updatedAt": "2026-11-30T19:54:19.924Z"
     }
   },
   "version": 3
