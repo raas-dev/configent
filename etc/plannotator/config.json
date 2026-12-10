@@ -62,6 +62,6 @@
     "on": false
   },
   "diffOptions": {
-    "diffStyle": "split"
+    "diffStyle": "unified"
   }
 }
