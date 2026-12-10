@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.6](https://github.com/raas-dev/configent/compare/1.255.5...1.255.6) (2026-12-10)
+
+### Fixes
+
+* **mise:** pin watchexec to 2.8.0 ([268a2c8](https://github.com/raas-dev/configent/commit/268a2c85254add0f8ac9ad7be8fa6a45c15c180c))
+
 ## [1.255.5](https://github.com/raas-dev/configent/compare/1.255.4...1.255.5) (2026-12-10)
 
 ### Fixes
