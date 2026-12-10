@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.4](https://github.com/raas-dev/configent/compare/1.255.3...1.255.4) (2026-12-10)
+
+### Fixes
+
+* **omp:** align claude-code-hooks with Claude Code hooks spec ([23b0298](https://github.com/raas-dev/configent/commit/23b029819a8c9ecb82307fcb6ce93fb802a6e357))
+* **omp:** stop backing up removed models.yml ([e6c2216](https://github.com/raas-dev/configent/commit/e6c2216392e66358b178aa42d41b19a04fe102a3))
+* **profile:** disable token-optimizer routing for claude-code ([2064385](https://github.com/raas-dev/configent/commit/2064385978ec75708c42e2bca5defc0470689153))
+* remove open-code-review tooling ([6676577](https://github.com/raas-dev/configent/commit/66765774f90ac7bd683479df99dd75e63154fc33))
+* symlink whole billion-context config dir ([1f21060](https://github.com/raas-dev/configent/commit/1f21060a7ebb5426f36eb1873122f7673c91f26f))
+
 ## [1.255.3](https://github.com/raas-dev/configent/compare/1.255.2...1.255.3) (2026-12-09)
 
 ### Fixes
