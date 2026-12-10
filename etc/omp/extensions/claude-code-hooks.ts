@@ -17,6 +17,7 @@ interface Handler {
 	async?: boolean;
 	url?: string;
 	headers?: Record<string, string>;
+	allowedEnvVars?: string[];
 	onFailure?: string;
 }
 
@@ -36,6 +37,8 @@ interface Loaded {
 	projectDir: string;
 	files: { file: string; level: Level }[];
 	problems: string[];
+	httpUrls?: string[];
+	httpEnv?: string[];
 }
 
 interface Outcome {
@@ -66,10 +69,12 @@ interface State {
 	problem?: string;
 }
 
-const AWAIT_BUDGET = 25;
 const END_BUDGET = 1.5;
-const DEFAULT_TIMEOUT = 600;
+const DEFAULT_TIMEOUT = 29;
 const STOP_BLOCK_CAP = 8;
+const stopBlockCap = () => Number(process.env.CLAUDE_CODE_STOP_HOOK_BLOCK_CAP) || STOP_BLOCK_CAP;
+const endTimeout = () => Number(process.env.CLAUDE_CODE_SESSIONEND_HOOKS_TIMEOUT_MS) / 1000 || 60;
+const urlMatches = (pattern: string, url: string) => new RegExp(`^${pattern.replaceAll("*", ".*")}$`).test(url);
 const OUTPUT_LIMIT = 1_000_000;
 const COMMAND = "claude-hooks";
 const STATE_FILE = "claude-code-hooks.json";
@@ -145,6 +150,8 @@ function loadHooks(projectDir: string): Loaded {
 	const problems: string[] = [];
 	const seen = new Set<string>();
 	let disabled = false;
+	let httpUrls: string[] | undefined;
+	let httpEnv: string[] | undefined;
 	for (const { file, level } of files) {
 		let settings: Json;
 		try {
@@ -154,6 +161,8 @@ function loadHooks(projectDir: string): Loaded {
 			continue;
 		}
 		if (typeof settings?.disableAllHooks === "boolean") disabled = settings.disableAllHooks;
+		if (Array.isArray(settings?.allowedHttpHookUrls)) (httpUrls ??= []).push(...settings.allowedHttpHookUrls.filter((url) => typeof url === "string"));
+		if (Array.isArray(settings?.httpHookAllowedEnvVars)) (httpEnv ??= []).push(...settings.httpHookAllowedEnvVars.filter((name) => typeof name === "string"));
 		for (const [event, groups] of Object.entries(settings?.hooks ?? {})) {
 			if (!Array.isArray(groups)) continue;
 			for (const group of groups) {
@@ -178,8 +187,15 @@ function loadHooks(projectDir: string): Loaded {
 		problems.push(`${event}: ${hooksWord(groups.reduce((total, group) => total + group.hooks.length, 0))} skipped, no omp equivalent`);
 		delete hooks[event];
 	}
+	if (httpUrls) {
+		for (const [event, groups] of Object.entries(hooks)) {
+			for (const group of groups) {
+				group.hooks = group.hooks.filter((handler) => handler.type !== "http" || httpUrls.some((pattern) => urlMatches(pattern, handler.url ?? "")) || !problems.push(`${event}: http ${handler.url ?? ""} is not in allowedHttpHookUrls, ${hooksWord(1)} skipped`));
+			}
+		}
+	}
 	if (disabled) problems.push("disableAllHooks is set, so no hooks load");
-	return { hooks: disabled ? {} : hooks, projectDir, files, problems };
+	return { hooks: disabled ? {} : hooks, projectDir, files, problems, httpUrls, httpEnv };
 }
 
 function matches(matcher: string | undefined, value: string): boolean {
@@ -310,10 +326,11 @@ function runCommand(handler: Handler, input: Json, budget: number, cwd: string, 
 	});
 }
 
-async function runHttp(handler: Handler, input: Json, budget: number): Promise<Outcome> {
+async function runHttp(handler: Handler, input: Json, budget: number, envAllowed?: string[]): Promise<Outcome> {
+	const permitted = envAllowed ? (handler.allowedEnvVars ?? []).filter((name) => envAllowed.includes(name)) : (handler.allowedEnvVars ?? []);
 	const headers: Record<string, string> = { "content-type": "application/json" };
 	for (const [key, value] of Object.entries(handler.headers ?? {})) {
-		headers[key] = value.replace(/\$\{?([A-Za-z_]\w*)\}?/g, (match, name: string) => process.env[name] ?? match);
+		headers[key] = value.replace(/\$\{?([A-Za-z_]\w*)\}?/g, (_match, name: string) => (permitted.includes(name) ? (process.env[name] ?? "") : ""));
 	}
 	const failed = (error: unknown): Outcome => ({
 		status: error instanceof Error && error.name === "TimeoutError" ? "timeout" : "failed",
@@ -338,7 +355,7 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
 	const stderr = outcome.stderr.trim();
 	const label = handler.command ?? handler.url ?? handler.type;
 	const specific = json?.hookSpecificOutput?.hookEventName === event ? json.hookSpecificOutput : undefined;
-	if (outcome.invalid || outcome.status !== "ok" || (outcome.exitCode !== 0 && outcome.exitCode !== 2)) {
+	if (outcome.invalid || outcome.status !== "ok" || (outcome.exitCode !== 0 && outcome.exitCode !== 2 && (!json || handler.onFailure === "block"))) {
 		const detail =
 			outcome.invalid
 				? "printed invalid JSON"
@@ -355,7 +372,8 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
 		else verdict.notice = text;
 		return verdict;
 	}
-	if (outcome.exitCode === 2) {
+	const missingScript = (event === "Stop" || event === "SubagentStop") && outcome.stdout.trim() === "" && /no such file|can't open/i.test(stderr);
+	if (outcome.exitCode === 2 && !missingScript) {
 		if (event === "Stop" && json?.continue === false) verdict.stop = typeof json.stopReason === "string" ? json.stopReason : stderr;
 		else if (BLOCKABLE.has(event))
 			verdict.block =
@@ -367,12 +385,13 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
 			return verdict;
 		}
 	}
+	else if (missingScript) verdict.notice = stderr;
 	if (json) {
 		if (typeof json.systemMessage === "string" && json.systemMessage) verdict.notice = json.systemMessage;
 		if (json.continue === false) {
 			const reason = typeof json.stopReason === "string" ? json.stopReason : "";
-			if (event === "PreToolUse" || event === "UserPromptSubmit") verdict.block ??= reason;
-			else if (event === "Stop" || event === "SubagentStop" || event === "PostToolUse" || event === "PostToolUseFailure") verdict.stop = reason;
+			if (event === "UserPromptSubmit") verdict.block ??= reason;
+			else if (event === "PreToolUse" || event === "Stop" || event === "SubagentStop" || event === "PostToolUse" || event === "PostToolUseFailure") verdict.stop = reason;
 			else verdict.notice ??= reason;
 		}
 		if (event === "PreToolUse" && (json.decision === "approve" || json.decision === "block")) {
@@ -462,6 +481,7 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 	let stopBlocks = 0;
 	const allowed = new Set<string>();
 	const toolInputs = new Map<string, Json>();
+	const stopAfter = new Set<string>();
 
 	const hooksOf = (ctx: ExtensionContext) => (loaded ??= loadHooks(projectRoot(ctx.cwd)));
 
@@ -473,7 +493,7 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 		if (ctx.hasUI) ctx.ui.notify(text, type);
 	};
 
-	const fire = async (ctx: ExtensionContext, event: string, value: string, extra: Json = {}, budget = AWAIT_BUDGET): Promise<Verdict> => {
+	const fire = async (ctx: ExtensionContext, event: string, value: string, extra: Json = {}, timeout = DEFAULT_TIMEOUT): Promise<Verdict> => {
 		try {
 			const current = hooksOf(ctx);
 			for (const problem of current.problems.splice(0)) notify(ctx, problem);
@@ -488,11 +508,10 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 				...(ctx.agent.kind === "sub" && { agent_id: ctx.agent.id, agent_type: ctx.agent.name }),
 				...extra,
 			};
-			const deadline = Date.now() + budget * 1000;
 			const verdicts = await Promise.all(
 				handlers.map((handler) => {
-					const seconds = Math.max(0, Math.min(handler.timeout ?? DEFAULT_TIMEOUT, (deadline - Date.now()) / 1000));
-					const outcome = handler.type === "http" ? runHttp(handler, input, seconds) : runCommand(handler, input, seconds, ctx.cwd, current.projectDir);
+					const seconds = Math.min(handler.timeout ?? timeout, timeout);
+					const outcome = handler.type === "http" ? runHttp(handler, input, seconds, current.httpEnv) : runCommand(handler, input, seconds, ctx.cwd, current.projectDir);
 					return outcome.then((result) => interpret(event, value, handler, result));
 				}),
 			);
@@ -539,18 +558,22 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 	});
 
 	pi.on("session_start", (_event, ctx) => begin(ctx));
-	pi.on("session_switch", (event, ctx) => begin(ctx, SWITCH_SOURCES[event.reason]));
+	pi.on("session_switch", async (event, ctx) => {
+		const reason = event.reason === "resume" ? "resume" : "other";
+		if ((event as { previousSessionFile?: string }).previousSessionFile) await fire(ctx, "SessionEnd", reason, { reason }, endTimeout());
+		begin(ctx, SWITCH_SOURCES[event.reason]);
+	});
 	pi.on("agent_start", () => {
 		pending = Promise.resolve("");
 	});
 
 	pi.on("session_clear", async (_event, ctx) => {
-		await fire(ctx, "SessionEnd", "clear", { reason: "clear" }, END_BUDGET);
+		await fire(ctx, "SessionEnd", "clear", { reason: "clear" }, endTimeout());
 		begin(ctx, "clear");
 	});
 
 	pi.on("session_shutdown", async (_event, ctx) => {
-		if (ctx.agent.kind === "main") await fire(ctx, "SessionEnd", "other", { reason: "other" }, END_BUDGET);
+		if (ctx.agent.kind === "main") await fire(ctx, "SessionEnd", "other", { reason: "other" }, Math.min(endTimeout(), 1.9));
 	});
 
 	pi.on("input", async (event, ctx) => {
@@ -584,6 +607,7 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 			toolInputs.delete(event.toolCallId);
 			return { block: true, reason: verdict.block };
 		}
+		if (verdict.stop !== undefined) stopAfter.add(event.toolCallId);
 		if (verdict.updatedInput) {
 			const { file_path, ...rest } = verdict.updatedInput;
 			toolInputs.set(event.toolCallId, { ...input, ...verdict.updatedInput });
@@ -620,7 +644,10 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 			...(event.isError && { error: response, is_interrupt: false }),
 		});
 		notify(ctx, verdict.notice);
-		if (verdict.stop) ctx.abort();
+		if (verdict.stop || stopAfter.delete(event.toolCallId)) {
+			notify(ctx, `Hook stopped the run after this tool: ${verdict.stop || "continue false"}`);
+			ctx.abort();
+		}
 		const result: { content?: Json[]; additionalContext?: string } = {};
 		if (verdict.updatedOutput !== undefined) result.content = updatedContent(verdict.updatedOutput);
 		if (verdict.context) result.additionalContext = verdict.context;
@@ -634,7 +661,8 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 		if (verdict.stop !== undefined) notify(ctx, verdict.stop);
 		if (verdict.stop !== undefined || event.signal.aborted) return;
 		if (verdict.block !== undefined) {
-			if (++stopBlocks > STOP_BLOCK_CAP) return notify(ctx, `Stop hook asked to continue ${STOP_BLOCK_CAP} times in a row, stopping anyway`);
+		const cap = stopBlockCap();
+		if (++stopBlocks > cap) return notify(ctx, `Stop hook asked to continue ${cap} times in a row, stopping anyway`);
 			return { decision: "block", reason: verdict.block, ...(verdict.context && { additionalContext: verdict.context }) };
 		}
 		if (verdict.context) return { continue: true, additionalContext: verdict.context };
