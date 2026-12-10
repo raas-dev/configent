@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.255.5](https://github.com/raas-dev/configent/compare/1.255.4...1.255.5) (2026-12-10)
+
+### Fixes
+
+* **omp:** harden claude-code-hooks timing and matching ([c6c40c1](https://github.com/raas-dev/configent/commit/c6c40c1924fd9c83d755b87518867cc18367f1bf))
+* **omp:** reset stop blocks only for main agent ([904c201](https://github.com/raas-dev/configent/commit/904c201075b18b2bcda6ebd6f3459e59a7e6842e))
+
 ## [1.255.4](https://github.com/raas-dev/configent/compare/1.255.3...1.255.4) (2026-12-10)
 
 ### Fixes
