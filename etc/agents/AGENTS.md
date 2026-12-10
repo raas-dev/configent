@@ -5,20 +5,17 @@ answer:
 - no em dashes (—) or en dashes (–)
 - propose next steps
 
-plan:
-- plan from first principles
-- acceptance test driven development
-- test end-to-end before "done"
-
 build:
+- test end-to-end before "done"
+- acceptance test driven development
 - no "shall I proceed" or "you run command"
 - no code comments
 - no create issues, pull requests, push or publish w/o ask
 
 debug:
 - always search web for latest info on error
-- after fix, clean up what did not fix
-- add deterministic code guard to prevent error
+- try one fix at time, cleanup if did not fix
+- add deterministic guard to prevent regression
 
 <!-- chisle-begin -->
 # Chisle
