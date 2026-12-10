@@ -1,14 +1,14 @@
 modelRoles:
-  default: zai/glm-5.4
-  smol: zai/glm-5.3-flash
-  slow: zai/glm-5.4
-  vision: zai/glm-5.4
-  plan: zai/glm-5.4
-  commit: zai/glm-5.3-flash
-  tiny: zai/glm-5.3-flash
-  designer: zai/glm-5.4
-  task: zai/glm-5.4
-  advisor: zai/glm-5.4
+  default: zai/glm-5.4:low
+  smol: zai/glm-5.3-flash:low
+  slow: zai/glm-5.4:high
+  vision: zai/glm-5.4:low
+  plan: zai/glm-5.4:high
+  commit: zai/glm-5.3-flash:low
+  tiny: zai/glm-5.3-flash:low
+  designer: zai/glm-5.4:low
+  task: zai/glm-5.4:high
+  advisor: zai/glm-5.4:high
   web: web/exa
 renderMermaid:
   enabled: true
@@ -25,7 +25,7 @@ providers:
   openai-codex:
     codeMode: "off"
   tinyModelDevice: default
-  autoThinkingMaxEffort: xhigh
+  autoThinkingMaxEffort: high
   fetch: auto
 defaultThinkingLevel: auto
 disabledProviders:
@@ -226,29 +226,29 @@ exa:
 modelPresets:
   zai:
     modelRoles:
-      default: zai/glm-5.4
-      smol: zai/glm-5.3-flash
-      slow: zai/glm-5.4
-      vision: zai/glm-5.4
-      plan: zai/glm-5.4
-      commit: zai/glm-5.3-flash
-      tiny: zai/glm-5.3-flash
-      designer: zai/glm-5.4
-      task: zai/glm-5.4
-      advisor: zai/glm-5.4
+      default: zai/glm-5.4:low
+      smol: zai/glm-5.3-flash:low
+      slow: zai/glm-5.4:high
+      vision: zai/glm-5.4:low
+      plan: zai/glm-5.4:high
+      commit: zai/glm-5.3-flash:low
+      tiny: zai/glm-5.3-flash:low
+      designer: zai/glm-5.4:low
+      task: zai/glm-5.4:high
+      advisor: zai/glm-5.4:high
       web: web/exa
   minimax:
     modelRoles:
-      default: minimax/MiniMax-M4
-      smol: minimax/MiniMax-M3.1-Flash
-      slow: minimax/MiniMax-M4
-      vision: minimax/MiniMax-M4
-      plan: minimax/MiniMax-M4
-      commit: minimax/MiniMax-M3.1-Flash
-      tiny: minimax/MiniMax-M3.1-Flash
-      designer: minimax/MiniMax-M4
-      task: minimax/MiniMax-M4
-      advisor: minimax/MiniMax-M4
+      default: minimax/MiniMax-M4:low
+      smol: minimax/MiniMax-M3.1-Flash:low
+      slow: minimax/MiniMax-M4:medium
+      vision: minimax/MiniMax-M4:low
+      plan: minimax/MiniMax-M4:medium
+      commit: minimax/MiniMax-M3.1-Flash:low
+      tiny: minimax/MiniMax-M3.1-Flash:low
+      designer: minimax/MiniMax-M4:low
+      task: minimax/MiniMax-M4:medium
+      advisor: minimax/MiniMax-M4:high
       web: web/exa
 extensions:
   - ~/.local/share/mise/installs/npm-billion-context/latest/lib/node_modules/billion-context/dist/agent/omp-native.js
