@@ -195,7 +195,6 @@
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0"
   },
   "defaultTools": [
-    "+codemode",
-    "+tool_search"
+    "+codemode"
   ]
 }
