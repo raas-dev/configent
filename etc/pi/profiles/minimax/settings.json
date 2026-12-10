@@ -1,8 +1,5 @@
 {
   "defaultModel": "MiniMax-M4",
   "defaultProvider": "minimax",
-  "defaultThinkingLevel": "medium",
-  "packages": [
-    "npm:@plannotator/pi-extension"
-  ]
+  "defaultThinkingLevel": "medium"
 }

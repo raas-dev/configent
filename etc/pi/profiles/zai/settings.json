@@ -1,8 +1,5 @@
 {
   "defaultModel": "glm-5.4",
   "defaultProvider": "zai",
-  "defaultThinkingLevel": "minimal",
-  "packages": [
-    "npm:@plannotator/pi-extension"
-  ]
+  "defaultThinkingLevel": "minimal"
 }
