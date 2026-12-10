@@ -595,12 +595,12 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 
   pi.on("before_agent_start", async (event) => {
     if (event.reason === "revive") return;
-    stopBlocks = 0;
     const text = await pending;
     if (text) return { message: { customType: CUSTOM_TYPE, content: `<system-reminder>\n${text}\n</system-reminder>`, display: false } };
   });
 
   pi.on("tool_call", async (event, ctx) => {
+    if (ctx.agent.kind === "main") stopBlocks = 0;
     const tool = TOOL_NAMES[event.toolName] ?? event.toolName;
     const input = { ...(event.input as Json), ...(FILE_TOOLS.has(event.toolName) && { file_path: (event.input as Json).path }) };
     toolInputs.set(event.toolCallId, input);
