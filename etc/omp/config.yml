@@ -41,7 +41,7 @@ task:
   isolation:
     enabled: false
   eager: preferred
-  enableEffort: false
+  enableEffort: true
   maxConcurrency: 8
   maxRecursionDepth: 2
   maxRuntimeMs: 0
