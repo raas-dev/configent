@@ -41,8 +41,8 @@
     "npm:@normful/pi-auto-name",
     "git:github.com/asyrjasalo/omp-headroom",
     "git:github.com/ayghri/i-have-adhd",
-    "git:github.com/iodic/pi-ayu-themes"
-
+    "git:github.com/iodic/pi-ayu-themes",
+    "git:github.com/nicobailon/visual-explainer"
   ],
   "quietStartup": true,
   "workspaceHistory": {
