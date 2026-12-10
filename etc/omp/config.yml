@@ -128,7 +128,7 @@ shellMinimizer:
 setupVersion: 2
 composer:
   shape: pi
-  tokenRate: false
+  tokenRate: true
 tui:
   textSizing: false
   tight: false
