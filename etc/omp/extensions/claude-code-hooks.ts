@@ -138,7 +138,6 @@ const REGEXPS = new Map<string, RegExp | null>();
 
 const short = (text: string) => text.replaceAll(homedir(), "~");
 const hooksWord = (count: number) => `${count} hook${count === 1 ? "" : "s"}`;
-const safe = (text: string) => text.replaceAll("<system-reminder>", "&lt;system-reminder>").replaceAll("</system-reminder>", "&lt;/system-reminder>");
 
 function projectRoot(cwd: string): string {
 	let dir = cwd;
@@ -253,8 +252,7 @@ function describe(loaded: Loaded, state: State): string {
 	return lines.join("\n");
 }
 
-let statePath: string | undefined;
-const stateFile = () => (statePath ??= path.join(getAgentDir(), STATE_FILE));
+const stateFile = () => path.join(getAgentDir(), STATE_FILE);
 
 function readState(): State {
 	try {
@@ -276,10 +274,6 @@ function parseObject(text: string): Json | undefined {
 	}
 }
 
-function isInvalidJson(text: string): boolean {
-	const trimmed = text.trim();
-	return trimmed.startsWith("{") && trimmed.endsWith("}") && parseObject(trimmed) === undefined;
-}
 
 function runCommand(handler: Handler, input: Json, budget: number, cwd: string, projectDir: string): Promise<Outcome> {
 	const expand = (text: string) => text.replaceAll("${CLAUDE_PROJECT_DIR}", projectDir);
@@ -308,7 +302,7 @@ function runCommand(handler: Handler, input: Json, budget: number, cwd: string, 
 			clearTimeout(grace);
 			child.stdout.destroy();
 			child.stderr.destroy();
-			resolve({ status, exitCode, stdout, stderr, error, invalid: exitCode === 0 && isInvalidJson(stdout) });
+		resolve({ status, exitCode, stdout, stderr, error, invalid: exitCode === 0 && stdout.trim().startsWith("{") && parseObject(stdout) === undefined });
 		};
 		const check = () => {
 			if (!exited) return;
@@ -348,13 +342,10 @@ async function runHttp(handler: Handler, input: Json, budget: number, envAllowed
 	for (const [key, value] of Object.entries(handler.headers ?? {})) {
 		headers[key] = value.replace(/\$\{?([A-Za-z_]\w*)\}?/g, (_match, name: string) => (permitted.includes(name) ? (process.env[name] ?? "") : ""));
 	}
-	const failed = (error: unknown): Outcome => ({
-		status: error instanceof Error && error.name === "TimeoutError" ? "timeout" : "failed",
-		exitCode: -1,
-		stdout: "",
-		stderr: "",
-		error: error instanceof Error && error.name === "TimeoutError" ? "timed out" : `failed; ${error instanceof Error ? error.message : error}`,
-	});
+	const failed = (error: unknown): Outcome => {
+		const timedOut = error instanceof Error && error.name === "TimeoutError";
+		return { status: timedOut ? "timeout" : "failed", exitCode: -1, stdout: "", stderr: "", error: timedOut ? "timed out" : `failed; ${error instanceof Error ? error.message : error}` };
+	};
 	try {
 		const response = await fetch(handler.url ?? "", { method: "POST", headers, body: JSON.stringify(input), signal: AbortSignal.timeout(budget * 1000) });
 		const body = await response.text();
@@ -436,16 +427,14 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
 		if (CONTEXT_EVENTS.has(event)) verdict.context = verdict.context ? `${verdict.context}\n\n${plain}` : plain;
 		else if (event === "PreCompact") verdict.instructions = plain;
 	}
-	if (verdict.context) verdict.context = safe(verdict.context);
+	if (verdict.context) verdict.context = verdict.context.replaceAll("<system-reminder>", "&lt;system-reminder>").replaceAll("</system-reminder>", "&lt;/system-reminder>");
 	return verdict;
 }
 
 function merge(event: string, verdicts: Verdict[]): Verdict {
 	const merged: Verdict = {};
-	for (const key of ["block", "stop"] as const) {
-		const first = verdicts.find((verdict) => verdict[key] !== undefined);
-		if (first) merged[key] = first[key];
-	}
+	merged.block = verdicts.find((verdict) => verdict.block !== undefined)?.block;
+	merged.stop = verdicts.find((verdict) => verdict.stop !== undefined)?.stop;
 	if (merged.block === "") merged.block = `Blocked by ${event} hook`;
 	for (const verdict of verdicts) {
 		for (const key of ["context", "notice", "instructions"] as const) {
@@ -686,8 +675,11 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 		}
 		const verdict = await fire(ctx, "Stop", "", { stop_hook_active: event.stop_hook_active, last_assistant_message: lastAssistantText(event.last_assistant_message) });
 		notify(ctx, verdict.notice);
-		if (verdict.stop !== undefined) notify(ctx, verdict.stop);
-		if (verdict.stop !== undefined || event.signal.aborted) return;
+		if (verdict.stop !== undefined) {
+			notify(ctx, verdict.stop);
+			return;
+		}
+		if (event.signal.aborted) return;
 		if (verdict.block !== undefined) {
 		const cap = stopBlockCap();
 		if (++stopBlocks > cap) return notify(ctx, `Stop hook asked to continue ${cap} times in a row, stopping anyway`);
