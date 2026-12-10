@@ -61,6 +61,7 @@ interface Verdict {
 	updatedInput?: Json;
 	updatedOutput?: unknown;
 	behavior?: "allow" | "deny";
+	interrupt?: boolean;
 }
 
 interface State {
@@ -113,12 +114,26 @@ const SUPPORTED = new Set([
 	"SubagentStop",
 	"PreCompact",
 	"PostCompact",
+	"Notification",
+	"Interrupt",
+	"StopFailure",
 ]);
 const BLOCKABLE = new Set(["PreToolUse", "UserPromptSubmit", "Stop", "SubagentStop", "PreCompact"]);
 const FAIL_BLOCK = new Set(["PreToolUse", "UserPromptSubmit", "PreCompact", "PermissionRequest"]);
 const CONTEXT_EVENTS = new Set(["SessionStart", "SubagentStart", "UserPromptSubmit"]);
 const PERMISSION_RANK: Record<Permission, number> = { deny: 0, defer: 1, ask: 2, allow: 3 };
 const SWITCH_SOURCES = { new: "startup", resume: "resume", fork: "fork" };
+const ERROR_TYPES: [RegExp, string][] = [
+	[/rate.?limit|\b429\b/i, "rate_limit"],
+	[/authenticate|\b401\b|\b403\b|unauthori[sz]ed|api.?key|credential/i, "authentication_failed"],
+	[/org.*not.*allowed/i, "oauth_org_not_allowed"],
+	[/on.?hold/i, "account_on_hold"],
+	[/billing|credit|payment|\b402\b/i, "billing_error"],
+	[/\b400\b|invalid.?request|bad.?request/i, "invalid_request"],
+	[/not.?found|\b404\b/i, "not_found"],
+	[/overload|\b5\d\d\b|server.?error|unavailable/i, "server_error"],
+	[/max.?output|length|token.?limit/i, "max_output_tokens"],
+];
 const REGEXPS = new Map<string, RegExp | null>();
 
 const short = (text: string) => text.replaceAll(homedir(), "~");
@@ -176,6 +191,7 @@ function loadHooks(projectDir: string): Loaded {
 					else if (!seen.has(key)) {
 						seen.add(key);
 						kept.push(handler);
+					if ((handler.timeout ?? 0) > DEFAULT_TIMEOUT && SUPPORTED.has(event)) problems.push(`${event}: ${hooksWord(1)} with timeout over ${DEFAULT_TIMEOUT}s capped at ${DEFAULT_TIMEOUT}s, omp kills extension handlers after 30s`);
 					}
 				}
 			if (kept.length) (hooks[event] ??= []).push({ matcher: group.matcher, hooks: kept, source: file, level });
@@ -409,7 +425,10 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
 			}
 			if (specific.updatedInput && typeof specific.updatedInput === "object") verdict.updatedInput = specific.updatedInput;
 		}
-		if (event === "PermissionRequest" && (specific?.decision?.behavior === "allow" || specific?.decision?.behavior === "deny")) verdict.behavior = specific.decision.behavior;
+		if (event === "PermissionRequest") {
+			if (specific?.decision?.behavior === "allow" || specific?.decision?.behavior === "deny") verdict.behavior = specific.decision.behavior;
+			if (specific?.interrupt === true) verdict.interrupt = true;
+		}
 		if (event === "PostToolUse" && specific && "updatedToolOutput" in specific) verdict.updatedOutput = specific.updatedToolOutput;
 	}
 	const plain = json ? "" : outcome.stdout.trim();
@@ -623,9 +642,14 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 			return;
 		}
 		const tool = TOOL_NAMES[event.toolName] ?? event.toolName;
-		const verdict = await fire(ctx, "PermissionRequest", tool, { tool_name: tool, tool_input: toolInputs.get(event.toolCallId) ?? {} }, 10);
-		notify(ctx, verdict.notice);
-		if (verdict.block !== undefined || verdict.behavior === "deny") ctx.resolveToolApproval(event.approvalId, "deny");
+		const extra = { tool_name: tool, tool_input: toolInputs.get(event.toolCallId) ?? {} };
+		const [verdict, asked] = await Promise.all([
+			fire(ctx, "PermissionRequest", tool, extra, 10),
+			fire(ctx, "Notification", "permission_prompt", { ...extra, message: `Claude needs your permission to use ${tool}`, notification_type: "permission_prompt" }, 10),
+		]);
+		notify(ctx, asked.notice || verdict.notice);
+		if (verdict.interrupt) ctx.abort();
+		else if (verdict.block !== undefined || verdict.behavior === "deny") ctx.resolveToolApproval(event.approvalId, "deny");
 		else if (verdict.behavior === "allow") ctx.resolveToolApproval(event.approvalId, "once");
 	});
 
@@ -655,7 +679,11 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 	});
 
 	pi.on("session_stop", async (event, ctx) => {
-		if (ctx.agent.kind !== "main" || event.signal.aborted) return;
+		if (ctx.agent.kind !== "main") return;
+		if (event.signal.aborted) {
+			await fire(ctx, "Interrupt", "user", { source: "user", reason: "stop" });
+			return;
+		}
 		const verdict = await fire(ctx, "Stop", "", { stop_hook_active: event.stop_hook_active, last_assistant_message: lastAssistantText(event.last_assistant_message) });
 		notify(ctx, verdict.notice);
 		if (verdict.stop !== undefined) notify(ctx, verdict.stop);
@@ -671,7 +699,16 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 	pi.on("agent_end", async (event, ctx) => {
 		if (ctx.agent.kind !== "sub") return;
 		const last = [...event.messages].reverse().find((message) => message.role === "assistant");
-		await fire(ctx, "SubagentStop", ctx.agent.name, { stop_hook_active: false, last_assistant_message: lastAssistantText(last) });
+		const verdict = await fire(ctx, "SubagentStop", ctx.agent.name, { stop_hook_active: false, agent_transcript_path: ctx.sessionManager.getSessionFile() ?? "", last_assistant_message: lastAssistantText(last) });
+		notify(ctx, verdict.block !== undefined ? "SubagentStop hook asked to block, but omp cannot keep a subagent running" : verdict.notice);
+	});
+
+	pi.on("auto_retry_end", async (event, ctx) => {
+		if (event.success || ctx.agent.kind !== "main") return;
+		const details = String(event.finalError ?? event.retryErrors.at(-1) ?? "unknown error");
+		const error = ERROR_TYPES.find(([pattern]) => pattern.test(details))?.[1] ?? "unknown";
+		const verdict = await fire(ctx, "StopFailure", error, { error, error_details: details, last_assistant_message: details });
+		notify(ctx, verdict.notice);
 	});
 
 	pi.on("auto_compaction_start", () => {
