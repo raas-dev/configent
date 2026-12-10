@@ -1,34 +1,24 @@
 # agent prefs
 
-## speak
-- spartan. terse. pragmatic.
-- sections + tables + lists.
+answer:
+- yes/no first, then explanation
 - no em dashes (—) or en dashes (–)
+- propose next steps
 
-## plan
-- first principles
-- create todos → true/false verifiable items
-- conflict → Ask. else build
+plan:
+- plan from first principles
+- create todos → "done" true/false verifiable
+- test end-to-end before "done"
 
-## build
-- do, no "shall I proceed"
-- run command → set short timeout
-- do NOT add comments
+build:
+- no "shall I proceed" or "you run command"
+- no code comments
+- no create issues, pull requests, push or publish w/o ask
 
-## debug
-- command safe → Run. else ask
-- search web for latest info
-- leave only the working fix in
-
-## verify
-- test by using e2e before "done"
-- add guard to prevent error regression
-- no creating issues, pull requests, push or publish on any repo w/o ask
-
-## ship
-- bug or issue → Fix. Never ask.
-- risk → Propose fix path.
-- no fixes or risks → Propose next task.
+debug:
+- always search web for latest info on error
+- after fix, clean up what did not fix
+- add deterministic code guard to prevent error
 
 <!-- chisle-begin -->
 # Chisle
