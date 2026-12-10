@@ -134,7 +134,6 @@ const ERROR_TYPES: [RegExp, string][] = [
 	[/overload|\b5\d\d\b|server.?error|unavailable/i, "server_error"],
 	[/max.?output|length|token.?limit/i, "max_output_tokens"],
 ];
-const REGEXPS = new Map<string, RegExp | null>();
 
 const short = (text: string) => text.replaceAll(homedir(), "~");
 const hooksWord = (count: number) => `${count} hook${count === 1 ? "" : "s"}`;
@@ -185,12 +184,12 @@ function loadHooks(projectDir: string): Loaded {
 				for (const handler of group.hooks) {
 					if (!handler || typeof handler !== "object") continue;
 					const key = `${event}\0${group.matcher ?? ""}\0${JSON.stringify(handler)}`;
-					if (handler.type !== "command" && handler.type !== "http") problems.push(`${event}: ${String(handler.type)} hooks are not supported, ${hooksWord(1)} skipped`);
-					else if ("if" in handler) problems.push(`${event}: hooks with an "if" condition are not supported, ${hooksWord(1)} skipped`);
+					if (handler.type !== "command" && handler.type !== "http") problems.push(`${event}: ${String(handler.type)} hooks are not supported, 1 hook skipped`);
+					else if ("if" in handler) problems.push(`${event}: hooks with an "if" condition are not supported, 1 hook skipped`);
 					else if (!seen.has(key)) {
 						seen.add(key);
 						kept.push(handler);
-					if ((handler.timeout ?? 0) > DEFAULT_TIMEOUT && SUPPORTED.has(event)) problems.push(`${event}: ${hooksWord(1)} with timeout over ${DEFAULT_TIMEOUT}s capped at ${DEFAULT_TIMEOUT}s, omp kills extension handlers after 30s`);
+						if ((handler.timeout ?? 0) > DEFAULT_TIMEOUT && SUPPORTED.has(event)) problems.push(`${event}: 1 hook with timeout over ${DEFAULT_TIMEOUT}s capped at ${DEFAULT_TIMEOUT}s, omp kills extension handlers after 30s`);
 					}
 				}
 			if (kept.length) (hooks[event] ??= []).push({ matcher: group.matcher, hooks: kept, source: file, level });
@@ -205,7 +204,7 @@ function loadHooks(projectDir: string): Loaded {
 	if (httpUrls) {
 		for (const [event, groups] of Object.entries(hooks)) {
 			for (const group of groups) {
-				group.hooks = group.hooks.filter((handler) => handler.type !== "http" || httpUrls.some((pattern) => urlMatches(pattern, handler.url ?? "")) || !problems.push(`${event}: http ${handler.url ?? ""} is not in allowedHttpHookUrls, ${hooksWord(1)} skipped`));
+				group.hooks = group.hooks.filter((handler) => handler.type !== "http" || httpUrls.some((pattern) => urlMatches(pattern, handler.url ?? "")) || !problems.push(`${event}: http ${handler.url ?? ""} is not in allowedHttpHookUrls, 1 hook skipped`));
 			}
 		}
 	}
@@ -217,14 +216,11 @@ function matches(matcher: string | undefined, value: string): boolean {
 	const pattern = matcher ?? "";
 	if (pattern === "" || pattern === "*") return true;
 	if (/^[\w ,|-]+$/.test(pattern)) return pattern.split(/[|,]/).some((part) => part.trim() === value);
-	if (!REGEXPS.has(pattern)) {
-		try {
-			REGEXPS.set(pattern, new RegExp(pattern));
-		} catch {
-			REGEXPS.set(pattern, null);
-		}
+	try {
+		return new RegExp(pattern).test(value);
+	} catch {
+		return false;
 	}
-	return REGEXPS.get(pattern)?.test(value) ?? false;
 }
 
 function select(hooks: HookConfig, event: string, value: string, state: State): Handler[] {
@@ -259,7 +255,7 @@ function readState(): State {
 		const saved: Json = JSON.parse(readFileSync(stateFile(), "utf8"));
 		return { global: saved?.global !== false, project: saved?.project !== false };
 	} catch (error) {
-		return (error as NodeJS.ErrnoException).code === "ENOENT" ? { global: true, project: true } : { global: true, project: true, problem: `${stateFile()}: ${(error as Error).message}` };
+		return { global: true, project: true, ...((error as NodeJS.ErrnoException).code !== "ENOENT" && { problem: `${stateFile()}: ${(error as Error).message}` }) };
 	}
 }
 
@@ -278,16 +274,14 @@ function parseObject(text: string): Json | undefined {
 function runCommand(handler: Handler, input: Json, budget: number, cwd: string, projectDir: string): Promise<Outcome> {
 	const expand = (text: string) => text.replaceAll("${CLAUDE_PROJECT_DIR}", projectDir);
 	const command = expand(handler.command ?? "");
-	const args = Array.isArray(handler.args) ? handler.args : undefined;
-	const exec = args !== undefined;
 	const shell = SHELLS[handler.shell ?? ""] ?? SHELLS.sh;
-	const argv = args ? args.map(expand) : [...shell.slice(1), command];
+	const [file, argv]: [string, string[]] = Array.isArray(handler.args) ? [command, handler.args.map(expand)] : [shell[0], [...shell.slice(1), command]];
 	const options = { cwd, env: { ...process.env, CLAUDE_PROJECT_DIR: projectDir, OMP_CLAUDE_HOOKS: "1" }, detached: process.platform !== "win32" };
 	if (handler.async) {
-		spawn(exec ? command : shell[0], argv, { ...options, stdio: "ignore" }).unref();
+		spawn(file, argv, { ...options, stdio: "ignore" }).unref();
 		return Promise.resolve({ status: "ok", exitCode: 0, stdout: "", stderr: "" });
 	}
-	const child = spawn(exec ? command : shell[0], argv, { ...options, stdio: "pipe" });
+	const child = spawn(file, argv, { ...options, stdio: "pipe" });
 	return new Promise((resolve) => {
 		let stdout = "";
 		let stderr = "";
@@ -540,7 +534,7 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
 	};
 
 	pi.registerCommand(COMMAND, {
-		description: "Claude Code hooks: show what is loaded from where (default), or turn global or project hooks on or off",
+		description: "Claude Code hooks: list loaded hooks, or turn global or project hooks on or off",
 		handler: async (args, ctx) => {
 			const [action, scope, extra] = args.trim().split(/\s+/);
 			const target = scope === "global" || scope === "project" ? scope : undefined;
