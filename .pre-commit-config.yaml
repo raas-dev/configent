@@ -44,12 +44,6 @@ repos:
       - id: shfmt
         files: ^(?!.*skills/|etc/claude-code/hooks/).*$
 
-  - repo: https://github.com/crate-ci/typos
-    rev: v1.48.0
-    hooks:
-      - id: typos
-        files: ^(?!.*skills/).*$
-
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.16.4
     hooks:
