@@ -14,7 +14,7 @@ ripgrep = 'latest'
 starship = { version = "1.27.0", postinstall = "~/.local/configent/bin/postinstall_starship" }
 tmux = { version = '3.6a', postinstall = "~/.local/configent/bin/postinstall_tmux" }
 viddy = 'latest'
-watchexec = 'latest'
+watchexec = '2.8.0'
 xh = 'latest'
 yq = 'latest'
 zoxide = 'latest'
