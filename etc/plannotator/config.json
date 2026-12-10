@@ -60,5 +60,8 @@
   "inboxAgentStatus": true,
   "inboxVoice": {
     "on": false
+  },
+  "diffOptions": {
+    "diffStyle": "split"
   }
 }
