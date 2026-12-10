@@ -15,16 +15,16 @@ config_path="$HOME/.config/configent"
 ### configs ####################################################################
 
 # backup
-if [ ! -r "$backup_path/.config/billion-context/billion-context.json" ]; then
-  if [ -r "$HOME/.config/billion-context/billion-context.json" ] &&
-    [ ! -L "$HOME/.config/billion-context/billion-context.json" ]; then
-    mkdir -p "$backup_path/.config/billion-context"
-    cp "$HOME/.config/billion-context/billion-context.json" \
-      "$backup_path/.config/billion-context/billion-context.json"
+if [ ! -r "$backup_path/.config/billion-context" ]; then
+  if [ -r "$HOME/.config/billion-context" ] &&
+    [ ! -L "$HOME/.config/billion-context" ]; then
+    mkdir -p "$backup_path/.config"
+    cp -RP "$HOME/.config/billion-context" \
+      "$backup_path/.config/billion-context"
   fi
 fi
 
 # symlink
 mkdir -p "$HOME/.config/billion-context"
-ln -sfnv "$config_path/billion-context/billion-context.json" \
-  "$HOME/.config/billion-context/billion-context.json"
+rm -rf "$HOME/.config/billion-context"
+ln -sfnv "$config_path/billion-context" "$HOME/.config/billion-context"
