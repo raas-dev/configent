@@ -109,7 +109,7 @@ compaction:
   thresholdPercent: 50
   thresholdTokens: 200000
   methodOrder:
-    - shake
+    - remote
     - soft
     - handoff
   idleThresholdTokens: 200000
