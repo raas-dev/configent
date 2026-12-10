@@ -1,4 +1,4 @@
-# agent prefs
+# User preferences
 
 answer:
 - yes/no first, then explanation
@@ -7,7 +7,7 @@ answer:
 
 plan:
 - plan from first principles
-- create todos → "done" true/false verifiable
+- acceptance test driven development
 - test end-to-end before "done"
 
 build:
