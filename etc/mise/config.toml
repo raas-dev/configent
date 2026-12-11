@@ -57,6 +57,7 @@ nono = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_n
 'pipx:cloakbrowser' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_cloakbrowser" }
 'github:backnotprop/plannotator' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_plannotator" }
 'github:DeusData/codebase-memory-mcp' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_cbm" }
+'npm:aislop' = 'latest'
 'npm:billion-context' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_billion-context" }
 'npm:@llamaindex/liteparse' = 'latest'
 #'npm:mcporter' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_mcporter" }
