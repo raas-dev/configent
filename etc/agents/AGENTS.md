@@ -16,6 +16,13 @@ debug:
 - try one fix at time, cleanup if did not fix
 - add deterministic guard to prevent regression
 
+coding workflow:
+1. identify acceptance criteria
+2. write acceptance test for criteria
+3. run acceptance test, must fail
+4. write code and run acceptance test
+5. acceptance test must pass, otherwise repeat 4
+
 <!-- chisle-begin -->
 # Chisle
 
