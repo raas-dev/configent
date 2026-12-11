@@ -252,3 +252,11 @@ modelPresets:
       web: web/exa
 extensions:
   - ~/.local/share/mise/installs/npm-billion-context/latest/lib/node_modules/billion-context/dist/agent/omp-native.js
+contextMode:
+  excludeTools:
+    - acp_cache
+    - acp_read_original_image
+    - acp_status
+    - compress
+    - decompress
+    - search_context
