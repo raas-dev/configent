@@ -4,6 +4,16 @@
   "compaction": {
     "enabled": true
   },
+  "contextMode": {
+    "excludeTools": [
+      "compress",
+      "decompress",
+      "search_context",
+      "acp_status",
+      "acp_cache",
+      "acp_read_original_image"
+    ]
+  },
   "defaultModel": "MiniMax-M4",
   "defaultProjectTrust": "always",
   "defaultProvider": "minimax",
