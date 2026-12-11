@@ -25,6 +25,7 @@
   "packages": [
     "npm:billion-context",
     "npm:chisle",
+    "npm:context-mode",
     "npm:pi-context-view",
     "npm:pi-image-view",
     "npm:pi-invisible-continue",
@@ -39,7 +40,6 @@
     "npm:@monotykamary/pi-retry",
     "npm:@narumitw/pi-btw",
     "npm:@normful/pi-auto-name",
-    "git:github.com/asyrjasalo/omp-headroom",
     "git:github.com/ayghri/i-have-adhd",
     "git:github.com/iodic/pi-ayu-themes",
     "git:github.com/nicobailon/visual-explainer"

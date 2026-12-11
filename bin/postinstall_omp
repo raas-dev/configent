@@ -62,11 +62,18 @@ if command -v omp >/dev/null; then
 
   # claude code marketplaces
   omp plugin marketplace update
+
+  # pick either headroom or context-mode, not both
+
   # https://github.com/asyrjasalo/omp-headroom
-  omp plugin install github:asyrjasalo/omp-headroom
+  #omp plugin install github:asyrjasalo/omp-headroom
   # local development:
   # omp plugin uninstall omp-headroom
   # omp plugin link "$HOME/dev/github-asyrjasalo/omp-headroom"
+
+  # https://github.com/mksglu/context-mode
+  omp plugin install context-mode
+
   # https://github.com/ayghri/i-have-adhd
   omp plugin marketplace add ayghri/i-have-adhd
   omp plugin install i-have-adhd@i-have-adhd
