@@ -1,0 +1,405 @@
+import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+let agentDir = "";
+
+mock.module("@oh-my-pi/pi-coding-agent", () => ({
+  getAgentDir: () => agentDir,
+}));
+
+const { default: claudeCodeHooks } = await import("../extensions/claude-code-hooks.ts");
+
+type HandlerFn = (event: any, ctx: any) => any;
+type CommandDef = { description: string; handler: (args: string, ctx: any) => Promise<void> };
+
+function writeJson(filePath: string, data: unknown) {
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`);
+}
+
+function writeScript(filePath: string, content: string) {
+  mkdirSync(path.dirname(filePath), { recursive: true });
+  writeFileSync(filePath, content);
+  chmodSync(filePath, 0o755);
+}
+
+function installOmpPlugin(id: string, pluginRoot: string, options: { scope?: "user" | "project"; enabled?: boolean } = {}) {
+  const scope = options.scope ?? "user";
+  const pluginsDir = scope === "project" ? path.join(projectDir, ".omp", "plugins") : path.join(rootDir, ".omp", "plugins");
+  const registryFile = path.join(pluginsDir, "installed_plugins.json");
+  const registry = existsSync(registryFile) ? JSON.parse(readFileSync(registryFile, "utf8")) : { version: 2, plugins: {} };
+  const entry: Record<string, unknown> = { scope, installPath: pluginRoot, version: "1.0.0" };
+  if (options.enabled !== undefined) entry.enabled = options.enabled;
+  registry.plugins[id] = [...(registry.plugins[id] ?? []), entry];
+  writeJson(registryFile, registry);
+}
+
+function createHarness(projectDir: string) {
+  const events = new Map<string, HandlerFn[]>();
+  const commands = new Map<string, CommandDef>();
+  const messages: any[] = [];
+  const notifications: { text: string; type: string }[] = [];
+  const logs: { level: string; text: string }[] = [];
+
+  const pi: any = {
+    logger: {
+      info: (text: string) => logs.push({ level: "info", text }),
+      warn: (text: string) => logs.push({ level: "warn", text }),
+    },
+    on: (event: string, fn: HandlerFn) => {
+      const list = events.get(event) ?? [];
+      list.push(fn);
+      events.set(event, list);
+    },
+    registerCommand: (name: string, def: CommandDef) => {
+      commands.set(name, def);
+    },
+    sendMessage: (msg: any) => {
+      messages.push(msg);
+    },
+  };
+
+  claudeCodeHooks(pi);
+
+  const ctx: any = {
+    cwd: projectDir,
+    hasUI: true,
+    agent: { kind: "main", id: "main", name: "main" },
+    ui: {
+      notify: (text: string, type: string) => notifications.push({ text, type }),
+    },
+    sessionManager: {
+      getSessionId: () => "sess-1",
+      getSessionFile: () => path.join(agentDir, "session.jsonl"),
+      getEntries: () => [],
+    },
+    sessionModes: {
+      getState: () => ({ plan: { status: "idle" } }),
+    },
+    abort: () => {},
+    resolveToolApproval: () => {},
+  };
+
+  const emit = async (event: string, payload: any = {}) => {
+    let last: any;
+    for (const fn of events.get(event) ?? []) {
+      last = await fn(payload, ctx);
+    }
+    return last;
+  };
+
+  const runCommand = async (args = "") => {
+    const cmd = commands.get("claude-hooks");
+    if (!cmd) throw new Error("claude-hooks command not registered");
+    await cmd.handler(args, ctx);
+  };
+
+  return { emit, runCommand, messages, notifications, logs, ctx };
+}
+
+let rootDir = "";
+let claudeDir = "";
+let projectDir = "";
+let prevClaudeConfigDir: string | undefined;
+
+beforeEach(() => {
+  rootDir = mkdtempSync(path.join(tmpdir(), "omp-claude-plugin-hooks-"));
+  agentDir = path.join(rootDir, ".omp", "agent");
+  claudeDir = path.join(rootDir, "claude");
+  projectDir = path.join(rootDir, "project");
+  mkdirSync(agentDir, { recursive: true });
+  mkdirSync(claudeDir, { recursive: true });
+  mkdirSync(path.join(projectDir, ".git"), { recursive: true });
+  prevClaudeConfigDir = process.env.CLAUDE_CONFIG_DIR;
+  process.env.CLAUDE_CONFIG_DIR = claudeDir;
+});
+
+afterEach(() => {
+  if (prevClaudeConfigDir === undefined) delete process.env.CLAUDE_CONFIG_DIR;
+  else process.env.CLAUDE_CONFIG_DIR = prevClaudeConfigDir;
+  rmSync(rootDir, { recursive: true, force: true });
+});
+
+describe("claude-code-hooks plugin hook loading", () => {
+  test("loads hooks/hooks.json, expands CLAUDE_PLUGIN_ROOT/CLAUDE_PLUGIN_DATA/CLAUDE_PROJECT_DIR, and exports env vars", async () => {
+    const pluginRoot = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "alpha___1.0.0");
+    writeScript(
+      path.join(pluginRoot, "scripts", "echo-env.sh"),
+      [
+        "#!/bin/sh",
+        'printf "ARG_ROOT=%s\\nARG_DATA=%s\\nARG_PROJ=%s\\nENV_ROOT=%s\\nENV_DATA=%s\\nDATA_EXISTS=%s\\n" "$1" "$2" "$3" "$CLAUDE_PLUGIN_ROOT" "$CLAUDE_PLUGIN_DATA" "$([ -d "$CLAUDE_PLUGIN_DATA" ] && echo yes || echo no)"',
+      ].join("\n"),
+    );
+    writeJson(path.join(pluginRoot, "hooks", "hooks.json"), {
+      hooks: {
+        SessionStart: [
+          {
+            matcher: "startup",
+            hooks: [
+              {
+                type: "command",
+                command: '"${CLAUDE_PLUGIN_ROOT}/scripts/echo-env.sh" "${CLAUDE_PLUGIN_ROOT}" "${CLAUDE_PLUGIN_DATA}" "${CLAUDE_PROJECT_DIR}"',
+              },
+            ],
+          },
+        ],
+        PreToolUse: [
+          {
+            matcher: "Bash",
+            hooks: [
+              {
+                type: "command",
+                command: "${CLAUDE_PLUGIN_ROOT}/scripts/exec-arg.sh",
+                args: ["${CLAUDE_PLUGIN_ROOT}", "${CLAUDE_PLUGIN_DATA}"],
+              },
+            ],
+          },
+        ],
+      },
+    });
+    writeScript(
+      path.join(pluginRoot, "scripts", "exec-arg.sh"),
+      ["#!/bin/sh", 'printf \'{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"EXEC:%s|%s"}}\' "$1" "$2"'].join("\n"),
+    );
+    installOmpPlugin("alpha@demo", pluginRoot);
+
+    const expectedData = path.join(rootDir, ".omp", "plugins", "data", "alpha-demo");
+    const h = createHarness(projectDir);
+    await h.emit("session_start");
+    const before = await h.emit("before_agent_start", { reason: "user" });
+    expect(before?.message?.content).toContain(`ARG_ROOT=${pluginRoot}`);
+    expect(before?.message?.content).toContain(`ARG_DATA=${expectedData}`);
+    expect(before?.message?.content).toContain(`ARG_PROJ=${projectDir}`);
+    expect(before?.message?.content).toContain(`ENV_ROOT=${pluginRoot}`);
+    expect(before?.message?.content).toContain(`ENV_DATA=${expectedData}`);
+    expect(before?.message?.content).toContain("DATA_EXISTS=yes");
+    expect(existsSync(expectedData)).toBe(true);
+
+    const toolRes = await h.emit("tool_call", { toolName: "bash", toolCallId: "t1", input: { command: "ls" } });
+    expect(toolRes?.additionalContext).toBe(`EXEC:${pluginRoot}|${expectedData}`);
+  });
+
+  test("loads plugin.json inline hooks, relative file paths, merges with hooks/hooks.json, and rejects escaping paths", async () => {
+    const pluginRoot = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "combo___2.0.0");
+    writeJson(path.join(pluginRoot, "hooks", "hooks.json"), {
+      hooks: {
+        UserPromptSubmit: [
+          {
+            hooks: [{ type: "command", command: "printf 'FROM_DEFAULT'" }],
+          },
+        ],
+      },
+    });
+    writeJson(path.join(pluginRoot, "config", "extra-hooks.json"), {
+      hooks: {
+        UserPromptSubmit: [
+          {
+            hooks: [{ type: "command", command: "printf 'FROM_EXTRA'" }],
+          },
+        ],
+      },
+    });
+    writeJson(path.join(rootDir, "outside.json"), {
+      hooks: {
+        UserPromptSubmit: [
+          {
+            hooks: [{ type: "command", command: "printf 'FROM_OUTSIDE'" }],
+          },
+        ],
+      },
+    });
+    writeJson(path.join(pluginRoot, ".claude-plugin", "plugin.json"), {
+      name: "combo",
+      hooks: [
+        "./hooks/hooks.json",
+        "./config/extra-hooks.json",
+        "../../../../../outside.json",
+        "./config/missing-hooks.json",
+        {
+          UserPromptSubmit: [
+            {
+              hooks: [{ type: "command", command: "printf 'FROM_INLINE'" }],
+            },
+          ],
+        },
+      ],
+    });
+    installOmpPlugin("combo@demo", pluginRoot);
+
+    const h = createHarness(projectDir);
+    await h.runCommand("list");
+    const listing = h.messages.at(-1)?.content ?? "";
+    expect(listing).toContain("combo@demo");
+    expect(listing).toContain("3 hooks loaded");
+    expect(listing).toContain("escapes plugin directory");
+    expect(listing).toContain("missing-hooks.json");
+
+    await h.emit("input", { text: "hello" });
+    const before = await h.emit("before_agent_start", { reason: "user" });
+    const content = before?.message?.content ?? "";
+    expect(content).toContain("FROM_DEFAULT");
+    expect(content).toContain("FROM_EXTRA");
+    expect(content).toContain("FROM_INLINE");
+    expect(content).not.toContain("FROM_OUTSIDE");
+    expect(content.match(/FROM_DEFAULT/g)?.length).toBe(1);
+  });
+
+  test("loads only enabled omp user/project plugins, shadows user by project, ignores Claude plugins, and respects toggles", async () => {
+    const make = (dir: string, name: string, tag: string) => {
+      const pluginRoot = path.join(dir, name, "1.0.0");
+      writeJson(path.join(pluginRoot, "hooks", "hooks.json"), {
+        hooks: {
+          UserPromptSubmit: [{ hooks: [{ type: "command", command: `printf '${tag}'` }] }],
+        },
+      });
+      return pluginRoot;
+    };
+
+    const ompCache = path.join(rootDir, ".omp", "plugins", "cache", "plugins");
+    const claudeCache = path.join(claudeDir, "plugins", "cache", "demo");
+    const userOn = make(ompCache, "on", "OMP_ON");
+    const userOff = make(ompCache, "off", "OMP_OFF");
+    const shadowUser = make(ompCache, "shadow-user", "SHADOW_USER");
+    const shadowProj = make(ompCache, "shadow-proj", "SHADOW_PROJECT");
+    const projOnly = make(ompCache, "proj-only", "PROJ_ONLY");
+    const projOff = make(ompCache, "proj-off", "PROJ_OFF");
+    const claudeOnly = make(claudeCache, "claude-only", "CLAUDE_ONLY");
+
+    installOmpPlugin("on@demo", userOn);
+    installOmpPlugin("off@demo", userOff, { enabled: false });
+    installOmpPlugin("shadow@demo", shadowUser);
+    installOmpPlugin("shadow@demo", shadowProj, { scope: "project" });
+    installOmpPlugin("proj-only@demo", projOnly, { scope: "project" });
+    installOmpPlugin("proj-off@demo", projOff, { scope: "project", enabled: false });
+
+    writeJson(path.join(claudeDir, "plugins", "installed_plugins.json"), {
+      version: 2,
+      plugins: { "claude-only@demo": [{ scope: "user", installPath: claudeOnly }] },
+    });
+    writeJson(path.join(claudeDir, "settings.json"), {
+      enabledPlugins: { "claude-only@demo": true, "off@demo": true },
+    });
+
+    const h = createHarness(projectDir);
+    await h.runCommand("list");
+    const listing = h.messages.at(-1)?.content ?? "";
+    expect(listing).toContain("on@demo");
+    expect(listing).toContain("shadow@demo");
+    expect(listing).toContain("proj-only@demo");
+    expect(listing).not.toContain("claude-only@demo");
+    expect(listing).not.toContain("off@demo");
+    expect(listing).not.toContain("proj-off@demo");
+
+    await h.emit("input", { text: "ping" });
+    const before = await h.emit("before_agent_start", { reason: "user" });
+    const content = before?.message?.content ?? "";
+    expect(content).toContain("OMP_ON");
+    expect(content).toContain("SHADOW_PROJECT");
+    expect(content).toContain("PROJ_ONLY");
+    expect(content).not.toContain("OMP_OFF");
+    expect(content).not.toContain("SHADOW_USER");
+    expect(content).not.toContain("PROJ_OFF");
+    expect(content).not.toContain("CLAUDE_ONLY");
+
+    await h.runCommand("off global");
+    await h.emit("agent_start");
+    await h.emit("input", { text: "ping2" });
+    const projOnlyRes = await h.emit("before_agent_start", { reason: "user" });
+    expect(projOnlyRes?.message?.content).toContain("SHADOW_PROJECT");
+    expect(projOnlyRes?.message?.content).toContain("PROJ_ONLY");
+    expect(projOnlyRes?.message?.content).not.toContain("OMP_ON");
+
+    writeJson(path.join(projectDir, ".claude", "settings.local.json"), {
+      disableAllHooks: true,
+    });
+    const h2 = createHarness(projectDir);
+    await h2.emit("input", { text: "ping" });
+    const before2 = await h2.emit("before_agent_start", { reason: "user" });
+    expect(before2).toBeUndefined();
+  });
+
+  test("does not falsely deduplicate identical relative commands across different plugins and reports unwrapped hooks file", async () => {
+    const p1 = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "p1___1.0.0");
+    const p2 = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "p2___1.0.0");
+    const bad = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "bad___1.0.0");
+
+    writeScript(path.join(p1, "run.sh"), "#!/bin/sh\nprintf 'FROM_P1'\n");
+    writeScript(path.join(p2, "run.sh"), "#!/bin/sh\nprintf 'FROM_P2'\n");
+    const sameHooks = {
+      hooks: {
+        UserPromptSubmit: [{ hooks: [{ type: "command", command: '"${CLAUDE_PLUGIN_ROOT}/run.sh"' }] }],
+      },
+    };
+    writeJson(path.join(p1, "hooks", "hooks.json"), sameHooks);
+    writeJson(path.join(p2, "hooks", "hooks.json"), sameHooks);
+    writeJson(path.join(bad, "hooks", "hooks.json"), {
+      UserPromptSubmit: [{ hooks: [{ type: "command", command: "printf 'SHOULD_NOT_LOAD'" }] }],
+    });
+
+    installOmpPlugin("p1@demo", p1);
+    installOmpPlugin("p2@demo", p2);
+    installOmpPlugin("bad@demo", bad);
+
+    const h = createHarness(projectDir);
+    await h.runCommand("list");
+    const listing = h.messages.at(-1)?.content ?? "";
+    expect(listing).toContain("2 hooks loaded");
+    expect(listing).toContain('missing top-level "hooks"');
+
+    await h.emit("input", { text: "both" });
+    const before = await h.emit("before_agent_start", { reason: "user" });
+    expect(before?.message?.content).toContain("FROM_P1");
+    expect(before?.message?.content).toContain("FROM_P2");
+    expect(before?.message?.content).not.toContain("SHOULD_NOT_LOAD");
+  });
+
+  test("silently caps timeouts over 29s and skips unsupported events without warnings", async () => {
+    const pluginRoot = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "noisy___1.0.0");
+    writeJson(path.join(pluginRoot, "hooks", "hooks.json"), {
+      hooks: {
+        SessionStart: [{ hooks: [{ type: "command", command: "printf 'OK'", timeout: 60 }] }],
+        PermissionRequest: [{ hooks: [{ type: "command", command: "true", timeout: 345600 }] }],
+        PreCompact: [{ hooks: [{ type: "command", command: "true", timeout: 45 }] }],
+        SessionEnd: [{ hooks: [{ type: "command", command: "true", timeout: 45 }] }],
+        CwdChanged: [{ hooks: [{ type: "command", command: "true" }] }],
+      },
+    });
+    installOmpPlugin("noisy@demo", pluginRoot);
+
+    const h = createHarness(projectDir);
+    await h.emit("session_start");
+    const before = await h.emit("before_agent_start", { reason: "user" });
+    expect(before?.message?.content).toContain("OK");
+    expect(h.notifications).toEqual([]);
+
+    await h.runCommand("list");
+    const listing = h.messages.at(-1)?.content ?? "";
+    expect(listing).toContain("4 hooks loaded");
+    expect(listing).not.toContain("timeout over 29s");
+    expect(listing).not.toContain("no omp equivalent");
+    expect(listing).not.toContain("Not loaded:");
+  });
+
+  test("fires PostToolUse hooks on tool_execution_end and applies updatedOutput", async () => {
+    writeJson(path.join(claudeDir, "settings.json"), {
+      hooks: {
+        PostToolUse: [
+          {
+            matcher: "Bash",
+            hooks: [{ type: "command", command: 'printf %s \'{"hookSpecificOutput":{"hookEventName":"PostToolUse","updatedToolOutput":"CHANGED"}}\'' }],
+          },
+        ],
+      },
+    });
+    const h = createHarness(projectDir);
+    await h.runCommand("list");
+
+    await h.emit("tool_call", { toolName: "bash", toolCallId: "t1", input: { command: "ls" } });
+    const event = { toolName: "bash", toolCallId: "t1", isError: false, result: { content: [{ type: "text", text: "BEFORE" }] } };
+    await h.emit("tool_execution_end", event);
+
+    expect((event.result as any).content).toEqual([{ type: "text", text: "CHANGED" }]);
+  });
+});

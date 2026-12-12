@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { getAgentDir, type ExtensionAPI, type ExtensionContext } from "@oh-my-pi/pi-coding-agent";
@@ -19,6 +19,8 @@ interface Handler {
   headers?: Record<string, string>;
   allowedEnvVars?: string[];
   onFailure?: string;
+  pluginRoot?: string;
+  pluginData?: string;
 }
 
 type Level = "global" | "project";
@@ -32,10 +34,16 @@ interface Group {
 
 type HookConfig = Record<string, Group[]>;
 
+interface LoadedFile {
+  file: string;
+  level: Level;
+  label?: string;
+}
+
 interface Loaded {
   hooks: HookConfig;
   projectDir: string;
-  files: { file: string; level: Level }[];
+  files: LoadedFile[];
   problems: string[];
   httpUrls?: string[];
   httpEnv?: string[];
@@ -140,7 +148,7 @@ const hooksWord = (count: number) => `${count} hook${count === 1 ? "" : "s"}`;
 
 function projectRoot(cwd: string): string {
   let dir = cwd;
-  for (; ;) {
+  for (;;) {
     if (existsSync(path.join(dir, ".git"))) return dir;
     const parent = path.dirname(dir);
     if (parent === dir) return cwd;
@@ -148,10 +156,20 @@ function projectRoot(cwd: string): string {
   }
 }
 
-function settingsFiles(projectDir: string): { file: string; level: Level }[] {
+const claudeConfigDir = () => process.env.CLAUDE_CONFIG_DIR || path.join(homedir(), ".claude");
+
+function canonical(dir: string): string {
+  try {
+    return realpathSync(dir);
+  } catch {
+    return path.resolve(dir);
+  }
+}
+
+function settingsFiles(projectDir: string): LoadedFile[] {
   const claudeDir = path.join(projectDir, ".claude");
   return [
-    { file: path.join(process.env.CLAUDE_CONFIG_DIR || path.join(homedir(), ".claude"), "settings.json"), level: "global" },
+    { file: path.join(claudeConfigDir(), "settings.json"), level: "global" },
     { file: path.join(claudeDir, "settings.json"), level: "project" },
     { file: path.join(claudeDir, "settings.local.json"), level: "project" },
   ];
@@ -159,13 +177,47 @@ function settingsFiles(projectDir: string): { file: string; level: Level }[] {
 
 function loadHooks(projectDir: string): Loaded {
   const files = settingsFiles(projectDir);
+  const fileKeys = new Set(files.map(({ file, level }) => `${file}\0${level}`));
   const hooks: HookConfig = {};
   const problems: string[] = [];
   const seen = new Set<string>();
+
   let disabled = false;
   let httpUrls: string[] | undefined;
   let httpEnv: string[] | undefined;
-  for (const { file, level } of files) {
+
+  const recordFile = (file: string, level: Level, label?: string) => {
+    const key = `${file}\0${level}`;
+    if (fileKeys.has(key)) return;
+    fileKeys.add(key);
+    files.push({ file, level, label });
+  };
+
+  const addHooks = (hookMap: unknown, source: string, level: Level, plugin?: { root: string; data: string }) => {
+    if (!hookMap || typeof hookMap !== "object" || Array.isArray(hookMap)) return;
+    for (const [event, groups] of Object.entries(hookMap as Json)) {
+      if (!Array.isArray(groups)) continue;
+      for (const group of groups) {
+        if (!group || typeof group !== "object" || !Array.isArray(group.hooks)) continue;
+        const kept: Handler[] = [];
+        for (const handler of group.hooks) {
+          if (!handler || typeof handler !== "object") continue;
+          const key = `${plugin?.root ?? ""}\0${event}\0${group.matcher ?? ""}\0${JSON.stringify(handler)}`;
+          if (handler.type !== "command" && handler.type !== "http") problems.push(`${event}: ${String(handler.type)} hooks are not supported, 1 hook skipped`);
+          else if ("if" in handler) problems.push(`${event}: hooks with an "if" condition are not supported, 1 hook skipped`);
+          else if (!seen.has(key)) {
+            seen.add(key);
+            kept.push(plugin ? { ...handler, pluginRoot: plugin.root, pluginData: plugin.data } : handler);
+          }
+        }
+        if (!kept.length) continue;
+        hooks[event] ??= [];
+        hooks[event].push({ matcher: group.matcher, hooks: kept, source, level });
+      }
+    }
+  };
+
+  for (const { file, level } of [...files]) {
     let settings: Json;
     try {
       settings = JSON.parse(readFileSync(file, "utf8"));
@@ -174,37 +226,134 @@ function loadHooks(projectDir: string): Loaded {
       continue;
     }
     if (typeof settings?.disableAllHooks === "boolean") disabled = settings.disableAllHooks;
-    if (Array.isArray(settings?.allowedHttpHookUrls)) (httpUrls ??= []).push(...settings.allowedHttpHookUrls.filter((url) => typeof url === "string"));
-    if (Array.isArray(settings?.httpHookAllowedEnvVars)) (httpEnv ??= []).push(...settings.httpHookAllowedEnvVars.filter((name) => typeof name === "string"));
-    for (const [event, groups] of Object.entries(settings?.hooks ?? {})) {
-      if (!Array.isArray(groups)) continue;
-      for (const group of groups) {
-        if (!group || typeof group !== "object" || !Array.isArray(group.hooks)) continue;
-        const kept: Handler[] = [];
-        for (const handler of group.hooks) {
-          if (!handler || typeof handler !== "object") continue;
-          const key = `${event}\0${group.matcher ?? ""}\0${JSON.stringify(handler)}`;
-          if (handler.type !== "command" && handler.type !== "http") problems.push(`${event}: ${String(handler.type)} hooks are not supported, 1 hook skipped`);
-          else if ("if" in handler) problems.push(`${event}: hooks with an "if" condition are not supported, 1 hook skipped`);
-          else if (!seen.has(key)) {
-            seen.add(key);
-            kept.push(handler);
-            if ((handler.timeout ?? 0) > DEFAULT_TIMEOUT && SUPPORTED.has(event)) problems.push(`${event}: 1 hook with timeout over ${DEFAULT_TIMEOUT}s capped at ${DEFAULT_TIMEOUT}s, omp kills extension handlers after 30s`);
-          }
+    const settingsUrls: unknown = settings?.allowedHttpHookUrls;
+    const settingsEnv: unknown = settings?.httpHookAllowedEnvVars;
+    httpUrls ??= [];
+    httpEnv ??= [];
+    if (Array.isArray(settingsUrls)) httpUrls.push(...settingsUrls.filter((url): url is string => typeof url === "string"));
+    if (Array.isArray(settingsEnv)) httpEnv.push(...settingsEnv.filter((name): name is string => typeof name === "string"));
+
+    addHooks(settings?.hooks, file, level);
+  }
+
+  const agentParentDir = path.dirname(getAgentDir());
+  const readRegistry = (file: string) => {
+    try {
+      const plugins = (JSON.parse(readFileSync(file, "utf8")) as Json)?.plugins;
+      if (!plugins || typeof plugins !== "object" || Array.isArray(plugins)) return {};
+      return Object.fromEntries(Object.entries(plugins).filter(([, entries]) => Array.isArray(entries))) as Record<
+        string,
+        { installPath?: unknown; enabled?: unknown }[]
+      >;
+    } catch {
+      return {};
+    }
+  };
+  const ompPlugins = {
+    global: readRegistry(path.join(agentParentDir, "plugins", "installed_plugins.json")),
+    project: readRegistry(path.join(projectDir, path.basename(agentParentDir), "plugins", "installed_plugins.json")),
+  };
+  const projectIds = new Set(Object.keys(ompPlugins.project).filter((id) => ompPlugins.project[id].some((entry) => entry.enabled !== false)));
+  const installs: [Level, string, unknown][] = [];
+  for (const [level, registry] of [
+    ["global", ompPlugins.global],
+    ["project", ompPlugins.project],
+  ] as const) {
+    for (const [pluginId, entries] of Object.entries(registry)) {
+      if (level === "global" && projectIds.has(pluginId)) continue;
+      for (const entry of entries) if (entry.enabled !== false) installs.push([level, pluginId, entry.installPath]);
+    }
+  }
+  const seenInstalls = new Set<string>();
+  for (const [pluginLevel, pluginId, rawInstallPath] of installs) {
+    if (typeof rawInstallPath !== "string" || rawInstallPath.length === 0) {
+      problems.push(`${pluginId}: plugin entry has no installPath`);
+      continue;
+    }
+    const installPath = rawInstallPath;
+    if (seenInstalls.has(`${pluginId}\0${installPath}`)) continue;
+    seenInstalls.add(`${pluginId}\0${installPath}`);
+    const pluginRoot = installPath;
+    if (!existsSync(pluginRoot)) {
+      problems.push(`${pluginId}: plugin directory not found: ${installPath}`);
+      continue;
+    }
+    const realPluginRoot = canonical(pluginRoot);
+    const pluginData = path.join(agentParentDir, "plugins", "data", pluginId.replace(/[^A-Za-z0-9_-]/g, "-"));
+    const plugin = { root: pluginRoot, data: pluginData };
+    const loadedPluginFiles = new Set<string>();
+
+    const loadPluginFile = (target: string, required: boolean) => {
+      const resolved = path.resolve(target);
+      if (loadedPluginFiles.has(resolved)) return;
+      let parsed: Json;
+      try {
+        parsed = JSON.parse(readFileSync(resolved, "utf8"));
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+          if (required) problems.push(`${pluginId}: hooks path not found: ${target}`);
+          return;
         }
-        if (kept.length) (hooks[event] ??= []).push({ matcher: group.matcher, hooks: kept, source: file, level });
+        loadedPluginFiles.add(resolved);
+        problems.push(`${resolved}: ${(error as Error).message}`);
+        return;
+      }
+      loadedPluginFiles.add(resolved);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !parsed.hooks || typeof parsed.hooks !== "object" || Array.isArray(parsed.hooks)) {
+        problems.push(`${resolved}: missing top-level "hooks" object`);
+        return;
+      }
+      recordFile(resolved, pluginLevel, pluginId);
+      addHooks(parsed.hooks, resolved, pluginLevel, plugin);
+    };
+
+    loadPluginFile(path.join(pluginRoot, "hooks", "hooks.json"), false);
+
+    const manifestFile = path.join(pluginRoot, ".claude-plugin", "plugin.json");
+    let manifest: Json | undefined;
+    try {
+      manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") problems.push(`${manifestFile}: ${(error as Error).message}`);
+    }
+    if (manifest?.hooks !== undefined) {
+      const specs = Array.isArray(manifest.hooks) ? manifest.hooks : [manifest.hooks];
+      for (const spec of specs) {
+        if (typeof spec === "string") {
+          if (path.isAbsolute(spec)) {
+            problems.push(`${pluginId}: hooks path escapes plugin directory: ${spec}`);
+            continue;
+          }
+          const resolved = path.resolve(pluginRoot, spec);
+          const rel = path.relative(pluginRoot, resolved);
+          const realRel = path.relative(realPluginRoot, canonical(resolved));
+          if (rel.startsWith("..") || path.isAbsolute(rel) || realRel.startsWith("..") || path.isAbsolute(realRel)) {
+            problems.push(`${pluginId}: hooks path escapes plugin directory: ${spec}`);
+            continue;
+          }
+          loadPluginFile(resolved, true);
+        } else if (spec && typeof spec === "object" && !Array.isArray(spec)) {
+          recordFile(manifestFile, pluginLevel, pluginId);
+          addHooks(spec, manifestFile, pluginLevel, plugin);
+        } else {
+          problems.push(`${manifestFile}: invalid hooks entry`);
+        }
       }
     }
   }
-  for (const [event, groups] of Object.entries(hooks)) {
-    if (SUPPORTED.has(event)) continue;
-    problems.push(`${event}: ${hooksWord(groups.reduce((total, group) => total + group.hooks.length, 0))} skipped, no omp equivalent`);
-    delete hooks[event];
+
+  for (const event of Object.keys(hooks)) {
+    if (!SUPPORTED.has(event)) delete hooks[event];
   }
   if (httpUrls) {
     for (const [event, groups] of Object.entries(hooks)) {
       for (const group of groups) {
-        group.hooks = group.hooks.filter((handler) => handler.type !== "http" || httpUrls.some((pattern) => urlMatches(pattern, handler.url ?? "")) || !problems.push(`${event}: http ${handler.url ?? ""} is not in allowedHttpHookUrls, 1 hook skipped`));
+        group.hooks = group.hooks.filter(
+          (handler) =>
+            handler.type !== "http" ||
+            httpUrls.some((pattern) => urlMatches(pattern, handler.url ?? "")) ||
+            !problems.push(`${event}: http ${handler.url ?? ""} is not in allowedHttpHookUrls, 1 hook skipped`),
+        );
       }
     }
   }
@@ -234,18 +383,18 @@ function describe(loaded: Loaded, state: State): string {
   const total = Object.values(loaded.hooks).reduce((sum, groups) => sum + groups.reduce((count, group) => count + group.hooks.length, 0), 0);
   const scopes = (["global", "project"] as const).map((level) => `${level} ${state[level] ? "on" : "off"}`).join(", ");
   const lines = [`Claude Code hooks: ${scopes}; ${hooksWord(total)} loaded`];
-  for (const { file, level } of loaded.files) {
+  for (const { file, level, label } of loaded.files) {
     const entries = Object.entries(loaded.hooks).flatMap(([event, groups]) =>
       groups
         .filter((group) => group.source === file && group.level === level)
-        .map((group) => `  ${event}${group.matcher ? ` [${group.matcher}]` : ""}  ${group.hooks.map(handlerLabel).join(" && ")}`),
+        .map((group) => `    ${event}${group.matcher ? ` [${group.matcher}]` : ""}: ${group.hooks.map(handlerLabel).join(" && ")}`),
     );
-    if (entries.length) lines.push(`${short(file)}${state[level] ? "" : ` (${level} off)`}`, ...entries);
+    if (entries.length) lines.push("", label ?? short(file), ...entries);
   }
-  if (!total) lines.push(...loaded.files.map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
+  if (!total) lines.push(...loaded.files.filter((entry) => !entry.label).map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
   if (state.problem) lines.push(state.problem);
   lines.push(...loaded.problems.map((problem) => `Not loaded: ${short(problem)}`));
-  return lines.join("\n");
+  return lines.join("\n").trimEnd();
 }
 
 const stateFile = () => path.join(getAgentDir(), STATE_FILE);
@@ -255,7 +404,11 @@ function readState(): State {
     const saved: Json = JSON.parse(readFileSync(stateFile(), "utf8"));
     return { global: saved?.global !== false, project: saved?.project !== false };
   } catch (error) {
-    return { global: true, project: true, ...((error as NodeJS.ErrnoException).code !== "ENOENT" && { problem: `${stateFile()}: ${(error as Error).message}` }) };
+    return {
+      global: true,
+      project: true,
+      ...((error as NodeJS.ErrnoException).code !== "ENOENT" && { problem: `${stateFile()}: ${(error as Error).message}` }),
+    };
   }
 }
 
@@ -270,17 +423,38 @@ function parseObject(text: string): Json | undefined {
   }
 }
 
-
-let report: (error: unknown) => void = () => { };
+let report: (error: unknown) => void = () => {};
 
 function runCommand(handler: Handler, input: Json, budget: number, cwd: string, projectDir: string): Promise<Outcome> {
-  const expand = (text: string) => text.replaceAll("${CLAUDE_PROJECT_DIR}", projectDir);
+  const expand = (text: string) => {
+    let expanded = text.replaceAll("${CLAUDE_PROJECT_DIR}", projectDir);
+    if (handler.pluginRoot) expanded = expanded.replaceAll("${CLAUDE_PLUGIN_ROOT}", handler.pluginRoot);
+    if (handler.pluginData) expanded = expanded.replaceAll("${CLAUDE_PLUGIN_DATA}", handler.pluginData);
+    return expanded;
+  };
+  if (handler.pluginData) {
+    try {
+      mkdirSync(handler.pluginData, { recursive: true });
+    } catch {}
+  }
   const command = expand(handler.command ?? "");
   const shell = SHELLS[handler.shell ?? ""] ?? SHELLS.sh;
   const [file, argv]: [string, string[]] = Array.isArray(handler.args) ? [command, handler.args.map(expand)] : [shell[0], [...shell.slice(1), command]];
-  const options = { cwd, env: { ...process.env, CLAUDE_PROJECT_DIR: projectDir, OMP_CLAUDE_HOOKS: "1" }, detached: process.platform !== "win32" };
+  const options = {
+    cwd,
+    env: {
+      ...process.env,
+      CLAUDE_PROJECT_DIR: projectDir,
+      ...(handler.pluginRoot && { CLAUDE_PLUGIN_ROOT: handler.pluginRoot }),
+      ...(handler.pluginData && { CLAUDE_PLUGIN_DATA: handler.pluginData }),
+      OMP_CLAUDE_HOOKS: "1",
+    },
+    detached: process.platform !== "win32",
+  };
   if (handler.async) {
-    spawn(file, argv, { ...options, stdio: "ignore" }).on("error", report).unref();
+    spawn(file, argv, { ...options, stdio: "ignore" })
+      .on("error", report)
+      .unref();
     return Promise.resolve({ status: "ok", exitCode: 0, stdout: "", stderr: "" });
   }
   const child = spawn(file, argv, { ...options, stdio: "pipe" });
@@ -327,7 +501,7 @@ function runCommand(handler: Handler, input: Json, budget: number, cwd: string, 
       exited = true;
       check();
     });
-    child.stdin.on("error", () => { });
+    child.stdin.on("error", () => {});
     child.stdin.end(JSON.stringify(input));
   });
 }
@@ -340,7 +514,13 @@ async function runHttp(handler: Handler, input: Json, budget: number, envAllowed
   }
   const failed = (error: unknown): Outcome => {
     const timedOut = error instanceof Error && error.name === "TimeoutError";
-    return { status: timedOut ? "timeout" : "failed", exitCode: -1, stdout: "", stderr: "", error: timedOut ? "timed out" : `failed; ${error instanceof Error ? error.message : error}` };
+    return {
+      status: timedOut ? "timeout" : "failed",
+      exitCode: -1,
+      stdout: "",
+      stderr: "",
+      error: timedOut ? "timed out" : `failed; ${error instanceof Error ? error.message : error}`,
+    };
   };
   try {
     const response = await fetch(handler.url ?? "", { method: "POST", headers, body: JSON.stringify(input), signal: AbortSignal.timeout(budget * 1000) });
@@ -359,14 +539,13 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
   const label = handler.command ?? handler.url ?? handler.type;
   const specific = json?.hookSpecificOutput?.hookEventName === event ? json.hookSpecificOutput : undefined;
   if (outcome.invalid || outcome.status !== "ok" || (outcome.exitCode !== 0 && outcome.exitCode !== 2 && (!json || handler.onFailure === "block"))) {
-    const detail =
-      outcome.invalid
-        ? "printed invalid JSON"
-        : outcome.status === "timeout"
-          ? "timed out"
-          : outcome.status === "failed"
-            ? `failed; ${outcome.error}`
-            : `exited with code ${outcome.exitCode}`;
+    const detail = outcome.invalid
+      ? "printed invalid JSON"
+      : outcome.status === "timeout"
+        ? "timed out"
+        : outcome.status === "failed"
+          ? `failed; ${outcome.error}`
+          : `exited with code ${outcome.exitCode}`;
     const blocking = FAIL_BLOCK.has(event) && handler.onFailure === "block";
     const text = [`${event}${value ? `:${value}` : ""} hook error: [${label}]: ${detail}${blocking ? '; blocking because onFailure is "block"' : ""}`, stderr]
       .filter(Boolean)
@@ -380,21 +559,24 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
     if (event === "Stop" && json?.continue === false) verdict.stop = typeof json.stopReason === "string" ? json.stopReason : stderr;
     else if (BLOCKABLE.has(event))
       verdict.block =
-        stderr || (typeof specific?.permissionDecisionReason === "string" && specific.permissionDecisionReason) || (json?.decision === "block" && typeof json.reason === "string" && json.reason) || `${event} hook exited with code 2`;
+        stderr ||
+        (typeof specific?.permissionDecisionReason === "string" && specific.permissionDecisionReason) ||
+        (json?.decision === "block" && typeof json.reason === "string" && json.reason) ||
+        `${event} hook exited with code 2`;
     else if (event === "PostToolUse" || event === "PostToolUseFailure") verdict.context = stderr;
     else verdict.notice = stderr;
     if (BLOCKABLE.has(event)) {
       if (typeof specific?.additionalContext === "string") verdict.context = specific.additionalContext;
       return verdict;
     }
-  }
-  else if (missingScript) verdict.notice = stderr;
+  } else if (missingScript) verdict.notice = stderr;
   if (json) {
     if (typeof json.systemMessage === "string" && json.systemMessage) verdict.notice = json.systemMessage;
     if (json.continue === false) {
       const reason = typeof json.stopReason === "string" ? json.stopReason : "";
       if (event === "UserPromptSubmit") verdict.block ??= reason;
-      else if (event === "PreToolUse" || event === "Stop" || event === "SubagentStop" || event === "PostToolUse" || event === "PostToolUseFailure") verdict.stop = reason;
+      else if (event === "PreToolUse" || event === "Stop" || event === "SubagentStop" || event === "PostToolUse" || event === "PostToolUseFailure")
+        verdict.stop = reason;
       else verdict.notice ??= reason;
     }
     if (event === "PreToolUse" && (json.decision === "approve" || json.decision === "block")) {
@@ -404,7 +586,8 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
       if (event === "PostToolUse" || event === "PostToolUseFailure") verdict.context = verdict.context ? `${verdict.context}\n\n${json.reason}` : json.reason;
       else verdict.block ??= json.reason;
     }
-    if (typeof specific?.additionalContext === "string") verdict.context = verdict.context ? `${verdict.context}\n\n${specific.additionalContext}` : specific.additionalContext;
+    if (typeof specific?.additionalContext === "string")
+      verdict.context = verdict.context ? `${verdict.context}\n\n${specific.additionalContext}` : specific.additionalContext;
     if (event === "PreToolUse" && specific) {
       if (specific.permissionDecision in PERMISSION_RANK) {
         verdict.permission = specific.permissionDecision;
@@ -423,7 +606,8 @@ function interpret(event: string, value: string, handler: Handler, outcome: Outc
     if (CONTEXT_EVENTS.has(event)) verdict.context = verdict.context ? `${verdict.context}\n\n${plain}` : plain;
     else if (event === "PreCompact") verdict.instructions = plain;
   }
-  if (verdict.context) verdict.context = verdict.context.replaceAll("<system-reminder>", "&lt;system-reminder>").replaceAll("</system-reminder>", "&lt;/system-reminder>");
+  if (verdict.context)
+    verdict.context = verdict.context.replaceAll("<system-reminder>", "&lt;system-reminder>").replaceAll("</system-reminder>", "&lt;/system-reminder>");
   return verdict;
 }
 
@@ -448,7 +632,8 @@ function merge(event: string, verdicts: Verdict[]): Verdict {
     }
     if (merged.permission === "deny") merged.block ??= merged.permissionReason || "Blocked by PreToolUse hook";
   }
-  if (event === "PermissionRequest") merged.behavior = verdicts.find((verdict) => verdict.behavior === "deny")?.behavior ?? verdicts.find((verdict) => verdict.behavior === "allow")?.behavior;
+  if (event === "PermissionRequest")
+    merged.behavior = verdicts.find((verdict) => verdict.behavior === "deny")?.behavior ?? verdicts.find((verdict) => verdict.behavior === "allow")?.behavior;
   return merged;
 }
 
@@ -456,11 +641,16 @@ function lastAssistantText(message: unknown): string {
   const source = message as Json | undefined;
   const content = source?.role === "assistant" ? source.content : undefined;
   if (typeof content === "string") return content;
-  return Array.isArray(content) ? content.map((block: Json) => (block?.type === "text" ? block.text ?? "" : "")).filter(Boolean).join("\n") : "";
+  return Array.isArray(content)
+    ? content
+        .map((block: Json) => (block?.type === "text" ? (block.text ?? "") : ""))
+        .filter(Boolean)
+        .join("\n")
+    : "";
 }
 
 function toolResponse(toolName: string, input: Json, content: readonly Json[], isError: boolean): unknown {
-  const text = content.map((block) => (block?.type === "text" ? block.text ?? "" : "")).join("\n");
+  const text = content.map((block) => (block?.type === "text" ? (block.text ?? "") : "")).join("\n");
   if (isError) return text;
   if (toolName === "bash") return { stdout: text, stderr: "", interrupted: false, isImage: false };
   return typeof input.path === "string" ? { filePath: input.path, content: text, numLines: text.split("\n").length } : text;
@@ -515,7 +705,8 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
       const verdicts = await Promise.all(
         handlers.map((handler) => {
           const seconds = Math.min(handler.timeout ?? timeout, timeout);
-          const outcome = handler.type === "http" ? runHttp(handler, input, seconds, current.httpEnv) : runCommand(handler, input, seconds, ctx.cwd, current.projectDir);
+          const outcome =
+            handler.type === "http" ? runHttp(handler, input, seconds, current.httpEnv) : runCommand(handler, input, seconds, ctx.cwd, current.projectDir);
           return outcome.then((result) => interpret(event, value, handler, result));
         }),
       );
@@ -555,7 +746,10 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
       else {
         loaded = undefined;
         const current = hooksOf(ctx);
-        pi.sendMessage({ customType: CUSTOM_TYPE, content: describe(current, readState()), display: true, excludeFromContext: true }, { deliverAs: "nextTurn", triggerTurn: false });
+        pi.sendMessage(
+          { customType: CUSTOM_TYPE, content: describe(current, readState()), display: true, excludeFromContext: true },
+          { deliverAs: "nextTurn", triggerTurn: false },
+        );
         current.problems.length = 0;
       }
     },
@@ -615,7 +809,10 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
     if (verdict.updatedInput) {
       const { file_path, ...rest } = verdict.updatedInput;
       toolInputs.set(event.toolCallId, { ...input, ...verdict.updatedInput });
-      return { input: FILE_TOOLS.has(event.toolName) && typeof file_path === "string" ? { ...rest, path: file_path } : verdict.updatedInput, ...(verdict.context && { additionalContext: verdict.context }) };
+      return {
+        input: FILE_TOOLS.has(event.toolName) && typeof file_path === "string" ? { ...rest, path: file_path } : verdict.updatedInput,
+        ...(verdict.context && { additionalContext: verdict.context }),
+      };
     }
     if (verdict.context) return { additionalContext: verdict.context };
   });
@@ -630,7 +827,13 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
     const extra = { tool_name: tool, tool_input: toolInputs.get(event.toolCallId) ?? {} };
     const [verdict, asked] = await Promise.all([
       fire(ctx, "PermissionRequest", tool, extra, 10),
-      fire(ctx, "Notification", "permission_prompt", { ...extra, message: `Claude needs your permission to use ${tool}`, notification_type: "permission_prompt" }, 10),
+      fire(
+        ctx,
+        "Notification",
+        "permission_prompt",
+        { ...extra, message: `Claude needs your permission to use ${tool}`, notification_type: "permission_prompt" },
+        10,
+      ),
     ]);
     notify(ctx, asked.notice || verdict.notice);
     if (verdict.interrupt) ctx.abort();
@@ -638,13 +841,15 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
     else if (verdict.behavior === "allow") ctx.resolveToolApproval(event.approvalId, "once");
   });
 
-  pi.on("tool_result", async (event, ctx) => {
+  pi.on("tool_execution_end", async (event, ctx) => {
     const input = toolInputs.get(event.toolCallId);
     toolInputs.delete(event.toolCallId);
     allowed.delete(event.toolCallId);
     if (!input) return;
     const tool = TOOL_NAMES[event.toolName] ?? event.toolName;
-    const response = toolResponse(event.toolName, input, event.content as Json[], event.isError);
+    const result = event.result && typeof event.result === "object" ? (event.result as Json) : undefined;
+    const content: Json[] = Array.isArray(result?.content) ? result.content : [];
+    const response = toolResponse(event.toolName, input, content, event.isError);
     const verdict = await fire(ctx, event.isError ? "PostToolUseFailure" : "PostToolUse", tool, {
       tool_name: tool,
       tool_input: input,
@@ -657,10 +862,7 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
       notify(ctx, `Hook stopped the run after this tool: ${verdict.stop || "continue false"}`);
       ctx.abort();
     }
-    const result: { content?: Json[]; additionalContext?: string } = {};
-    if (verdict.updatedOutput !== undefined) result.content = updatedContent(verdict.updatedOutput);
-    if (verdict.context) result.additionalContext = verdict.context;
-    return Object.keys(result).length ? result : undefined;
+    if (verdict.updatedOutput !== undefined && result) result.content = updatedContent(verdict.updatedOutput);
   });
 
   pi.on("session_stop", async (event, ctx) => {
@@ -669,7 +871,10 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
       await fire(ctx, "Interrupt", "user", { source: "user", reason: "stop" });
       return;
     }
-    const verdict = await fire(ctx, "Stop", "", { stop_hook_active: event.stop_hook_active, last_assistant_message: lastAssistantText(event.last_assistant_message) });
+    const verdict = await fire(ctx, "Stop", "", {
+      stop_hook_active: event.stop_hook_active,
+      last_assistant_message: lastAssistantText(event.last_assistant_message),
+    });
     notify(ctx, verdict.notice);
     if (verdict.stop !== undefined) {
       notify(ctx, verdict.stop);
@@ -687,13 +892,17 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
   pi.on("agent_end", async (event, ctx) => {
     if (ctx.agent.kind !== "sub") return;
     const last = [...event.messages].reverse().find((message) => message.role === "assistant");
-    const verdict = await fire(ctx, "SubagentStop", ctx.agent.name, { stop_hook_active: false, agent_transcript_path: ctx.sessionManager.getSessionFile() ?? "", last_assistant_message: lastAssistantText(last) });
+    const verdict = await fire(ctx, "SubagentStop", ctx.agent.name, {
+      stop_hook_active: false,
+      agent_transcript_path: ctx.sessionManager.getSessionFile() ?? "",
+      last_assistant_message: lastAssistantText(last),
+    });
     notify(ctx, verdict.block !== undefined ? "SubagentStop hook asked to block, but omp cannot keep a subagent running" : verdict.notice);
   });
 
   pi.on("auto_retry_end", async (event, ctx) => {
     if (event.success || ctx.agent.kind !== "main") return;
-    const details = String(event.finalError ?? event.retryErrors.at(-1) ?? "unknown error");
+    const details = String(event.finalError ?? (event.retryErrors ?? []).at(-1) ?? "unknown error");
     const error = ERROR_TYPES.find(([pattern]) => pattern.test(details))?.[1] ?? "unknown";
     const verdict = await fire(ctx, "StopFailure", error, { error, error_details: details, last_assistant_message: details });
     notify(ctx, verdict.notice);
@@ -707,7 +916,8 @@ export default function claudeCodeHooks(pi: ExtensionAPI) {
   });
 
   pi.on("session_before_compact", async (event, ctx) => {
-    const trigger = (compactTrigger = autoCompacting ? "auto" : "manual");
+    const trigger = autoCompacting ? "auto" : "manual";
+    compactTrigger = trigger;
     const verdict = await fire(ctx, "PreCompact", trigger, { trigger, custom_instructions: event.customInstructions ?? null });
     notify(ctx, verdict.notice);
     if (verdict.block !== undefined) return { cancel: true };
