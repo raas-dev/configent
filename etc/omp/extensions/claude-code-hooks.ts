@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 import { getAgentDir, type ExtensionAPI, type ExtensionContext } from "@oh-my-pi/pi-coding-agent";
@@ -40,8 +40,17 @@ interface LoadedFile {
   label?: string;
 }
 
+type NativeKind = "omp" | "pi";
+
+interface SkippedPlugin {
+  pluginId: string;
+  kind: NativeKind;
+  hooks: HookConfig;
+}
+
 interface Loaded {
   hooks: HookConfig;
+  skipped: SkippedPlugin[];
   projectDir: string;
   files: LoadedFile[];
   problems: string[];
@@ -145,6 +154,8 @@ const ERROR_TYPES: [RegExp, string][] = [
 
 const short = (text: string) => text.replaceAll(homedir(), "~");
 const hooksWord = (count: number) => `${count} hook${count === 1 ? "" : "s"}`;
+const countHooks = (config: HookConfig) =>
+  Object.values(config).reduce((sum, groups) => sum + groups.reduce((count, group) => count + group.hooks.length, 0), 0);
 
 function projectRoot(cwd: string): string {
   let dir = cwd;
@@ -175,16 +186,34 @@ function settingsFiles(projectDir: string): LoadedFile[] {
   ];
 }
 
-function hasNativeExtension(pluginRoot: string): boolean {
+const extensionEntryExists = (pluginRoot: string, entry: string): boolean => {
+  const target = path.resolve(pluginRoot, entry);
+  if (!existsSync(target)) return false;
+  if (statSync(target).isFile()) return true;
+  const declared = readExtensionManifest(target);
+  if (declared) return declared.paths.some((item) => existsSync(path.resolve(target, item)));
+  return ["ts", "js", "mjs", "cjs"].some((ext) => existsSync(path.join(target, `index.${ext}`)));
+};
+
+function readExtensionManifest(dir: string) {
   try {
-    const pkg = JSON.parse(readFileSync(path.join(pluginRoot, "package.json"), "utf8")) as Json;
-    return [pkg?.omp, pkg?.pi].some((entry) => {
-      const ext = entry && typeof entry === "object" ? entry.extensions : undefined;
-      const paths = Array.isArray(ext) ? ext : typeof ext === "string" ? [ext] : [];
-      return paths.some((item) => typeof item === "string" && item.trim().length > 0 && existsSync(path.resolve(pluginRoot, item.trim())));
-    });
+    const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8")) as Json;
+    const manifest = pkg?.omp ?? pkg?.pi;
+    const ext = manifest && typeof manifest === "object" ? manifest.extensions : undefined;
+    const paths = (Array.isArray(ext) ? ext : typeof ext === "string" ? [ext] : []).filter((item) => typeof item === "string" && item.trim().length > 0);
+    return paths.length ? { kind: (pkg?.omp ? "omp" : "pi") as NativeKind, paths } : null;
   } catch {
-    return false;
+    return null;
+  }
+}
+
+function nativeExtensionKind(pluginRoot: string): NativeKind | undefined {
+  const manifest = readExtensionManifest(pluginRoot);
+  if (!manifest) return;
+  try {
+    return manifest.paths.some((item) => extensionEntryExists(pluginRoot, item)) ? manifest.kind : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -192,6 +221,7 @@ function loadHooks(projectDir: string): Loaded {
   const files = settingsFiles(projectDir);
   const fileKeys = new Set(files.map(({ file, level }) => `${file}\0${level}`));
   const hooks: HookConfig = {};
+  const skipped: SkippedPlugin[] = [];
   const problems: string[] = [];
   const seen = new Set<string>();
 
@@ -206,7 +236,14 @@ function loadHooks(projectDir: string): Loaded {
     files.push({ file, level, label });
   };
 
-  const addHooks = (hookMap: unknown, source: string, level: Level, plugin?: { root: string; data: string }) => {
+  const addHooks = (
+    hookMap: unknown,
+    source: string,
+    level: Level,
+    plugin?: { root: string; data: string },
+    target: HookConfig = hooks,
+    reportProblems = true,
+  ) => {
     if (!hookMap || typeof hookMap !== "object" || Array.isArray(hookMap)) return;
     for (const [event, groups] of Object.entries(hookMap as Json)) {
       if (!Array.isArray(groups)) continue;
@@ -216,16 +253,18 @@ function loadHooks(projectDir: string): Loaded {
         for (const handler of group.hooks) {
           if (!handler || typeof handler !== "object") continue;
           const key = `${plugin?.root ?? ""}\0${event}\0${group.matcher ?? ""}\0${JSON.stringify(handler)}`;
-          if (handler.type !== "command" && handler.type !== "http") problems.push(`${event}: ${String(handler.type)} hooks are not supported, 1 hook skipped`);
-          else if ("if" in handler) problems.push(`${event}: hooks with an "if" condition are not supported, 1 hook skipped`);
-          else if (!seen.has(key)) {
+          if (handler.type !== "command" && handler.type !== "http") {
+            if (reportProblems) problems.push(`${event}: ${String(handler.type)} hooks are not supported, 1 hook skipped`);
+          } else if ("if" in handler) {
+            if (reportProblems) problems.push(`${event}: hooks with an "if" condition are not supported, 1 hook skipped`);
+          } else if (!seen.has(key)) {
             seen.add(key);
             kept.push(plugin ? { ...handler, pluginRoot: plugin.root, pluginData: plugin.data } : handler);
           }
         }
         if (!kept.length) continue;
-        hooks[event] ??= [];
-        hooks[event].push({ matcher: group.matcher, hooks: kept, source, level });
+        target[event] ??= [];
+        target[event].push({ matcher: group.matcher, hooks: kept, source, level });
       }
     }
   };
@@ -291,7 +330,12 @@ function loadHooks(projectDir: string): Loaded {
       problems.push(`${pluginId}: plugin directory not found: ${installPath}`);
       continue;
     }
-    if (hasNativeExtension(pluginRoot)) continue;
+    const nativeKind = nativeExtensionKind(pluginRoot);
+    const isSkipped = nativeKind !== undefined;
+    const targetHooks: HookConfig = isSkipped ? {} : hooks;
+    const reportProblem = (message: string) => {
+      if (!isSkipped) problems.push(message);
+    };
     const realPluginRoot = canonical(pluginRoot);
     const pluginData = path.join(agentParentDir, "plugins", "data", pluginId.replace(/[^A-Za-z0-9_-]/g, "-"));
     const plugin = { root: pluginRoot, data: pluginData };
@@ -305,20 +349,20 @@ function loadHooks(projectDir: string): Loaded {
         parsed = JSON.parse(readFileSync(resolved, "utf8"));
       } catch (error) {
         if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-          if (required) problems.push(`${pluginId}: hooks path not found: ${target}`);
+          if (required) reportProblem(`${pluginId}: hooks path not found: ${target}`);
           return;
         }
         loadedPluginFiles.add(resolved);
-        problems.push(`${resolved}: ${(error as Error).message}`);
+        reportProblem(`${resolved}: ${(error as Error).message}`);
         return;
       }
       loadedPluginFiles.add(resolved);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) || !parsed.hooks || typeof parsed.hooks !== "object" || Array.isArray(parsed.hooks)) {
-        problems.push(`${resolved}: missing top-level "hooks" object`);
+        reportProblem(`${resolved}: missing top-level "hooks" object`);
         return;
       }
-      recordFile(resolved, pluginLevel, pluginId);
-      addHooks(parsed.hooks, resolved, pluginLevel, plugin);
+      if (!isSkipped) recordFile(resolved, pluginLevel, pluginId);
+      addHooks(parsed.hooks, resolved, pluginLevel, plugin, targetHooks, !isSkipped);
     };
 
     loadPluginFile(path.join(pluginRoot, "hooks", "hooks.json"), false);
@@ -328,31 +372,38 @@ function loadHooks(projectDir: string): Loaded {
     try {
       manifest = JSON.parse(readFileSync(manifestFile, "utf8"));
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code !== "ENOENT") problems.push(`${manifestFile}: ${(error as Error).message}`);
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") reportProblem(`${manifestFile}: ${(error as Error).message}`);
     }
     if (manifest?.hooks !== undefined) {
       const specs = Array.isArray(manifest.hooks) ? manifest.hooks : [manifest.hooks];
       for (const spec of specs) {
         if (typeof spec === "string") {
           if (path.isAbsolute(spec)) {
-            problems.push(`${pluginId}: hooks path escapes plugin directory: ${spec}`);
+            reportProblem(`${pluginId}: hooks path escapes plugin directory: ${spec}`);
             continue;
           }
           const resolved = path.resolve(pluginRoot, spec);
           const rel = path.relative(pluginRoot, resolved);
           const realRel = path.relative(realPluginRoot, canonical(resolved));
           if (rel.startsWith("..") || path.isAbsolute(rel) || realRel.startsWith("..") || path.isAbsolute(realRel)) {
-            problems.push(`${pluginId}: hooks path escapes plugin directory: ${spec}`);
+            reportProblem(`${pluginId}: hooks path escapes plugin directory: ${spec}`);
             continue;
           }
           loadPluginFile(resolved, true);
         } else if (spec && typeof spec === "object" && !Array.isArray(spec)) {
-          recordFile(manifestFile, pluginLevel, pluginId);
-          addHooks(spec, manifestFile, pluginLevel, plugin);
+          if (!isSkipped) recordFile(manifestFile, pluginLevel, pluginId);
+          addHooks(spec, manifestFile, pluginLevel, plugin, targetHooks, !isSkipped);
         } else {
-          problems.push(`${manifestFile}: invalid hooks entry`);
+          reportProblem(`${manifestFile}: invalid hooks entry`);
         }
       }
+    }
+
+    if (isSkipped) {
+      for (const event of Object.keys(targetHooks)) {
+        if (!SUPPORTED.has(event)) delete targetHooks[event];
+      }
+      if (countHooks(targetHooks) > 0 && nativeKind) skipped.push({ pluginId, kind: nativeKind, hooks: targetHooks });
     }
   }
 
@@ -372,7 +423,7 @@ function loadHooks(projectDir: string): Loaded {
     }
   }
   if (disabled) problems.push("disableAllHooks is set, so no hooks load");
-  return { hooks: disabled ? {} : hooks, projectDir, files, problems, httpUrls, httpEnv };
+  return { hooks: disabled ? {} : hooks, skipped: disabled ? [] : skipped, projectDir, files, problems, httpUrls, httpEnv };
 }
 
 function matches(matcher: string | undefined, value: string): boolean {
@@ -392,20 +443,25 @@ function select(hooks: HookConfig, event: string, value: string, state: State): 
 
 const handlerLabel = (handler: Handler) =>
   handler.type === "http" ? `http ${handler.url ?? ""}` : [handler.command ?? "", ...(Array.isArray(handler.args) ? handler.args : [])].join(" ");
+const formatGroup = (event: string, group: Group) =>
+  `    ${event}${group.matcher ? ` [${group.matcher}]` : ""}: ${group.hooks.map(handlerLabel).join(" && ")}`;
 
 function describe(loaded: Loaded, state: State): string {
-  const total = Object.values(loaded.hooks).reduce((sum, groups) => sum + groups.reduce((count, group) => count + group.hooks.length, 0), 0);
+  const total = countHooks(loaded.hooks);
+  const skippedTotal = loaded.skipped.reduce((sum, plugin) => sum + countHooks(plugin.hooks), 0);
   const scopes = (["global", "project"] as const).map((level) => `${level} ${state[level] ? "on" : "off"}`).join(", ");
-  const lines = [`Claude Code hooks: ${scopes}; ${hooksWord(total)} loaded`];
+  const lines = [`Claude Code hooks: ${scopes}; ${hooksWord(total)} loaded${skippedTotal ? `, ${skippedTotal} skipped` : ""}`];
   for (const { file, level, label } of loaded.files) {
     const entries = Object.entries(loaded.hooks).flatMap(([event, groups]) =>
-      groups
-        .filter((group) => group.source === file && group.level === level)
-        .map((group) => `    ${event}${group.matcher ? ` [${group.matcher}]` : ""}: ${group.hooks.map(handlerLabel).join(" && ")}`),
+      groups.filter((group) => group.source === file && group.level === level).map((group) => formatGroup(event, group)),
     );
     if (entries.length) lines.push("", label ?? short(file), ...entries);
   }
   if (!total) lines.push(...loaded.files.filter((entry) => !entry.label).map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
+  for (const plugin of loaded.skipped) {
+    const entries = Object.entries(plugin.hooks).flatMap(([event, groups]) => groups.map((group) => formatGroup(event, group)));
+    if (entries.length) lines.push("", `Skipped: ${plugin.pluginId} (native ${plugin.kind} extension)`, ...entries);
+  }
   if (state.problem) lines.push(state.problem);
   lines.push(...loaded.problems.map((problem) => `Not loaded: ${short(problem)}`));
   return lines.join("\n").trimEnd();

@@ -438,16 +438,62 @@ describe("claude-code-hooks plugin hook loading", () => {
     installOmpPlugin("skills-only@demo", skillsOnly);
     installOmpPlugin("hooks-only@demo", hooksOnly);
 
+    const bothNative = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "both-native___1.0.0");
+    writeJson(path.join(bothNative, "package.json"), {
+      name: "both-native",
+      omp: { extensions: ["./omp-ext.cjs"] },
+      pi: { extensions: ["./pi-ext.js"] },
+    });
+    writeFileSync(path.join(bothNative, "omp-ext.cjs"), "export default function () {}\n", "utf8");
+    writeFileSync(path.join(bothNative, "pi-ext.js"), "export default function () {}\n", "utf8");
+    writeJson(path.join(bothNative, "hooks", "hooks.json"), {
+      hooks: {
+        SessionStart: [
+          {
+            matcher: "startup|resume",
+            hooks: [
+              { type: "command", command: "printf 'BOTH_NATIVE'" },
+              { type: "prompt", prompt: "ignored" },
+            ],
+          },
+        ],
+        CwdChanged: [{ hooks: [{ type: "command", command: "true" }] }],
+      },
+    });
+    writeJson(path.join(bothNative, ".claude-plugin", "plugin.json"), {
+      name: "both-native",
+      hooks: ["./hooks/hooks.json", "./missing.json"],
+    });
+
+    const noHooksNative = path.join(rootDir, ".omp", "plugins", "cache", "plugins", "no-hooks-native___1.0.0");
+    writeJson(path.join(noHooksNative, "package.json"), { name: "no-hooks-native", omp: { extensions: ["./ext.ts"] } });
+    writeFileSync(path.join(noHooksNative, "ext.ts"), "export default function () {}\n", "utf8");
+
+    const shadowedPi = makePlugin("shadowed-pi", "SHADOWED_PI", { name: "shadowed-pi", omp: { skills: ["./skills"] }, pi: { extensions: ["./pi-ext.js"] } }, ["pi-ext.js"]);
+    const dirNative = makePlugin("dir-native", "DIR_NATIVE", { name: "dir-native", omp: { extensions: ["./dir"] } }, ["dir/package.json", "dir/i.ts"]);
+    writeJson(path.join(dirNative, "dir", "package.json"), { name: "dir", pi: { extensions: ["./i.ts"] } });
+
+    installOmpPlugin("both-native@demo", bothNative);
+    installOmpPlugin("no-hooks-native@demo", noHooksNative);
+    installOmpPlugin("shadowed-pi@demo", shadowedPi);
+    installOmpPlugin("dir-native@demo", dirNative);
+
     const h = createHarness(projectDir);
     await h.runCommand("list");
     const listing = h.messages.at(-1)?.content ?? "";
-    expect(listing).not.toContain("omp-native@demo");
-    expect(listing).not.toContain("pi-native@demo");
+    expect(listing).toContain("8 hooks loaded, 7 skipped");
+    expect(listing).toContain("Skipped: omp-native@demo (native omp extension)\n    UserPromptSubmit: printf 'OMP_NATIVE'\n    UserPromptSubmit: printf 'OMP_NATIVE_INLINE'");
+    expect(listing).toContain("Skipped: pi-native@demo (native pi extension)\n    UserPromptSubmit: printf 'PI_NATIVE'\n    UserPromptSubmit: printf 'PI_NATIVE_INLINE'");
+    expect(listing).toContain("Skipped: both-native@demo (native omp extension)\n    SessionStart [startup|resume]: printf 'BOTH_NATIVE'");
+    expect(listing).toContain("Skipped: dir-native@demo (native omp extension)\n    UserPromptSubmit: printf 'DIR_NATIVE'");
+    expect(listing).not.toContain("Skipped: shadowed-pi");
+    expect(listing.match(/BOTH_NATIVE/g)?.length).toBe(1);
+    expect(listing).not.toContain("CwdChanged");
+    expect(listing).not.toContain("no-hooks-native@demo");
     expect(listing).toContain("missing-ext@demo");
     expect(listing).toContain("skills-only@demo");
     expect(listing).toContain("hooks-only@demo");
     expect(listing).not.toContain("Not loaded:");
-
     await h.emit("input", { text: "ping" });
     const before = await h.emit("before_agent_start", { reason: "user" });
     const content = before?.message?.content ?? "";
@@ -459,6 +505,16 @@ describe("claude-code-hooks plugin hook loading", () => {
     expect(content).toContain("SKILLS_ONLY_INLINE");
     expect(content).toContain("HOOKS_ONLY");
     expect(content).toContain("HOOKS_ONLY_INLINE");
+    expect(content).toContain("SHADOWED_PI");
+    expect(content).toContain("SHADOWED_PI_INLINE");
+    expect(content).not.toContain("DIR_NATIVE");
     expect(h.notifications).toEqual([]);
+
+    writeJson(path.join(projectDir, ".claude", "settings.local.json"), { disableAllHooks: true });
+    const hDisabled = createHarness(projectDir);
+    await hDisabled.runCommand("list");
+    const disabledListing = hDisabled.messages.at(-1)?.content ?? "";
+    expect(disabledListing).toContain("0 hooks loaded");
+    expect(disabledListing).not.toContain("Skipped:");
   });
 });
