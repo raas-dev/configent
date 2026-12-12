@@ -69,6 +69,7 @@ const NATIVE_EVENTS: Record<string, string[]> = {
 interface Loaded {
   hooks: HookConfig;
   skipped: SkippedPlugin[];
+  skippedEntries: { event: string; group: Group; reason: string }[];
   projectDir: string;
   files: LoadedFile[];
   problems: string[];
@@ -286,6 +287,8 @@ function loadHooks(projectDir: string): Loaded {
     files.push({ file, level, label });
   };
 
+  const hasNativeHerdr = existsSync(path.join(getAgentDir(), "extensions", "herdr-omp-agent-state.ts"));
+  const skippedEntries: { event: string; group: Group; reason: string }[] = [];
   const addHooks = (
     hookMap: unknown,
     source: string,
@@ -307,6 +310,16 @@ function loadHooks(projectDir: string): Loaded {
             if (reportProblems) problems.push(`${event}: ${String(handler.type)} hooks are not supported, 1 hook skipped`);
           } else if ("if" in handler) {
             if (reportProblems) problems.push(`${event}: hooks with an "if" condition are not supported, 1 hook skipped`);
+          } else if (hasNativeHerdr && handler.type === "command" && typeof handler.command === "string" && handler.command.includes("herdr-agent-state.sh")) {
+            if (!seen.has(key)) {
+              seen.add(key);
+              skippedEntries.push({
+                event,
+                group: { matcher: group.matcher, hooks: [handler], source, level },
+                reason: "native herdr-omp-agent-state.ts",
+              });
+            }
+            continue;
           } else if (!seen.has(key)) {
             seen.add(key);
             kept.push(plugin ? { ...handler, pluginRoot: plugin.root, pluginData: plugin.data } : handler);
@@ -473,7 +486,7 @@ function loadHooks(projectDir: string): Loaded {
     }
   }
   if (disabled) problems.push("disableAllHooks is set, so no hooks load");
-  return { hooks: disabled ? {} : hooks, skipped: disabled ? [] : skipped, projectDir, files, problems, httpUrls, httpEnv };
+  return { hooks: disabled ? {} : hooks, skipped: disabled ? [] : skipped, skippedEntries: disabled ? [] : skippedEntries, projectDir, files, problems, httpUrls, httpEnv };
 }
 
 function matches(matcher: string | undefined, value: string): boolean {
@@ -498,13 +511,20 @@ const formatGroup = (event: string, group: Group) =>
 
 function describe(loaded: Loaded, state: State): string {
   const total = countHooks(loaded.hooks);
-  const skippedTotal = loaded.skipped.reduce((sum, plugin) => sum + countHooks(plugin.hooks), 0);
+  const skippedTotal =
+    loaded.skipped.reduce((sum, plugin) => sum + countHooks(plugin.hooks), 0) +
+    loaded.skippedEntries.reduce((sum, entry) => sum + entry.group.hooks.length, 0);
   const scopes = (["global", "project"] as const).map((level) => `${level} ${state[level] ? "on" : "off"}`).join(", ");
   const lines = [`Claude Code hooks: ${scopes}; ${hooksWord(total)} loaded${skippedTotal ? `, ${skippedTotal} skipped` : ""}`];
   for (const { file, level, label } of loaded.files) {
-    const entries = Object.entries(loaded.hooks).flatMap(([event, groups]) =>
-      groups.filter((group) => group.source === file && group.level === level).map((group) => formatGroup(event, group)),
-    );
+    const entries = [
+      ...Object.entries(loaded.hooks).flatMap(([event, groups]) =>
+        groups.filter((group) => group.source === file && group.level === level).map((group) => formatGroup(event, group)),
+      ),
+      ...loaded.skippedEntries
+        .filter((entry) => entry.group.source === file && entry.group.level === level)
+        .map((entry) => `${formatGroup(entry.event, entry.group)} (skipped: ${entry.reason})`),
+    ];
     if (entries.length) lines.push("", label ?? short(file), ...entries);
   }
   if (!total) lines.push(...loaded.files.filter((entry) => !entry.label).map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
