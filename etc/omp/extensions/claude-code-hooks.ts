@@ -46,7 +46,25 @@ interface SkippedPlugin {
   pluginId: string;
   kind: NativeKind;
   hooks: HookConfig;
+  native: Set<string>;
 }
+
+const NATIVE_EVENTS: Record<string, string[]> = {
+  SessionStart: ["session_start", "session_switch"],
+  SessionEnd: ["session_switch", "session_clear", "session_shutdown"],
+  UserPromptSubmit: ["input"],
+  PreToolUse: ["tool_call"],
+  PermissionRequest: ["tool_approval_requested"],
+  Notification: ["tool_approval_requested"],
+  PostToolUse: ["tool_execution_end"],
+  PostToolUseFailure: ["tool_execution_end"],
+  Interrupt: ["session_stop"],
+  Stop: ["session_stop"],
+  SubagentStop: ["agent_end"],
+  StopFailure: ["auto_retry_end"],
+  PreCompact: ["session_before_compact"],
+  PostCompact: ["session_compact"],
+};
 
 interface Loaded {
   hooks: HookConfig;
@@ -186,14 +204,23 @@ function settingsFiles(projectDir: string): LoadedFile[] {
   ];
 }
 
-const extensionEntryExists = (pluginRoot: string, entry: string): boolean => {
-  const target = path.resolve(pluginRoot, entry);
-  if (!existsSync(target)) return false;
-  if (statSync(target).isFile()) return true;
-  const declared = readExtensionManifest(target);
-  if (declared) return declared.paths.some((item) => existsSync(path.resolve(target, item)));
-  return ["ts", "js", "mjs", "cjs"].some((ext) => existsSync(path.join(target, `index.${ext}`)));
-};
+const INDEX_FILES = ["ts", "js", "mjs", "cjs"].map((ext) => `index.${ext}`);
+
+function nativeEntries(dir: string): string[] {
+  const manifest = readExtensionManifest(dir);
+  if (!manifest) return [];
+  try {
+    return manifest.paths.flatMap((item) => {
+      const target = path.resolve(dir, item);
+      if (!existsSync(target)) return [];
+      if (statSync(target).isFile()) return [target];
+      const declared = readExtensionManifest(target)?.paths.map((entry) => path.resolve(target, entry)).filter((entry) => existsSync(entry) && statSync(entry).isFile());
+      return declared?.length ? declared : INDEX_FILES.map((name) => path.join(target, name)).filter(existsSync);
+    });
+  } catch {
+    return [];
+  }
+}
 
 function readExtensionManifest(dir: string) {
   try {
@@ -207,14 +234,37 @@ function readExtensionManifest(dir: string) {
   }
 }
 
+function nativeEvents(pluginRoot: string): Set<string> {
+  const files = new Set(nativeEntries(pluginRoot));
+  for (const file of files) {
+    let source: string;
+    try {
+      source = readFileSync(file, "utf8");
+    } catch {
+      continue;
+    }
+    for (const [, spec] of source.matchAll(/(?:require\(|from\s+|import\s*)["'](\.{1,2}\/[^"']+)["']/g)) {
+      const base = path.resolve(path.dirname(file), spec);
+      const target = [base, ...["", ".js", ".cjs", ".mjs", ".ts"].map((ext) => `${base}${ext}`), ...["js", "cjs", "mjs", "ts"].map((ext) => path.join(base, `index.${ext}`))].find((item) => existsSync(item) && statSync(item).isFile());
+      if (target) files.add(target);
+    }
+  }
+  const events = new Set<string>();
+  for (const file of files) {
+    let source: string;
+    try {
+      source = readFileSync(file, "utf8");
+    } catch {
+      continue;
+    }
+    for (const [, name] of source.matchAll(/\bon\(\s*["'`]([a-z][\w.]*)["'`]/g)) events.add(name);
+  }
+  return events;
+}
+
 function nativeExtensionKind(pluginRoot: string): NativeKind | undefined {
   const manifest = readExtensionManifest(pluginRoot);
-  if (!manifest) return;
-  try {
-    return manifest.paths.some((item) => extensionEntryExists(pluginRoot, item)) ? manifest.kind : undefined;
-  } catch {
-    return undefined;
-  }
+  return manifest && nativeEntries(pluginRoot).length ? manifest.kind : undefined;
 }
 
 function loadHooks(projectDir: string): Loaded {
@@ -403,7 +453,7 @@ function loadHooks(projectDir: string): Loaded {
       for (const event of Object.keys(targetHooks)) {
         if (!SUPPORTED.has(event)) delete targetHooks[event];
       }
-      if (countHooks(targetHooks) > 0 && nativeKind) skipped.push({ pluginId, kind: nativeKind, hooks: targetHooks });
+      if (countHooks(targetHooks) > 0 && nativeKind) skipped.push({ pluginId, kind: nativeKind, hooks: targetHooks, native: nativeEvents(pluginRoot) });
     }
   }
 
@@ -459,8 +509,18 @@ function describe(loaded: Loaded, state: State): string {
   }
   if (!total) lines.push(...loaded.files.filter((entry) => !entry.label).map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
   for (const plugin of loaded.skipped) {
-    const entries = Object.entries(plugin.hooks).flatMap(([event, groups]) => groups.map((group) => formatGroup(event, group)));
-    if (entries.length) lines.push("", `Skipped: ${plugin.pluginId} (native ${plugin.kind} extension)`, ...entries);
+    const covered = new Map<string, string[]>();
+    const missing = new Map<string, string[]>();
+    for (const [event, groups] of Object.entries(plugin.hooks)) {
+      const natives = (NATIVE_EVENTS[event] ?? []).filter((name) => plugin.native.has(name));
+      const key = natives.length ? natives.join(", ") : `${(NATIVE_EVENTS[event] ?? []).join(", ") || "no omp event"} not registered`;
+      const bucket = natives.length ? covered : missing;
+      for (const group of groups) bucket.set(key, [...(bucket.get(key) ?? []), formatGroup(event, group).replace(/^ {4}/, "        ")]);
+    }
+    if (!covered.size && !missing.size) continue;
+    lines.push("", `Skipped: ${plugin.pluginId} (native ${plugin.kind} extension)`);
+    for (const [name, entries] of covered) lines.push(`    Covered by native ${name}:`, ...entries);
+    for (const [name, entries] of missing) lines.push(`    No native handler, ${name}:`, ...entries);
   }
   if (state.problem) lines.push(state.problem);
   lines.push(...loaded.problems.map((problem) => `Not loaded: ${short(problem)}`));

@@ -472,6 +472,9 @@ describe("claude-code-hooks plugin hook loading", () => {
     const shadowedPi = makePlugin("shadowed-pi", "SHADOWED_PI", { name: "shadowed-pi", omp: { skills: ["./skills"] }, pi: { extensions: ["./pi-ext.js"] } }, ["pi-ext.js"]);
     const dirNative = makePlugin("dir-native", "DIR_NATIVE", { name: "dir-native", omp: { extensions: ["./dir"] } }, ["dir/package.json", "dir/i.ts"]);
     writeJson(path.join(dirNative, "dir", "package.json"), { name: "dir", pi: { extensions: ["./i.ts"] } });
+    writeFileSync(path.join(ompNative, "ext.cjs"), "require('./dep.cjs');\n", "utf8");
+    writeFileSync(path.join(ompNative, "dep.cjs"), "pi.on('input', () => {});\n", "utf8");
+    writeFileSync(path.join(dirNative, "dir", "i.ts"), "pi.on(`input`, () => {});\n", "utf8");
 
     installOmpPlugin("both-native@demo", bothNative);
     installOmpPlugin("no-hooks-native@demo", noHooksNative);
@@ -482,10 +485,11 @@ describe("claude-code-hooks plugin hook loading", () => {
     await h.runCommand("list");
     const listing = h.messages.at(-1)?.content ?? "";
     expect(listing).toContain("8 hooks loaded, 7 skipped");
-    expect(listing).toContain("Skipped: omp-native@demo (native omp extension)\n    UserPromptSubmit: printf 'OMP_NATIVE'\n    UserPromptSubmit: printf 'OMP_NATIVE_INLINE'");
-    expect(listing).toContain("Skipped: pi-native@demo (native pi extension)\n    UserPromptSubmit: printf 'PI_NATIVE'\n    UserPromptSubmit: printf 'PI_NATIVE_INLINE'");
-    expect(listing).toContain("Skipped: both-native@demo (native omp extension)\n    SessionStart [startup|resume]: printf 'BOTH_NATIVE'");
-    expect(listing).toContain("Skipped: dir-native@demo (native omp extension)\n    UserPromptSubmit: printf 'DIR_NATIVE'");
+    expect(listing).toContain("Skipped: omp-native@demo (native omp extension)\n    Covered by native input:\n        UserPromptSubmit: printf 'OMP_NATIVE'");
+    expect(listing).not.toContain("Skipped: omp-native@demo (native omp extension)\n    No native");
+    expect(listing).toContain("Skipped: pi-native@demo (native pi extension)\n    No native handler, input not registered:\n        UserPromptSubmit: printf 'PI_NATIVE'");
+    expect(listing).toContain("Skipped: both-native@demo (native omp extension)\n    No native handler, session_start, session_switch not registered:\n        SessionStart [startup|resume]: printf 'BOTH_NATIVE'");
+    expect(listing).toContain("Skipped: dir-native@demo (native omp extension)\n    Covered by native input:");
     expect(listing).not.toContain("Skipped: shadowed-pi");
     expect(listing.match(/BOTH_NATIVE/g)?.length).toBe(1);
     expect(listing).not.toContain("CwdChanged");
