@@ -378,6 +378,9 @@ alias wrkflw='mise exec cargo:wrkflw -- wrkflw'
 
 ### Node.js ####################################################################
 
+# TypeScript and JavaScript linter for dead code, duplication, etc.
+alias fallow='npx -y fallow'
+
 # MCP server development tool
 alias inspector='npx -y @modelcontextprotocol/inspector'
 
