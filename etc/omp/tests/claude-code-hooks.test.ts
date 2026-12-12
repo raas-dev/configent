@@ -402,4 +402,63 @@ describe("claude-code-hooks plugin hook loading", () => {
 
     expect((event.result as any).content).toEqual([{ type: "text", text: "CHANGED" }]);
   });
+
+  test("prefers native omp or pi extensions when present on disk and falls back to Claude hooks otherwise", async () => {
+    const makePlugin = (name: string, tag: string, pkg?: Record<string, unknown>, files: string[] = []) => {
+      const pluginRoot = path.join(rootDir, ".omp", "plugins", "cache", "plugins", `${name}___1.0.0`);
+      if (pkg) writeJson(path.join(pluginRoot, "package.json"), pkg);
+      for (const rel of files) {
+        const full = path.join(pluginRoot, rel);
+        mkdirSync(path.dirname(full), { recursive: true });
+        writeFileSync(full, "export default function () {}\n", "utf8");
+      }
+      writeJson(path.join(pluginRoot, "hooks", "hooks.json"), {
+        hooks: {
+          UserPromptSubmit: [{ hooks: [{ type: "command", command: `printf '${tag}'` }] }],
+        },
+      });
+      writeJson(path.join(pluginRoot, ".claude-plugin", "plugin.json"), {
+        name,
+        hooks: {
+          UserPromptSubmit: [{ hooks: [{ type: "command", command: `printf '${tag}_INLINE'` }] }],
+        },
+      });
+      return pluginRoot;
+    };
+
+    const ompNative = makePlugin("omp-native", "OMP_NATIVE", { name: "omp-native", omp: { extensions: ["./ext.cjs"] } }, ["ext.cjs"]);
+    const piNative = makePlugin("pi-native", "PI_NATIVE", { name: "pi-native", pi: { extensions: ["./ext.js"] } }, ["ext.js"]);
+    const missingExt = makePlugin("missing-ext", "MISSING_EXT", { name: "missing-ext", omp: { extensions: ["./missing.js"] } });
+    const skillsOnly = makePlugin("skills-only", "SKILLS_ONLY", { name: "skills-only", omp: { skills: ["./skills"] }, pi: { extensions: [] } });
+    const hooksOnly = makePlugin("hooks-only", "HOOKS_ONLY");
+
+    installOmpPlugin("omp-native@demo", ompNative);
+    installOmpPlugin("pi-native@demo", piNative);
+    installOmpPlugin("missing-ext@demo", missingExt);
+    installOmpPlugin("skills-only@demo", skillsOnly);
+    installOmpPlugin("hooks-only@demo", hooksOnly);
+
+    const h = createHarness(projectDir);
+    await h.runCommand("list");
+    const listing = h.messages.at(-1)?.content ?? "";
+    expect(listing).not.toContain("omp-native@demo");
+    expect(listing).not.toContain("pi-native@demo");
+    expect(listing).toContain("missing-ext@demo");
+    expect(listing).toContain("skills-only@demo");
+    expect(listing).toContain("hooks-only@demo");
+    expect(listing).not.toContain("Not loaded:");
+
+    await h.emit("input", { text: "ping" });
+    const before = await h.emit("before_agent_start", { reason: "user" });
+    const content = before?.message?.content ?? "";
+    expect(content).not.toContain("OMP_NATIVE");
+    expect(content).not.toContain("PI_NATIVE");
+    expect(content).toContain("MISSING_EXT");
+    expect(content).toContain("MISSING_EXT_INLINE");
+    expect(content).toContain("SKILLS_ONLY");
+    expect(content).toContain("SKILLS_ONLY_INLINE");
+    expect(content).toContain("HOOKS_ONLY");
+    expect(content).toContain("HOOKS_ONLY_INLINE");
+    expect(h.notifications).toEqual([]);
+  });
 });

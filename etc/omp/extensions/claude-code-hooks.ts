@@ -175,6 +175,19 @@ function settingsFiles(projectDir: string): LoadedFile[] {
   ];
 }
 
+function hasNativeExtension(pluginRoot: string): boolean {
+  try {
+    const pkg = JSON.parse(readFileSync(path.join(pluginRoot, "package.json"), "utf8")) as Json;
+    return [pkg?.omp, pkg?.pi].some((entry) => {
+      const ext = entry && typeof entry === "object" ? entry.extensions : undefined;
+      const paths = Array.isArray(ext) ? ext : typeof ext === "string" ? [ext] : [];
+      return paths.some((item) => typeof item === "string" && item.trim().length > 0 && existsSync(path.resolve(pluginRoot, item.trim())));
+    });
+  } catch {
+    return false;
+  }
+}
+
 function loadHooks(projectDir: string): Loaded {
   const files = settingsFiles(projectDir);
   const fileKeys = new Set(files.map(({ file, level }) => `${file}\0${level}`));
@@ -278,6 +291,7 @@ function loadHooks(projectDir: string): Loaded {
       problems.push(`${pluginId}: plugin directory not found: ${installPath}`);
       continue;
     }
+    if (hasNativeExtension(pluginRoot)) continue;
     const realPluginRoot = canonical(pluginRoot);
     const pluginData = path.join(agentParentDir, "plugins", "data", pluginId.replace(/[^A-Za-z0-9_-]/g, "-"));
     const plugin = { root: pluginRoot, data: pluginData };
