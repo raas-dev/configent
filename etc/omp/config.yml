@@ -141,6 +141,7 @@ display:
   subagentLivePreview: true
   pinnedAgents: collapsed
   showTurnTime: true
+  toolActivity: concise
 terminal:
   showProgress: true
 symbolPreset: nerd
