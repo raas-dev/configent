@@ -22,8 +22,6 @@ commands:
   enableOpencodeUser: true
   enableOpencodeProject: true
 providers:
-  openai-codex:
-    codeMode: "off"
   tinyModelDevice: default
   autoThinkingMaxEffort: high
   fetch: auto
