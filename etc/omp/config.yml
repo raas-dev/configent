@@ -142,6 +142,7 @@ display:
   pinnedAgents: collapsed
   showTurnTime: true
   toolActivity: concise
+  stepSummaries: true
 terminal:
   showProgress: true
 symbolPreset: nerd
