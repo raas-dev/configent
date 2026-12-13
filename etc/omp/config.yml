@@ -127,6 +127,7 @@ setupVersion: 2
 composer:
   shape: pi
   tokenRate: true
+  predictions: false
 tui:
   textSizing: false
   tight: false
