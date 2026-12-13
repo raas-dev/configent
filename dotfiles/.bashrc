@@ -175,3 +175,12 @@ command -v wt >/dev/null && eval "$(wt config shell init bash)"
 
 [ -r "$HOME/.aliases" ] && . "$HOME/.aliases"
 [ -r "$HOME/.rclocal" ] && . "$HOME/.rclocal"
+
+for _f in "$HOME"/.config/herdr/plugins/github-installations/herdr-automatic-rename-*/*/checkout/shell/hook.bash \
+  "$HOME"/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.bash; do
+  # shellcheck disable=SC1090
+  [ -r "$_f" ] && {
+    source "$_f"
+    break
+  }
+done

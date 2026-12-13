@@ -66,6 +66,20 @@ mkdir -p "$HOME/.config/ovis"
 ln -sfnv "$config_path/herdr/plugins/config/devswha.ovis/preferences.json" \
   "$HOME/.config/ovis/preferences.json"
 
+### herdr-automatic-rename #####################################################
+
+# config.sh
+if [ ! -r "$backup_path/.config/herdr-automatic-rename/config.sh" ]; then
+  if [ -r "$HOME/.config/herdr-automatic-rename/config.sh" ] && [ ! -L "$HOME/.config/herdr-automatic-rename/config.sh" ]; then
+    mkdir -p "$backup_path/.config/herdr-automatic-rename"
+    cp "$HOME/.config/herdr-automatic-rename/config.sh" \
+      "$backup_path/.config/herdr-automatic-rename/config.sh"
+  fi
+fi
+mkdir -p "$HOME/.config/herdr-automatic-rename"
+ln -sfnv "$config_path/herdr/plugins/config/herdr-automatic-rename/config.sh" \
+  "$HOME/.config/herdr-automatic-rename/config.sh"
+
 ### plugins ####################################################################
 
 if command -v herdr >/dev/null; then
@@ -75,6 +89,7 @@ if command -v herdr >/dev/null; then
   herdr plugin install devswha/ovis --yes
   herdr plugin install jeffarese/herdr-bar --yes
   herdr plugin install plannotator/herdr-annotate --yes
+  herdr plugin install qu8n/herdr-automatic-rename --yes
   herdr plugin update --yes
   herdr server reload-config || true
 fi

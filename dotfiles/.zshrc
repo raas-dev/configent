@@ -143,6 +143,20 @@ command -v wt >/dev/null && eval "$(wt config shell init zsh)"
 [ -r "$HOME/.aliases" ] && . "$HOME/.aliases"
 [ -r "$HOME/.rclocal" ] && . "$HOME/.rclocal"
 
+_herdr_load_hook() {
+  setopt local_options null_glob
+  for _f in "$HOME"/.config/herdr/plugins/github-installations/herdr-automatic-rename-*/*/checkout/shell/hook.zsh \
+    "$HOME"/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.zsh; do
+    # shellcheck disable=SC1090
+    [ -r "$_f" ] && {
+      source "$_f"
+      break
+    }
+  done
+}
+_herdr_load_hook
+unset -f _herdr_load_hook
+
 ### Automatically list contents when changing directory ########################
 
 chpwd_functions+=(chpwd_ls)
