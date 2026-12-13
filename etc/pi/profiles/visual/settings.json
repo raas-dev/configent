@@ -1,8 +1,0 @@
-{
-  "defaultModel": "MiniMax-M4",
-  "defaultProvider": "minimax",
-  "defaultThinkingLevel": "high",
-  "packages": [
-    "git:github.com/nicobailon/visual-explainer"
-  ]
-}
