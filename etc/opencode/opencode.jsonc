@@ -24,7 +24,6 @@
   },
   "plugins": [
     "billion-context@latest",
-    "token-optimizer-opencode@latest",
     "@plannotator/opencode@latest",
     "@slkiser/opencode-quota@latest",
     "github:ayghri/i-have-adhd"

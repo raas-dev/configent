@@ -251,9 +251,6 @@ export BILLION_CONTEXT_NODE="$HOME/.local/share/mise/shims/node"
 # opencode
 export OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 # disable ~/.claude/CLAUDE.md
 
-# opencode: token-optimizer
-export TOKEN_OPTIMIZER_DATA_DIR="$HOME/.local/share/token-optimizer"
-
 # claude-code: token-optimizer
 export TOKEN_OPTIMIZER_ROUTING=0 # do not override CLAUDE.md
 
