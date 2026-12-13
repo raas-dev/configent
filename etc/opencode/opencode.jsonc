@@ -24,6 +24,7 @@
   },
   "plugins": [
     "billion-context@latest",
+    "context-mode@latest",
     "@plannotator/opencode@latest",
     "@slkiser/opencode-quota@latest",
     "github:ayghri/i-have-adhd"
