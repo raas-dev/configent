@@ -1,7 +1,18 @@
 # Changelog
 
-## Unreleased
+## 5.0.0
 
+- Pasted text now returns just the finished rewrite. Ask to see the edits for a short explanation, or request a review for feedback without edits.
+- Protect direct quotes and the writer's voice before checking the 26 patterns. Preserve purposeful dashes. Check the rewrite itself for staged fragments, repetitive paragraphs and generic reactions.
+- Choose edits for voice, meaning and usefulness. Follow length constraints when the writer or format calls for them.
+- Added an animated Undo Send example, a quick install command and three takes on a wedding announcement to the README.
+
+## 4.1.0
+
+- GitHub CLI can preview and install Humanizer. The direct ZIP download still contains one skill.
+- Added a Codex marketplace and plugin (#349).
+- Clarified that Humanizer supports English text only (#360).
+- §8 now keeps en dashes in numeric ranges and established notation (20–25 °C, pp. 12–18). The ban covers dashes used as connectors between clauses.
 - Tightened `SKILL.md` and `README.md` for clarity, concision, and readability. Reworded four "After" examples (§6, §13, §15, §25) so they read naturally and avoid stock academic phrasing.
 - Added "the part" as a stand-in to §4: "the hard part is X" stages X, and "the part that doesn't" or "the part worth sharing" points at something the text never names (#338).
 - `scripts/validate-package.py` now fails when a pattern number appears twice in `SKILL.md` or in the README tables. Before, the second one replaced the first and the check passed (#340).
