@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "initialRenameTrigger": "first-input",
+  "language": "en",
+  "namingCase": "title",
+  "namingContextDepth": "recent-user-messages",
+  "namingInstructions": "",
+  "namingModel": "",
+  "namingStyle": "natural",
+  "replaceExistingName": "always",
+  "reRenameEveryNTurns": 0,
+  "respectExternalRenames": true,
+  "sessionNameMaxLength": 200,
+  "skipSessionNameDedup": false,
+  "surfaces": {
+    "renameHerdrPane": false,
+    "renameHerdrTab": false,
+    "renamePiSession": true,
+    "renameTmuxWindow": true,
+    "renameZellijPane": true,
+    "renameZellijTab": true
+  },
+  "windowNameMaxLength": 30
+}
