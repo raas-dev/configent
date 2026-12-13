@@ -7,7 +7,8 @@
     "opencode": true
   },
   "theme": {
-    "dark": "ayu-dark"
+    "dark": "ayu-dark",
+    "mode": "system"
   },
   "inboxNotifications": {
     "allowedOrigin": "http://localhost:58214",
@@ -31,22 +32,26 @@
     "code_review": {
       "at": 1795712259058,
       "by": "ibx_01M8C4ACZYSR0ENDDXYB3GXZS7"
+    },
+    "thread_pane": {
+      "at": 1797164868117,
+      "by": "ibx_01M9GWB8TS9ZCCZG8TV0RDF15R"
     }
   },
   "inboxSteps": true,
   "inboxScheduledThreads": true,
   "inboxCodeReview": true,
   "inboxRows": [
-    "smallNames"
-  ],
-  "inboxRowsRev": 25,
-  "inboxRowsDefaults": 2,
-  "inboxRowsPrev": [
     "compact",
     "smallNames",
     "relativeTime",
     "dividers",
     "statusMark"
+  ],
+  "inboxRowsRev": 37,
+  "inboxRowsDefaults": 2,
+  "inboxRowsPrev": [
+    "smallNames"
   ],
   "inboxRowsBy": null,
   "inboxTextSize": 14,
@@ -59,9 +64,14 @@
   "updateCheck": false,
   "inboxAgentStatus": true,
   "inboxVoice": {
-    "on": false
+    "on": false,
+    "engine": "codex"
   },
   "diffOptions": {
     "diffStyle": "unified"
-  }
+  },
+  "experimental": {
+    "threadPane": false
+  },
+  "usageMetrics": false
 }
