@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.256.0](https://github.com/raas-dev/configent/compare/1.255.6...1.256.0) (2026-12-13)
+
+### Features
+
+* **herdr:** install herdr-automatic-rename plugin ([78fed4f](https://github.com/raas-dev/configent/commit/78fed4fcd93b2a77a5b41636e53428a81ac1c558))
+* **opencode:** add context-mode plugin ([8a2e443](https://github.com/raas-dev/configent/commit/8a2e443202411a9843fe1e14237feb036455f1ce))
+
+### Fixes
+
+* **omp:** detect native events for skipped hooks ([0a6d8c5](https://github.com/raas-dev/configent/commit/0a6d8c5941d0a535cb34a920ee66601bd084585c))
+* **omp:** list hooks skipped for native extensions ([1906bf6](https://github.com/raas-dev/configent/commit/1906bf662a3afd7d1bc1a7179cff945da369f084))
+* **omp:** load plugin hooks in claude-code-hooks ([4724d14](https://github.com/raas-dev/configent/commit/4724d14d9a69a7ae2de448744cc11720d112814d))
+* **omp:** skip herdr hook when native extension exists ([865ee42](https://github.com/raas-dev/configent/commit/865ee429957fdee58a188748b67a430f05f0ce1b))
+* **omp:** skip hooks of native extension plugins ([f3983fb](https://github.com/raas-dev/configent/commit/f3983fb16edb4d117b5992d2aea4774a0356b541))
+* **opencode:** remove token-optimizer plugin and data dir ([3b16770](https://github.com/raas-dev/configent/commit/3b167701d243f42568dcfc147aaac1f5134efc4c))
+* **pi:** back up pi-auto-name.json in postinstall ([85f961b](https://github.com/raas-dev/configent/commit/85f961b816de409f4d4a3373920f5019209598df))
+
 ## [1.255.6](https://github.com/raas-dev/configent/compare/1.255.5...1.255.6) (2026-12-10)
 
 ### Fixes
