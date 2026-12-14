@@ -1,5 +1,5 @@
-// Quiet startup & idle UI: no update check, no changelog banner, no splash
-// header, no idle prompt-enhancer widget.
+// Quiet startup: no update check, no changelog banner, no splash header,
+// no nested git repo warning.
 import {
   DefaultPackageManager,
   InteractiveMode,
@@ -7,8 +7,6 @@ import {
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const WH_PREFIX = "Nested Git repository ";
-const PE_KEY = "prompt-enhancer";
-const ARROW = "\u{E0B0}";
 
 export default function quietStartup(pi: ExtensionAPI): void {
   // No update check
@@ -27,8 +25,6 @@ export default function quietStartup(pi: ExtensionAPI): void {
       notify?: (msg: string, kind?: string) => void;
       setHeader?: (h: unknown) => void;
       __noHeader?: boolean;
-      setWidget?: (key: string, lines?: unknown, opts?: unknown) => void;
-      __peHidden?: boolean;
     };
 
     // No nested git repo warning
@@ -48,21 +44,6 @@ export default function quietStartup(pi: ExtensionAPI): void {
       const origSetHeader = ui.setHeader.bind(ui);
       ui.setHeader = () => origSetHeader(undefined);
       origSetHeader(undefined);
-    }
-
-    // Hide idle prompt-enhancer widget (brand + model = 2 arrows).
-    // 3+ arrows = auto/status segment → keep visible.
-    if (ui?.setWidget && !ui.__peHidden) {
-      ui.__peHidden = true;
-      const orig = ui.setWidget.bind(ui);
-      const active = (lines: unknown): boolean =>
-        Array.isArray(lines) &&
-        lines.some((l) => typeof l === "string" && l.split(ARROW).length > 3);
-      ui.setWidget = (key: string, lines?: unknown, opts?: unknown) =>
-        key === PE_KEY && !active(lines)
-          ? orig(key, undefined)
-          : orig(key, lines, opts);
-      ui.setWidget(PE_KEY, undefined); // clear if already painted
     }
   });
 }
