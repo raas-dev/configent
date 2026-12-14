@@ -1,12 +1,11 @@
 // Quiet startup & idle UI: no update check, no changelog banner, no splash
-// header, no "Ponytail loaded" banner, no idle prompt-enhancer widget.
+// header, no idle prompt-enhancer widget.
 import {
   DefaultPackageManager,
   InteractiveMode,
 } from "@earendil-works/pi-coding-agent";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const PT_PREFIX = "Ponytail loaded";
 const WH_PREFIX = "Nested Git repository ";
 const PE_KEY = "prompt-enhancer";
 const ARROW = "\u{E0B0}";
@@ -29,17 +28,15 @@ export default function quietStartup(pi: ExtensionAPI): void {
       setHeader?: (h: unknown) => void;
       __noHeader?: boolean;
       setWidget?: (key: string, lines?: unknown, opts?: unknown) => void;
-      __ptNotifyPatched?: boolean;
       __peHidden?: boolean;
     };
 
-    // No "Ponytail loaded" notify
-    if (ui?.notify && !ui.__ptNotifyPatched) {
-      ui.__ptNotifyPatched = true;
+    // No nested git repo warning
+    if (ui?.notify && !ui.__whNotifyPatched) {
+      ui.__whNotifyPatched = true;
       const orig = ui.notify.bind(ui);
       ui.notify = (msg: string, kind?: string) =>
-        typeof msg === "string" &&
-        (msg.startsWith(PT_PREFIX) || msg.startsWith(WH_PREFIX))
+        typeof msg === "string" && msg.startsWith(WH_PREFIX)
           ? undefined
           : orig(msg, kind);
     }
