@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.257.0](https://github.com/raas-dev/configent/compare/1.256.1...1.257.0) (2026-12-14)
+
+### Features
+
+* **omp:** add /better prompt deepening extension ([63668be](https://github.com/raas-dev/configent/commit/63668be2dfd708e91c1f5d99e496200fa29aaa21))
+
+### Fixes
+
+* **omp:** skip file list when plugins skipped ([aae7529](https://github.com/raas-dev/configent/commit/aae75292b1596c124c4d594c8caebace7e19383d))
+* **pi:** stop fullscreen prompt jump from shadowing ctrl+shift+up ([c26de90](https://github.com/raas-dev/configent/commit/c26de902afad851dc5c23781abecbd66effb9964))
+* reformat bing translator, drop Edge UA token ([84437d2](https://github.com/raas-dev/configent/commit/84437d22b0404a1a8eae47b3233cd5e42ae6ae0a))
+
 ## [1.256.1](https://github.com/raas-dev/configent/compare/1.256.0...1.256.1) (2026-12-14)
 
 ### Fixes
