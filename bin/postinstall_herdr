@@ -83,6 +83,11 @@ ln -sfnv "$config_path/herdr/plugins/config/herdr-automatic-rename/config.sh" \
 ### plugins ####################################################################
 
 if command -v herdr >/dev/null; then
+  if [ -n "${CARGO_TARGET_DIR:-}" ]; then
+    CARGO_BUILD_BUILD_DIR="${CARGO_BUILD_BUILD_DIR:-$CARGO_TARGET_DIR}"
+    export CARGO_BUILD_BUILD_DIR
+    unset CARGO_TARGET_DIR
+  fi
   herdr plugin install alvinunreal/oh-my-opencode-slim --yes
   herdr plugin install aorumbayev/herdr-workflows --yes
   herdr plugin install ChmaraX/herdr-nvim --yes
