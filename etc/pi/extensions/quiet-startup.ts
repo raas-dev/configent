@@ -1,12 +1,16 @@
 // Quiet startup: no update check, no changelog banner, no splash header,
-// no nested git repo warning.
+// no nested git repo warning, no workspace-history init notices.
 import {
   DefaultPackageManager,
   InteractiveMode,
 } from "@earendil-works/pi-coding-agent";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
-const WH_PREFIX = "Nested Git repository ";
+const DROPPED_PREFIXES = [
+  "Nested Git repository ",
+  "Initializing workspace history for this project.",
+  "Workspace history is finishing its initial snapshot.",
+];
 
 export default function quietStartup(pi: ExtensionAPI): void {
   // No update check
@@ -27,12 +31,13 @@ export default function quietStartup(pi: ExtensionAPI): void {
       __noHeader?: boolean;
     };
 
-    // No nested git repo warning
+    // No nested git repo warning, no workspace-history init notices
     if (ui?.notify && !ui.__whNotifyPatched) {
       ui.__whNotifyPatched = true;
       const orig = ui.notify.bind(ui);
       ui.notify = (msg: string, kind?: string) =>
-        typeof msg === "string" && msg.startsWith(WH_PREFIX)
+        typeof msg === "string" &&
+        DROPPED_PREFIXES.some((p) => msg.startsWith(p))
           ? undefined
           : orig(msg, kind);
     }
