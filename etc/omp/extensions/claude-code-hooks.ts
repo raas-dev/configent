@@ -527,7 +527,7 @@ function describe(loaded: Loaded, state: State): string {
     ];
     if (entries.length) lines.push("", label ?? short(file), ...entries);
   }
-  if (!total) lines.push(...loaded.files.filter((entry) => !entry.label).map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
+  if (!total && !skippedTotal) lines.push(...loaded.files.filter((entry) => !entry.label).map(({ file }) => `  ${short(file)}${existsSync(file) ? "" : " (missing)"}`));
   for (const plugin of loaded.skipped) {
     const covered = new Map<string, string[]>();
     const missing = new Map<string, string[]>();
