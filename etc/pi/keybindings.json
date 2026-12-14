@@ -11,6 +11,8 @@
     "ctrl+right",
     "ctrl+shift+right"
   ],
+  "tui.altScreen.nextPrompt": "ctrl+down",
+  "tui.altScreen.previousPrompt": "ctrl+up",
   "tui.editor.cursorWordLeft": "ctrl+left",
   "tui.editor.cursorWordRight": "ctrl+right",
   "tui.editor.deleteWordBackward": "ctrl+w",
