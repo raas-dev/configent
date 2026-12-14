@@ -1,7 +1,7 @@
 {
   "defaultModel": "MiniMax-M3.1-Flash",
   "defaultProvider": "minimax",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "low",
   "packages": [
     "npm:@amaster.ai/pi-computer-use"
   ],
