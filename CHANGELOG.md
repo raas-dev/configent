@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.256.1](https://github.com/raas-dev/configent/compare/1.256.0...1.256.1) (2026-12-14)
+
+### Fixes
+
+* **herdr:** unset CARGO_TARGET_DIR during plugin install ([efda917](https://github.com/raas-dev/configent/commit/efda9172d15626a765c22435d90fb9faaf01f535))
+
 ## [1.256.0](https://github.com/raas-dev/configent/compare/1.255.6...1.256.0) (2026-12-13)
 
 ### Features
