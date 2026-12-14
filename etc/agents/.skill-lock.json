@@ -90,14 +90,14 @@
       "updatedAt": "2026-08-16T07:43:20.027Z"
     },
     "modern-web-guidance": {
-      "commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
       "installedAt": "2026-11-29T08:39:59.144Z",
-      "skillFolderHash": "ab1fd09aa5c32e4d395b4cedd2a6660d06caf098",
+      "skillFolderHash": "2b24eced9111ad682a74731e01e22ea9f4d939d7",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github",
       "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
-      "updatedAt": "2026-12-07T19:30:00.274Z"
+      "updatedAt": "2026-12-14T20:21:29.771Z"
     }
   },
   "version": 3
