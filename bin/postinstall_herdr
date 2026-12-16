@@ -52,20 +52,17 @@ mkdir -p "$HOME/.config/herdr-nvim"
 ln -sfnv "$config_path/herdr/plugins/config/chmarax.herdr-nvim/config.toml" \
   "$HOME/.config/herdr-nvim/config.toml"
 
-### ovis ###############################################################
+### herdr-web-ui #############################################################
 
-# preferences.json
-if [ ! -r "$backup_path/.config/herdr-web-ui/preferences.json" ]; then
-  if [ -r "$HOME/.config/herdr-web-ui/preferences.json" ] && [ ! -L "$HOME/.config/herdr-web-ui/preferences.json" ]; then
-    mkdir -p "$backup_path/.config/herdr-web-ui"
-    cp "$HOME/.config/herdr-web-ui/preferences.json" \
-      "$backup_path/.config/herdr-web-ui/preferences.json"
+# herdr-web-ui dir
+if [ ! -r "$backup_path/.config/herdr-web-ui" ]; then
+  if [ -r "$HOME/.config/herdr-web-ui" ] && [ ! -L "$HOME/.config/herdr-web-ui" ]; then
+    mkdir -p "$backup_path/.config"
+    cp -RP "$HOME/.config/herdr-web-ui" "$backup_path/.config/herdr-web-ui"
   fi
 fi
-mkdir -p "$HOME/.config/herdr-web-ui"
-ln -sfnv "$config_path/herdr/plugins/config/devswha.ovis/preferences.json" \
-  "$HOME/.config/herdr-web-ui/preferences.json"
-rm -f "$HOME/.config/ovis/preferences.json"
+[ -L "$HOME/.config/herdr-web-ui" ] || rm -rf "$HOME/.config/herdr-web-ui"
+ln -sfnv "$config_path/herdr-web-ui" "$HOME/.config/herdr-web-ui"
 
 ### herdr-automatic-rename #####################################################
 
