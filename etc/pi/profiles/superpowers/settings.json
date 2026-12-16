@@ -1,7 +1,7 @@
 {
   "defaultModel": "glm-5.4",
   "defaultProvider": "zai",
-  "defaultThinkingLevel": "low",
+  "defaultThinkingLevel": "high",
   "packages": [
     "npm:pi-subagents",
     "git:github.com/obra/superpowers",
