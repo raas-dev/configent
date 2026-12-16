@@ -1,10 +1,11 @@
 {
-  "revision": 77,
+  "revision": 97,
   "settings": {
     "theme": "dark",
-    "palette": "amber",
-    "darkTheme": "amber",
+    "palette": "charcoal",
+    "darkTheme": "charcoal",
     "lightTheme": "gruvbox-light",
+    "markdownStyle": "tinted",
     "sidebarRows": "two",
     "agentMarks": "color",
     "restoreReplacedServer": false,
