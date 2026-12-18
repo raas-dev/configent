@@ -38,7 +38,7 @@ task:
   disabledAgents: []
   isolation:
     enabled: false
-  eager: preferred
+  eager: default
   enableEffort: true
   maxConcurrency: 8
   maxRecursionDepth: 2
