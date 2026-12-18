@@ -1,5 +1,5 @@
 modelRoles:
-  default: zai/glm-5.4:low
+  default: zai/glm-5.4:high
   smol: zai/glm-5.3-flash:low
   slow: zai/glm-5.4:high
   vision: zai/glm-5.4:low
@@ -137,13 +137,23 @@ tui:
   reactions: true
   mouse: false
 display:
-  showTokenUsage: true
   shimmer: classic
   subagentLivePreview: true
   pinnedAgents: collapsed
-  showTurnTime: true
   toolActivity: concise
   stepSummaries: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+      - request.delta
 terminal:
   showProgress: true
 symbolPreset: nerd
@@ -227,28 +237,28 @@ exa:
 modelPresets:
   zai:
     modelRoles:
-      default: zai/glm-5.4:low
-      smol: zai/glm-5.3-flash:low
+      default: zai/glm-5.4:high
+      smol: zai/glm-5.3-flash:high
       slow: zai/glm-5.4:high
-      vision: zai/glm-5.4:low
+      vision: zai/glm-5.4:high
       plan: zai/glm-5.4:high
       commit: zai/glm-5.3-flash:low
       tiny: zai/glm-5.3-flash:low
-      designer: zai/glm-5.4:low
-      task: zai/glm-5.4:high
+      designer: zai/glm-5.4:high
+      task: zai/glm-5.4:low
       advisor: zai/glm-5.4:high
       web: web/exa
   minimax:
     modelRoles:
-      default: minimax/MiniMax-M4:low
-      smol: minimax/MiniMax-M3.1-Flash:low
-      slow: minimax/MiniMax-M4:medium
-      vision: minimax/MiniMax-M4:low
-      plan: minimax/MiniMax-M4:medium
+      default: minimax/MiniMax-M4:medium
+      smol: minimax/MiniMax-M3.1-Flash:medium
+      slow: minimax/MiniMax-M4:high
+      vision: minimax/MiniMax-M4:high
+      plan: minimax/MiniMax-M4:high
       commit: minimax/MiniMax-M3.1-Flash:low
       tiny: minimax/MiniMax-M3.1-Flash:low
-      designer: minimax/MiniMax-M4:low
-      task: minimax/MiniMax-M4:medium
+      designer: minimax/MiniMax-M4:high
+      task: minimax/MiniMax-M4:low
       advisor: minimax/MiniMax-M4:high
       web: web/exa
 extensions:
@@ -261,3 +271,4 @@ contextMode:
     - compress
     - decompress
     - search_context
+modelPreset: zai
