@@ -43,6 +43,7 @@
     "npm:pi-mcp-adapter",
     "npm:pi-next-prompt",
     "npm:pi-open-tui",
+    "npm:pi-subagents",
     "npm:pi-tool-repair",
     "npm:pi-web-access",
     "npm:pi-workspace-history",
@@ -205,7 +206,8 @@
     "{\"source\":\"npm:pi-queue-steer-factory\",\"scope\":\"project\"}": "0.17.17",
     "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.2.1",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0",
-    "{\"source\":\"npm:pi-better\",\"scope\":\"user\"}": "0.2.0"
+    "{\"source\":\"npm:pi-better\",\"scope\":\"user\"}": "0.2.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   },
   "defaultTools": [
     "+codemode"
