@@ -3,7 +3,7 @@
 answer:
 - yes/no first, then explanation
 - no em dashes (—) or en dashes (–)
-- propose next steps
+- use visualisations over answering prose
 
 build:
 - test end-to-end before "done"
