@@ -272,3 +272,5 @@ contextMode:
     - decompress
     - search_context
 modelPreset: zai
+lsp:
+  enabled: false
