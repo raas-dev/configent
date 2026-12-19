@@ -70,6 +70,16 @@
       "sourceUrl": "https://github.com/blader/humanizer.git",
       "updatedAt": "2026-12-13T08:00:19.935Z"
     },
+    "intent-layer": {
+      "installedAt": "2026-08-16T07:43:18.009Z",
+      "pluginName": "stable",
+      "skillFolderHash": "45c317c4e911278ef056b75a74f05848199cf6b8",
+      "skillPath": "skills/intent-layer/SKILL.md",
+      "source": "crafter-station/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/crafter-station/skills.git",
+      "updatedAt": "2026-08-16T07:43:18.009Z"
+    },
     "liteparse": {
       "installedAt": "2026-08-16T07:43:20.027Z",
       "skillFolderHash": "c8a6189b121b7333a84892d3f43e33dde0bc88cb",
