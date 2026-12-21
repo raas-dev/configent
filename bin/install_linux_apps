@@ -96,7 +96,7 @@ extra_repos() {
   local p f
   for p in code brave-browser brave-keyring; do
     f=$(find /mnt/lima-provision -maxdepth 1 -name "${p}_*_*.deb" 2>/dev/null |
-      sort -V | tail -1)
+      sort -V | tail -1) || true
     if [ -n "$f" ]; then
       PKGS+=("$f")
     elif [ "$p" = code ] && [ -s /usr/share/keyrings/microsoft.asc ] &&
