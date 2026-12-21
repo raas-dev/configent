@@ -30,4 +30,7 @@
     <property name="window-width" type="int" value="851"/>
     <property name="window-height" type="int" value="538"/>
   </property>
+  <property name="desktop-icons" type="empty">
+    <property name="icon-size" type="int" value="64"/>
+  </property>
 </channel>
