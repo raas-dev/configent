@@ -118,8 +118,8 @@ provision:
 portForwards:
   - guestPort: 18080
     hostPort: 18080
-  - guestPort: 8443
-    hostPort: 8443
+  - guestPort: 18443
+    hostPort: 18443
 
 probes:
   - description: "Desktop to be ready"
@@ -136,7 +136,7 @@ probes:
 
 message: |
   Desktop:
-    https://localhost:8443  (TLS, self-signed)
+    https://localhost:18443  (TLS, self-signed)
     http://localhost:18080  (plain)
 
 # https://lima-vm.io/docs/config/network/user/#dns-19216853
