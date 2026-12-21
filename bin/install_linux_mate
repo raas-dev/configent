@@ -90,8 +90,8 @@ wait_ok() {
 
 selkies_deb() {
   case "$ARCH" in
-  amd64) DEB=selkies-2.0.0rc0-ubuntu26.04-amd64.deb ;;
-  arm64) DEB=selkies-2.0.0rc0-ubuntu26.04-arm64.deb ;;
+  amd64) DEB=selkies-2.3.1-amd64.deb ;;
+  arm64) DEB=selkies-2.3.1-arm64.deb ;;
   *)
     printf 'ERROR: unsupported arch %s\n' "$ARCH" >&2
     return 1
@@ -102,7 +102,7 @@ selkies_deb() {
     return 0
   fi
   curl -fsSL --retry 5 --retry-all-errors -o "/tmp/$DEB" \
-    "https://github.com/selkies-project/selkies/releases/download/2.0.0rc0/${DEB}"
+    "https://github.com/selkies-project/selkies/releases/download/2.3.1/${DEB}"
   [ -w /mnt/lima-provision ] && cp "/tmp/$DEB" /mnt/lima-provision/ || true
 }
 
@@ -408,7 +408,7 @@ dpkg -s eatmydata >/dev/null 2>&1 && EAT=eatmydata &&
 
 log "waiting for selkies deb"
 wait_ok "$SDB" "$LOGDIR/selkdeb.log"
-SELKIES_DEB="/tmp/selkies-2.0.0rc0-ubuntu26.04-${ARCH}.deb"
+SELKIES_DEB="/tmp/selkies-2.3.1-${ARCH}.deb"
 [ -f "$SELKIES_DEB" ] || {
   cat "$LOGDIR/selkdeb.log" >&2
   exit 1
@@ -454,7 +454,7 @@ log "selkies configs + chromium ready"
 
 # ponytail: selkies start, factory reset, and mate extras all run concurrently
 # and are waited on below. lima probe waits on
-# selkies-tls :8080; mate-session brings up the session. Both ready by
+# selkies-tls :18080; mate-session brings up the session. Both ready by
 # the time wait_ok SRV/FAC return.
 enable_selkies_units >"$LOGDIR/selk.log" 2>&1 &
 SRV=$!

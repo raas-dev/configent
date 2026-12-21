@@ -116,8 +116,8 @@ provision:
 
 # selkies web UI binds guest loopback
 portForwards:
-  - guestPort: 8080
-    hostPort: 8080
+  - guestPort: 18080
+    hostPort: 18080
   - guestPort: 8443
     hostPort: 8443
 
@@ -128,7 +128,7 @@ probes:
       set -eux -o pipefail
       if ! timeout 180s bash -c "until systemctl is-active --quiet xvfb.service \
         && systemctl is-active --quiet selkies-tls.service \
-        && curl -fsS -o /dev/null --max-time 5 http://127.0.0.1:8080/; do sleep 1; done"; then
+        && curl -fsS -o /dev/null --max-time 5 http://127.0.0.1:18080/; do sleep 1; done"; then
         echo >&2 "Desktop not ready"
         exit 1
       fi
@@ -137,7 +137,7 @@ probes:
 message: |
   Desktop:
     https://localhost:8443  (TLS, self-signed)
-    http://localhost:8080   (plain)
+    http://localhost:18080  (plain)
 
 # https://lima-vm.io/docs/config/network/user/#dns-19216853
 hostResolver:
