@@ -39,6 +39,12 @@ fi
 exec env -u LD_PRELOAD selkies --addr 127.0.0.1 --port 18080 \
   --enable-basic-auth=false \
   --scaling-dpi=96 \
+  --video-fullcolor=true \
+  --rate-control-mode=crf \
+  --video-crf=10-10 \
+  --video-paintover-crf=8-8 \
+  --video-paintover-burst-frames=10-10 \
+  --video-bitrate=25000-25000 \
   --audio-enabled=true \
   --audio-on-start=true \
   --raw-pointer-motion=true \
