@@ -1,7 +1,7 @@
 {
   "defaultModel": "glm-5.4",
   "defaultProvider": "zai",
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "low",
   "packages": [
     "git:github.com/obra/superpowers",
     "npm:@plannotator/pi-extension"
