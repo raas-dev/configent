@@ -44,6 +44,10 @@ LINUX=$(CDPATH='' cd -- "$(dirname -- "$0")/../linux" && pwd)
 XFCE="$LINUX/xfce"
 SELKIES=$(CDPATH='' cd -- "$(dirname -- "$0")/../linux/selkies" && pwd)
 ARCH=$(dpkg --print-architecture)
+# latest selkies release via the GitHub API; pinned fallback when offline
+SELKIES_VER=$(curl -fsSL --retry 2 https://api.github.com/repos/selkies-project/selkies/releases/latest 2>/dev/null |
+  grep -oE '"tag_name": *"[^"]+"' | head -n1 | grep -oE '[0-9]+(\.[0-9]+)+')
+SELKIES_VER=${SELKIES_VER:-2.3.1}
 
 APT_OPTS=(-y -o Acquire::Retries=3 --no-install-recommends
   -o Dpkg::Options::=--force-confdef
@@ -70,8 +74,8 @@ wait_ok() {
 
 selkies_deb() {
   case "$ARCH" in
-  amd64) DEB=selkies-2.3.1-amd64.deb ;;
-  arm64) DEB=selkies-2.3.1-arm64.deb ;;
+  amd64) DEB="selkies-$SELKIES_VER-amd64.deb" ;;
+  arm64) DEB="selkies-$SELKIES_VER-arm64.deb" ;;
   esac
   if [ -f "/tmp/$DEB" ]; then
     return 0
@@ -81,7 +85,7 @@ selkies_deb() {
     return 0
   fi
   curl -fsSL --retry 5 --retry-all-errors -o "/tmp/$DEB" \
-    "https://github.com/selkies-project/selkies/releases/download/2.3.1/${DEB}"
+    "https://github.com/selkies-project/selkies/releases/download/$SELKIES_VER/${DEB}"
   [ -w /mnt/lima-provision ] && cp "/tmp/$DEB" /mnt/lima-provision/ || true
 }
 
@@ -344,7 +348,7 @@ dpkg -s eatmydata >/dev/null 2>&1 && EAT=eatmydata &&
 # script start; usually already done).
 log "waiting for selkies deb"
 wait_ok "$SDB" "$LOGDIR/selkdeb.log"
-SELKIES_DEB="/tmp/selkies-2.3.1-${ARCH}.deb"
+SELKIES_DEB="/tmp/selkies-$SELKIES_VER-${ARCH}.deb"
 [ -f "$SELKIES_DEB" ] || {
   cat "$LOGDIR/selkdeb.log" >&2
   exit 1
