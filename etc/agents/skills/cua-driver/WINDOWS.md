@@ -47,15 +47,6 @@ strict no-foreground:
 > `delivery_mode:"foreground"` (the rung where fronting is explicitly opted
 > into). A `background` call will never raise, restack, flash, or steal focus.
 
-> **Removed: the legacy `"auto"` mode.** Earlier builds had a third
-> Windows-only `dispatch:"auto"` mode (silent SendInput fallback on
-> known-problematic targets). It was removed in the macOS-alignment pass
-> because it could front the target _without the caller opting in_:
-> breaking the no-foreground contract macOS guarantees. Any unrecognised
-> value (including a stray `"auto"`) now resolves to `"background"`. If you
-> have notes/snippets that pass `dispatch:"auto"`, switch to an explicit
-> `delivery_mode:"foreground"` for the cases that need fronting.
-
 ### Always try `delivery_mode:"background"` first
 
 The hit-test fallback above means **`delivery_mode:"background"` is the correct
@@ -264,19 +255,17 @@ best-effort: `SetForegroundWindow` from non-UIAccess processes is subject
 to Windows' foreground-lock and may silently no-op: failures are logged
 at `tracing::trace!` and not surfaced as errors.
 
-**`hotkey` modifier dispatch on Chromium/Electron (Windows).** When
-the target is detected as a Chromium-family window (`Chrome_WidgetWin_*`
-class, covering every Chromium browser AND every Electron app: Chrome,
-Edge, Brave, Arc, Vivaldi, Slack, VS Code, Discord, Teams, Notion),
-`hotkey` with modifiers routes through `PostMessage(WM_KEYDOWN/UP)`
-instead of `SendInput`: no foreground swap. Chromium's
-`Browser::HandleKeyboardEvent` reads modifier state from the WM_KEYDOWN
-LPARAM bits, NOT from `GetKeyState`, so PostMessage delivery works for
-real accelerators (Ctrl+T, Ctrl+W, Ctrl+L, Ctrl+Shift+B, etc.). The
-SendInput-swap path (`send_key_synthesized`) remains the dispatch for
-**non-Chromium Win32 + modifiers**: classic apps (LibreOffice, FAR,
-classic Notepad) use `TranslateAccelerator` which requires the system
-modifier state updated, and PostMessage can't do that.
+**Background key chords are refused on Windows.** `hotkey`, and
+`press_key` with `modifiers`, deliver background keys with
+`PostMessage(WM_KEYDOWN/UP)`. A posted modifier never updates
+`GetKeyState`, which classic Win32 controls, `TranslateAccelerator`,
+Chromium's renderer and most toolkits read, so the chord would land as its
+bare key (Ctrl+Z typing `z` into classic Notepad). A
+`delivery_mode:"background"` chord therefore returns
+`background_unavailable` (`event_kind:"key_combo"`); retry that one action
+with `delivery_mode:"foreground"`, which uses SendInput and sets real
+modifier state. XAML/UWP `hotkey` targets keep their UIA accelerator route,
+and a WPF window that already holds foreground keeps the posted route.
 
 **`modifier` on a _background_ click is a Windows residual.** A
 backgrounded click delivers through UIA `Invoke` or `PostMessage`, and
@@ -393,13 +382,10 @@ When a cua-driver surprises you, diagnose cua-driver first:
   element px action (x,y clicks off the screenshot) on visible content
   (acceptable for exploration; pair with screenshots).
 - **Empty tree, or a snapshot with no image?** `get_window_state`
-  returns **both** the UIA tree and a screenshot by default: there is no
-  capture mode to pick. If the tree came back empty, the response is
+  returns **both** the UIA tree and a screenshot by default.
+  If the tree came back empty, the response is
   `degraded` (no UIA provider: retry once for lazy trees, see the note
-  above); act by **px** off the screenshot in the same response. The
-  `capture_mode` param is **deprecated and ignored**: it's still accepted
-  so old callers don't error, but both the tree and the image come back
-  regardless of what you pass.
+  above). Act by **px** off the screenshot in the same response.
 - **Need full-display capture?** Use `get_desktop_state` only for a desktop
   coordinate loop. To verify a specific window, use
   `get_window_state(pid, window_id)` instead; it works while backgrounded.
@@ -475,9 +461,10 @@ your prior tool calls earned.
    needs:
    - No admin elevation for normal use (UIA, PostMessage, UWP
      activation all work from a standard user token).
-   - UAC elevation **only** for `autostart` registration if a
-     system-wide scheduled task is requested (per-user task is
-     non-elevated and the default).
+   - Registering the default per-user autostart task requires an
+     elevated process because the task uses `RunLevel=Highest`.
+     When `install.ps1` reaches registration in an unelevated shell,
+     it requests UAC elevation to run `cua-driver autostart enable`.
    - SmartScreen: on a fresh install, Windows Defender SmartScreen
      may flag the unsigned binary on first run. Click "More info →
      Run anyway" once.

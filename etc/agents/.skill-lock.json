@@ -49,6 +49,16 @@
       "sourceUrl": "https://github.com/browser-use/browser-harness.git",
       "updatedAt": "2026-12-09T05:58:12.706Z"
     },
+    "cua-driver": {
+      "commit": "5c1a1de834d22779e8e06b878f1c08ead34b3780",
+      "installedAt": "2026-12-21T17:02:37.000Z",
+      "skillFolderHash": "466b2f90e3f153fe489f9231956d67f5031bc63cc9765b9a187f99ce7ee618e6",
+      "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
+      "source": "trycua/cua",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/trycua/cua.git",
+      "updatedAt": "2026-12-21T17:02:37.000Z"
+    },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
       "pluginName": "mattpocock-skills",
