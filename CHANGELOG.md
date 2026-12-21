@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.258.0](https://github.com/raas-dev/configent/compare/1.257.0...1.258.0) (2026-12-21)
+
+### Features
+
+* **selkies:** bump selkies to 2.3.1, move web desktop to :18080 ([4e50ca1](https://github.com/raas-dev/configent/commit/4e50ca123618792e5750daac9b8e1bc2ac3abe56))
+
+### Fixes
+
+* **install:** tolerate missing lima provision debs ([72593aa](https://github.com/raas-dev/configent/commit/72593aa52f4ad27731a5b50b79136e04fafce8d8))
+
 ## [1.257.0](https://github.com/raas-dev/configent/compare/1.256.1...1.257.0) (2026-12-14)
 
 ### Features
