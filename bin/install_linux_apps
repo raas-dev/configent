@@ -249,16 +249,20 @@ secret_service() {
   esac
   local bin=/usr/local/bin/pass-secret-service
   if [ ! -x "$bin" ]; then
-    local ver=v0.7.1
+    # latest release tag via the GitHub API; pinned fallback when offline
+    local ver
+    ver=$(curl -fsSL --retry 2 "https://api.github.com/repos/grimsteel/pass-secret-service/releases/latest" 2>/dev/null |
+      grep '"tag_name"' | grep -oE 'v[0-9]+(\.[0-9]+)+')
+    ver=${ver:-v0.7.2}
     local url="https://github.com/grimsteel/pass-secret-service/releases/download/$ver/pass-secret-service-$arch"
-    local cached="/mnt/lima-provision/pass-secret-service-$arch" tmp
+    local cached="/mnt/lima-provision/pass-secret-service-$ver-$arch" tmp
     if [ -s "$cached" ]; then
       $SUDO install -m 755 "$cached" "$bin"
     else
       tmp=$(mktemp)
       curl -fsSL --retry 5 --retry-all-errors -o "$tmp" "$url"
       $SUDO install -m 755 "$tmp" "$bin"
-      $SUDO cp "$tmp" /mnt/lima-provision/ 2>/dev/null || true
+      $SUDO cp "$tmp" "$cached" 2>/dev/null || true
       rm -f "$tmp"
     fi
   fi
