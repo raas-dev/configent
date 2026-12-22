@@ -2,7 +2,7 @@
 
 answer:
 - yes/no first, then explanation
-- create visualisations over prose
+- use visualisations, do not write prose
 - no em dashes (—) or en dashes (–)
 
 build:
