@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.258.1](https://github.com/raas-dev/configent/compare/1.258.0...1.258.1) (2026-12-22)
+
+### Fixes
+
+* **install:** drop lima share, use system selkies path ([7a9811e](https://github.com/raas-dev/configent/commit/7a9811e4b4b416b503258fc8225d6a4cc2d49a2a))
+* **install:** fetch latest pass-secret-service release ([d2daa6b](https://github.com/raas-dev/configent/commit/d2daa6b17c88c95dfce54bec52e16a161c02dacb))
+* **install:** skip lima share on non-lima hosts ([c912fd0](https://github.com/raas-dev/configent/commit/c912fd04e1e2e5ef5e3a009e9cc3e508c14871ec))
+* **install:** use latest selkies release ([a072281](https://github.com/raas-dev/configent/commit/a072281b4369437b14703d5b269a7677f4cd7f05))
+* **selkies:** raise video quality with CRF and fullcolor ([86c6c7b](https://github.com/raas-dev/configent/commit/86c6c7b627a7238f04fd8e737e1bfe6d75b09d56))
+* **selkies:** tune software x264 so ui stays sharp and responsive ([bb34527](https://github.com/raas-dev/configent/commit/bb345278168716c027ca8d559309bfe36d87a9ab))
+* **xfce:** set desktop icon size 64 so 13pt labels are not cut ([6f765fd](https://github.com/raas-dev/configent/commit/6f765fd8de979a143814ff8f21d817a13b89ad04))
+* **xfce:** use grayscale font antialiasing for sharper text on video ([603e2ea](https://github.com/raas-dev/configent/commit/603e2ea964f8a6efa65c94087a5470d7cce8bcf4))
+
 ## [1.258.0](https://github.com/raas-dev/configent/compare/1.257.0...1.258.0) (2026-12-21)
 
 ### Features
