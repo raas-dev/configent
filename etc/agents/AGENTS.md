@@ -2,8 +2,8 @@
 
 answer:
 - yes/no first, then explanation
+- create visualisations over prose
 - no em dashes (—) or en dashes (–)
-- use visualisations over answering prose
 
 build:
 - test end-to-end before "done"
