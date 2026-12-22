@@ -39,8 +39,9 @@ fi
 exec env -u LD_PRELOAD selkies --addr 127.0.0.1 --port 18080 \
   --enable-basic-auth=false \
   --scaling-dpi=96 \
-  --video-fullcolor=true \
-  --framerate=30-45 \
+  --video-fullcolor=false \
+  --video-lossless-still=true \
+  --framerate=30-30 \
   --rate-control-mode=crf \
   --video-crf=18-18 \
   --video-paintover-crf=10-10 \

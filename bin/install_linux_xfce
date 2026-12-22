@@ -270,11 +270,6 @@ write_configs() {
   sed -e "s|__LUSER__|$LUSER|g" -e "s|__LGROUP__|$LGROUP|g" -e "s|__LUID__|$LUID|g" "$XFCE/xfce-session.service" |
     $SUDO tee /etc/systemd/system/xfce-session.service >/dev/null
   $SUDO chmod 644 /etc/systemd/system/xfce-session.service
-  # lima share only: never created on non-lima hosts
-  [ -d /mnt/lima-limahome ] && {
-    $SUDO install -d -m 755 /mnt/lima-limahome/.local/bin
-    $SUDO install -m 755 "$SELKIES/selkies-session" /mnt/lima-limahome/.local/bin/selkies-session
-  }
   $SUDO install -m 755 "$SELKIES/selkies-session" /usr/local/bin/selkies-session
   # ponytail: cert existence enforced upstream by `wait_ok "$CERT"` (line ~360)
   # before this fn is awaited. Inline check here races cert_gen when both run
@@ -393,7 +388,8 @@ $SUDO rm -f /etc/xdg/autostart/xfce4-power-manager.desktop \
   /etc/xdg/autostart/xscreensaver.desktop \
   /etc/xdg/autostart/snap-userd-autostart.desktop \
   /usr/share/xfce4/panel/plugins/power-manager-plugin.desktop
-[ -x /usr/bin/exo-open ] && $SUDO mv /usr/bin/exo-open /usr/bin/exo-open-real
+[ -x /usr/bin/exo-open ] && head -c4 /usr/bin/exo-open | grep -q ELF &&
+  $SUDO mv /usr/bin/exo-open /usr/bin/exo-open-real
 $SUDO install -m 755 "$XFCE/exo-open-wrapper" /usr/bin/exo-open
 $SUDO update-alternatives --set x-session-manager /usr/bin/xfce4-session
 update-desktop-database "$UHOME/.local/share/applications" 2>/dev/null || true
