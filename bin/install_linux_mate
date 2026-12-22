@@ -283,8 +283,11 @@ install_selkies_configs() {
   $SUDO install -m 644 "$MATE/keyboard-default" /etc/default/keyboard
   # Install to the persistent lima share (survives `limactl delete` and the
   # ephemeral zero-byte copy that ends up under /usr/local/bin on vz).
-  $SUDO install -d -m 755 /mnt/lima-limahome/.local/bin
-  $SUDO install -m 755 "$SELKIES/selkies-session" /mnt/lima-limahome/.local/bin/selkies-session
+  # Share is never created on non-lima hosts.
+  [ -d /mnt/lima-limahome ] && {
+    $SUDO install -d -m 755 /mnt/lima-limahome/.local/bin
+    $SUDO install -m 755 "$SELKIES/selkies-session" /mnt/lima-limahome/.local/bin/selkies-session
+  }
   # Mirror to /usr/local/bin for PATH consistency, but the service runs the
   # persistent copy so the boot path is never an empty file.
   $SUDO install -m 755 "$SELKIES/selkies-session" /usr/local/bin/selkies-session

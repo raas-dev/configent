@@ -270,8 +270,11 @@ write_configs() {
   sed -e "s|__LUSER__|$LUSER|g" -e "s|__LGROUP__|$LGROUP|g" -e "s|__LUID__|$LUID|g" "$XFCE/xfce-session.service" |
     $SUDO tee /etc/systemd/system/xfce-session.service >/dev/null
   $SUDO chmod 644 /etc/systemd/system/xfce-session.service
-  $SUDO install -d -m 755 /mnt/lima-limahome/.local/bin
-  $SUDO install -m 755 "$SELKIES/selkies-session" /mnt/lima-limahome/.local/bin/selkies-session
+  # lima share only: never created on non-lima hosts
+  [ -d /mnt/lima-limahome ] && {
+    $SUDO install -d -m 755 /mnt/lima-limahome/.local/bin
+    $SUDO install -m 755 "$SELKIES/selkies-session" /mnt/lima-limahome/.local/bin/selkies-session
+  }
   $SUDO install -m 755 "$SELKIES/selkies-session" /usr/local/bin/selkies-session
   # ponytail: cert existence enforced upstream by `wait_ok "$CERT"` (line ~360)
   # before this fn is awaited. Inline check here races cert_gen when both run
