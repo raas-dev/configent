@@ -43,7 +43,7 @@ By default the tree comes back **once**, as compact `tree_markdown` (`tree_forma
 
 - Use `query` to project matching rows plus ancestors without renumbering their indices. It is a case-insensitive substring; `a|b` matches rows containing either. A query that matches nothing says `0 of N elements match query "…"`: change the words rather than repeating it.
 - A read walks at most 250 nodes by default, or the saved `get_window_state.max_elements` (`cua-driver config get get_window_state.max_elements`). When it stops there the response says `Tree truncated at max_elements=…` (`truncated:true`, `truncation_hint`). Pass a larger `max_elements`, or narrow with `query` / `max_depth`. Truncation does not prove absence.
-- If the tree stops with `truncation_reason:"timeout"`, pass `timeout_ms` or save a budget with `cua-driver config set get_window_state.timeout_ms 5000` (100 to 120000 ms). The saved budget applies even to the first read, `run_steps` observations and `run_script` calls to `getState`. A per-call value wins. Set 0 to restore 1000 ms (2000 for the first Linux read).
+- If the tree stops with `truncation_reason:"timeout"`, pass `timeout_ms` or save a budget with `cua-driver config set get_window_state.timeout_ms 5000` (100 to 120000 ms). The saved budget applies even to the first read, `run_steps` observations and `run_script` calls to `getState`. A per-call value wins. Set 0 to restore 1000 ms (2000 for the first Linux read, 4000 for Chromium/Electron).
 - After the first read, pass `since:"latest"` (or `since:<snapshot_id>`) to get only what changed. `latest` is this window's most recent read with the same `query`, `max_elements` and `max_depth`. You get: `+` added, `~` changed, `-` removed rows (removed ids are the old snapshot's), or `no change since …; focused element is …` (focus is reported on macOS only). The response carries a new `snapshot_id`: use it in tokens (`<new id>:N`). Rows not listed keep their `[N]` unless a `reindexed:` line says otherwise. An unknown, expired, other-window, or differently-scoped `since` returns a full read, and `since_status` says why. A diff reads the rendered tree rows only; it does not prove the screenshot is unchanged.
 - `_note`, `background_input`, and (Linux) `frame_note` are omitted unless `verbose:true`; a degraded snapshot keeps `background_input`.
 - `include_screenshot:false` returns the tree only. On macOS the window keeps the pixel frame of its last screenshot while its size is unchanged, so `x,y` read off that screenshot still work; elsewhere, and after a resize, take a new screenshot before a pixel action.
@@ -166,7 +166,7 @@ Action facts are not task outcomes:
 | `unverifiable`       | Delivery cannot prove effect; observe before retrying                                                 |
 | `suspected_noop`     | Available evidence suggests no useful change                                                          |
 | `refused`            | The route deliberately did not deliver                                                                |
-| `route`              | Public actuator class: `accessibility`, `synthetic_events`, `global_input`, `dom`, or `trusted_input` |
+| `route`              | Public actuator class: `accessibility`, `synthetic_events`, `global_input`, `system_api`, or `trusted_input` |
 | `escalation`         | Suggested next route/reason, never authorization or an automatic retry                                |
 | `hint`               | One sentence on what to do next; see [Refusals and hints](#refusals-and-hints)                        |
 | `next_call`          | `{tool, arguments}` safe to run as is; see [Refusals and hints](#refusals-and-hints)                  |
@@ -178,7 +178,7 @@ Successful action escalation uses `target` (`pixel`, `foreground`, or `page`) an
 A refusal, an `unverifiable` action and a `suspected_noop` carry two fields that say what to try next, on every tool:
 
 - `hint`: one short sentence. Read it before you give up or reach for pixels.
-- `next_call`: `{tool, arguments}`, a call that is safe to run as is. It is a read (`get_window_state`, `list_windows`, `get_browser_state`, `check_permissions`) or a call that keeps the user's window where it is. Make it, then decide.
+- `next_call`: `{tool, arguments}`, a call that is safe to run as is. It is a read (`get_window_state`, `list_windows`, `check_permissions`) or a call that keeps the user's window where it is. Make it, then decide.
 
 A foreground retry is never a `next_call`. When the `hint` names `delivery_mode:"foreground"`, it comes with a condition: only if the user allows the window to come forward. Without that, the step is blocked: say so and why; do not force it.
 
@@ -225,9 +225,8 @@ When the requested postcondition is an exact value on the system clipboard,
 rather than the literal gesture of selecting and copying it, keep the operation
 semantic. Read the value from the narrowest typed source, call
 `clipboard_write`, then prove the real clipboard state with `clipboard_read`.
-For browser content, this means reading the page with `get_browser_state` and
-writing the exact observed text; a passive page-text ref does not need to be
-clicked first.
+For browser content, this means reading the [bound page](BROWSER.md) and
+writing the exact observed text.
 
 Use visual selection followed by the platform copy hotkey only when the user
 explicitly asks for that gesture, the source cannot expose the value
