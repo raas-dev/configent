@@ -248,6 +248,9 @@ export PI_SKIP_VERSION_CHECK=1
 # omp: billion-context
 export BILLION_CONTEXT_NODE="$HOME/.local/share/mise/shims/node"
 
+# ovis
+export OVIS_STATE_DIR="$HOME/.config/configent/herdr-web-ui"
+
 # opencode
 export OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 # disable ~/.claude/CLAUDE.md
 
