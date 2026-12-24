@@ -30,14 +30,14 @@
       "updatedAt": "2026-12-21T09:37:54.602Z"
     },
     "answer-me-with-html": {
-      "commit": "c68659545901507d99b9f0ed1d4d6397f591f2ce",
+      "commit": "e54040e79153ff1b349f125db318da9df9549a66",
       "installedAt": "2026-11-03T21:15:14.662Z",
-      "skillFolderHash": "9da6edac5cd583f098273cb38f7b364d6a8b11cc",
+      "skillFolderHash": "20290c6f8008bd4c847b29b24629d5a2e97791a7",
       "skillPath": "skills/answer-me-with-html/SKILL.md",
       "source": "QingYunA/answer-me-with-html",
       "sourceType": "github",
       "sourceUrl": "https://github.com/QingYunA/answer-me-with-html.git",
-      "updatedAt": "2026-12-23T16:38:55.722Z"
+      "updatedAt": "2026-12-24T07:53:09.584Z"
     },
     "browser-harness": {
       "commit": "7e378be413d4d16eefd72b7592453b8d5cafea17",
@@ -50,14 +50,14 @@
       "updatedAt": "2026-12-09T05:58:12.706Z"
     },
     "cua-driver": {
-      "commit": "6c67bb0bd8f63edc1dfef36d470bec1e339e86fc",
+      "commit": "8b98edbdab96fcfd22fa6dbac536953dff02525a",
       "installedAt": "2026-12-21T17:02:37.000Z",
-      "skillFolderHash": "d71cc13b8bdf75282e6044488bc86edf7aeaf20cff7ecb32f2417311fd3abf24",
+      "skillFolderHash": "de4615c9b6238ddaea3753f966488b210fcbdc5a1bb7ef9c749fc0421b6cbf25",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "updatedAt": "2026-12-23T19:37:45.813Z"
+      "updatedAt": "2026-12-24T08:37:57.862Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
