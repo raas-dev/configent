@@ -193,7 +193,7 @@
     "{\"source\":\"npm:pi-open-tui\",\"scope\":\"user\"}": "0.5.1",
     "{\"source\":\"npm:pi-workspace-history\",\"scope\":\"user\"}": "0.5.4",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
-    "{\"source\":\"npm:@hk_net/pi-usage-bars\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"npm:@hk_net/pi-usage-bars\",\"scope\":\"user\"}": "0.10.0",
     "{\"source\":\"npm:@monotykamary/pi-supervisor\",\"scope\":\"user\"}": "0.5.27",
     "{\"source\":\"npm:@normful/pi-auto-name\",\"scope\":\"user\"}": "2.1.0",
     "{\"source\":\"git:github.com/nicobailon/visual-explainer\",\"scope\":\"user\"}": "0.16.0",
