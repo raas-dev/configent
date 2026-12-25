@@ -123,7 +123,7 @@ focus_pane_right = ["prefix+l", "prefix+right"]
 sidebar_start_collapsed = false
 
 # Sidebar width (auto-scaled based on workspace names, this sets the default)
-# sidebar_width = 26
+sidebar_width = 22
 
 # Minimum sidebar width when expanded (columns)
 # sidebar_min_width = 18
