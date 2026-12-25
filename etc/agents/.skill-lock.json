@@ -40,24 +40,24 @@
       "updatedAt": "2026-12-24T14:21:20.695Z"
     },
     "browser-harness": {
-      "commit": "4b71d46c67c29d86c5705a86d19dc70bd984a7c1",
+      "commit": "4657d4709ebbbdd13ea387cf0fdfc72f74e8796c",
       "installedAt": "2026-08-16T07:42:44.093Z",
-      "skillFolderHash": "4b71d46c67c29d86c5705a86d19dc70bd984a7c1",
+      "skillFolderHash": "4657d4709ebbbdd13ea387cf0fdfc72f74e8796c",
       "skillPath": "SKILL.md",
       "source": "browser-use/browser-harness",
       "sourceType": "github",
       "sourceUrl": "https://github.com/browser-use/browser-harness.git",
-      "updatedAt": "2026-12-25T13:46:31.456Z"
+      "updatedAt": "2026-12-25T19:34:16.038Z"
     },
     "cua-driver": {
-      "commit": "0efeeefc0d6fe831a7b0558730b78c665a3b1dd6",
+      "commit": "06519df115af8c497316c197eb025ee360e806f4",
       "installedAt": "2026-12-21T17:02:37.000Z",
-      "skillFolderHash": "052cb6c4627374afa6a27d8c4d69f359355326d9052083ac43c114123c972f29",
+      "skillFolderHash": "1faf90bdcfba54be7e1ac5dae11bd392e2af8150a971915b798c26af48684039",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "updatedAt": "2026-12-25T13:46:31.494Z"
+      "updatedAt": "2026-12-25T19:34:16.088Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
