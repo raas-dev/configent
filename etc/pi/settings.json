@@ -40,7 +40,6 @@
     "npm:pi-mcp-adapter",
     "npm:pi-next-prompt",
     "npm:pi-open-tui",
-    "npm:pi-subagents",
     "npm:pi-tool-repair",
     "npm:pi-web-access",
     "npm:pi-workspace-history",
