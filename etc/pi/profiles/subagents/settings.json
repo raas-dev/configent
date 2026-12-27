@@ -1,5 +1,5 @@
 {
-  "defaultModel": "Minimax-M3.1-Flash",
+  "defaultModel": "MiniMax-M3.1-Flash",
   "defaultProvider": "minimax",
   "defaultThinkingLevel": "medium",
   "packages": [
