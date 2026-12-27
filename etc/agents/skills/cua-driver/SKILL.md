@@ -2,7 +2,7 @@
 name: cua-driver
 description: Drive a native GUI app (macOS, Windows, Linux) via the cua-driver CLI (default) or MCP server; snapshot its accessibility tree, act through snapshot-bound element tokens, native menu paths, exact window geometry, or pixel coordinates, and verify from fresh state. Use when the user asks you to operate, drive, automate, or perform a GUI task in a real application on the host.
 metadata:
-  version: 0.86.0 # x-release-please-version
+  version: 0.87.0 # x-release-please-version
   openclaw:
     requires:
       bins:
@@ -116,4 +116,3 @@ Load on demand; do not reabsorb these into this file:
 - [BROWSER.md](BROWSER.md): bind a browser window and act on a tab when the task permits page automation.
 - [RECORDING.md](RECORDING.md): capture lifecycle, artifact checks, repeating a sequence.
 - [EMBEDDING.md](EMBEDDING.md): trusted application-host integration, not routine GUI operation.
-- `get_guide({topic})`: an MCP tool that returns the drag, browser, permissions, batching and menus sections of these files on demand, with no skill install or resource read. `overview` returns this file.

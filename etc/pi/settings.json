@@ -202,7 +202,7 @@
     "{\"source\":\"git:github.com/nicobailon/visual-explainer\",\"scope\":\"project\"}": "0.16.0",
     "{\"source\":\"npm:pi-queue-steer-factory\",\"scope\":\"project\"}": "0.17.17",
     "{\"source\":\"npm:auto-permission-system\",\"scope\":\"user\"}": "7.2.1",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.90.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"project\"}": "0.91.0",
     "{\"source\":\"npm:pi-better\",\"scope\":\"user\"}": "0.2.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0",
     "{\"source\":\"npm:@narumitw/pi-caffeinate\",\"scope\":\"user\"}": "0.49.25"

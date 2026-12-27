@@ -1,10 +1,9 @@
 {
-  "defaultModel": "glm-5.4",
-  "defaultProvider": "zai",
-  "defaultThinkingLevel": "low",
+  "defaultModel": "Minimax-M3.1-Flash",
+  "defaultProvider": "minimax",
+  "defaultThinkingLevel": "medium",
   "packages": [
     "npm:pi-subagents",
-    "npm:@plannotator/pi-extension",
-    "git:github.com/obra/superpowers"
+    "npm:@plannotator/pi-extension"
   ]
 }
