@@ -393,9 +393,6 @@ alias mcpjam='npx -y @mcpjam/inspector'
 # Upgrades your package.json dependencies to the latest version
 alias ncu='npx -y npm-check-updates'
 
-# A programmable tool and agent runtime for Pi
-alias pi-fabric='npx -y pi-fabric'
-
 # High-level AI browser driver for Playwright (check, verify, ask)
 alias prima-cli='npx -y prima-cli'
 
