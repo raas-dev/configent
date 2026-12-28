@@ -41,26 +41,34 @@ if ! command -v duti >/dev/null; then
 fi
 
 if command -v cursor >/dev/null && [ "$DEFAULT_IDE" = "cursor" ]; then
-  app_bundle_id="com.todesktop.230313mzl4w4u92"
+  ide_bundle_id="com.todesktop.230313mzl4w4u92"
 elif command -v code >/dev/null; then
-  app_bundle_id="com.microsoft.VSCode"
+  ide_bundle_id="com.microsoft.VSCode"
 else
   echo "Error: No VS Code like editor present."
   exit 1
 fi
 
 # vscode:// URL scheme
-duti -s "$app_bundle_id" vscode
+duti -s "$ide_bundle_id" vscode
 
-duti -s "$app_bundle_id" public.json all
-duti -s "$app_bundle_id" public.plain-text all
-duti -s "$app_bundle_id" public.shell-script all
-duti -s "$app_bundle_id" public.source-code all
-duti -s "$app_bundle_id" public.unix-executable all
+duti -s "$ide_bundle_id" public.json all
+duti -s "$ide_bundle_id" public.plain-text all
+duti -s "$ide_bundle_id" public.shell-script all
+duti -s "$ide_bundle_id" public.source-code all
+duti -s "$ide_bundle_id" public.unix-executable all
 
-duti -s "$app_bundle_id" json all
-duti -s "$app_bundle_id" log all
-duti -s "$app_bundle_id" md all
-duti -s "$app_bundle_id" txt all
-duti -s "$app_bundle_id" xml all
-duti -s "$app_bundle_id" yaml all
+duti -s "$ide_bundle_id" json all
+duti -s "$ide_bundle_id" log all
+duti -s "$ide_bundle_id" md all
+duti -s "$ide_bundle_id" txt all
+duti -s "$ide_bundle_id" xml all
+duti -s "$ide_bundle_id" yaml all
+
+if [ -d "/Applications/Brave Browser.app" ] ||
+  [ -d "$HOME/Applications/Brave Browser.app" ]; then
+  duti -s com.brave.Browser public.html all
+  duti -s com.brave.Browser public.xhtml all
+  duti -s com.brave.Browser http
+  duti -s com.brave.Browser https
+fi
