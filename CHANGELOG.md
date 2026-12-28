@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.258.2](https://github.com/raas-dev/configent/compare/1.258.1...1.258.2) (2026-12-28)
+
+### Fixes
+
+* **duti:** set Brave as default for http and html ([4f2c1b1](https://github.com/raas-dev/configent/commit/4f2c1b1af984c02efdd33938ac8a486345575c2d))
+
 ## [1.258.1](https://github.com/raas-dev/configent/compare/1.258.0...1.258.1) (2026-12-22)
 
 ### Fixes
