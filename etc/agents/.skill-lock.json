@@ -43,14 +43,14 @@
       "updatedAt": "2026-12-24T14:21:20.695Z"
     },
     "browser-harness": {
-      "commit": "d0c571855661620fbe0645aa82e3242dd39eb40f",
+      "commit": "c65052db6345c6225418da1ef6d955ebdc6c9f59",
       "installedAt": "2026-08-16T07:42:44.093Z",
-      "skillFolderHash": "d0c571855661620fbe0645aa82e3242dd39eb40f",
+      "skillFolderHash": "c65052db6345c6225418da1ef6d955ebdc6c9f59",
       "skillPath": "SKILL.md",
       "source": "browser-use/browser-harness",
       "sourceType": "github",
       "sourceUrl": "https://github.com/browser-use/browser-harness.git",
-      "updatedAt": "2026-12-26T19:46:29.725Z"
+      "updatedAt": "2026-12-28T18:41:26.321Z"
     },
     "cua-driver": {
       "commit": "2b391a45e69bf58b86a8dadf7fba0186a4f946e0",
@@ -73,15 +73,15 @@
       "updatedAt": "2026-10-20T11:54:12.152Z"
     },
     "humanizer": {
-      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "commit": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
       "installedAt": "2026-09-03T12:03:03.607Z",
       "pluginName": "humanizer",
-      "skillFolderHash": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "skillFolderHash": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
       "skillPath": "SKILL.md",
       "source": "blader/humanizer",
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
-      "updatedAt": "2026-12-20T08:08:44.144Z"
+      "updatedAt": "2026-12-28T18:41:26.364Z"
     },
     "intent-layer": {
       "installedAt": "2026-08-16T07:43:18.009Z",
