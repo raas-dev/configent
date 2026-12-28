@@ -390,6 +390,9 @@ alias knip='npx -y knip'
 # MCP apps development tool
 alias mcpjam='npx -y @mcpjam/inspector'
 
+# Call MCP servers via CLI
+alias mcporter='npx -y mcporter'
+
 # Upgrades your package.json dependencies to the latest version
 alias ncu='npx -y npm-check-updates'
 
