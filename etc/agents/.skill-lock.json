@@ -11,13 +11,16 @@
     "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
     "kilo",
     "kimi-code-cli",
     "opencode",
     "pi",
     "warp",
-    "zed"
+    "zed",
+    "zencoder"
   ],
+  "lastSelectedScope": "project",
   "skills": {
     "agent-browser": {
       "commit": "04a1760c08d130cb8d2da1073d1f9cb5a7b6503d",
@@ -50,14 +53,14 @@
       "updatedAt": "2026-12-26T19:46:29.725Z"
     },
     "cua-driver": {
-      "commit": "6b88de16e2a8c6c3d7c17bf75d4f9089bc87fd45",
+      "commit": "2b391a45e69bf58b86a8dadf7fba0186a4f946e0",
       "installedAt": "2026-12-21T17:02:37.000Z",
-      "skillFolderHash": "2d116ee77e684cb4871f06433a3c06e7a43a9bbe4f358ebf8c5a7fa928a9c8c7",
+      "skillFolderHash": "cc3ef5faf27424775da522ecdc407e5b9b3ac0f9d17adcef46c1b24060f36fee",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "updatedAt": "2026-12-27T15:23:31.587Z"
+      "updatedAt": "2026-12-28T06:51:30.121Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
