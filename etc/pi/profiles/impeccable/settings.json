@@ -1,0 +1,5 @@
+{
+  "defaultModel": "MiniMax-M4",
+  "defaultProvider": "minimax",
+  "defaultThinkingLevel": "medium"
+}
