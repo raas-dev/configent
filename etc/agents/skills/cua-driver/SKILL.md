@@ -2,7 +2,7 @@
 name: cua-driver
 description: Drive a native GUI app (macOS, Windows, Linux) via the cua-driver CLI (default) or MCP server; snapshot its accessibility tree, act through snapshot-bound element tokens, native menu paths, exact window geometry, or pixel coordinates, and verify from fresh state. Use when the user asks you to operate, drive, automate, or perform a GUI task in a real application on the host.
 metadata:
-  version: 0.87.0 # x-release-please-version
+  version: 0.88.0 # x-release-please-version
   openclaw:
     requires:
       bins:
@@ -35,7 +35,7 @@ Default MCP exposes `apps`, `computer` and, when allowed, `browser`.
 | --- | --- |
 | `apps` | `{}` lists visible apps and window IDs. Choose with `{"select":PID}` or launch with `{"launch":"Name"}`. Add `"focus":true` when activation is needed and the host allows it. Selection ends the current view. |
 | `computer` | `{}` returns a screenshot, numbered controls and a single-use `view`. Batch up to 12 actions with `{"view":N,"actions":[...]}`. Use `{"format":"jpeg","quality":80,"max_width":800}` for a smaller image. `{"stop":true}` clears the selection and browser attachment. |
-| `browser` | Check `browser.cdp` in `apps` first. For `grant_required` or `unavailable`, use `computer`. For `endpoint_required`, only the user can turn on remote debugging if it is off. With access, `{}` shows tabs and page changes. Pass `pid` or the exact `app` name to select and act in one call. Use `query` for full-page search, `image` for a screenshot, or `steps` for page `eval`, `cdp` and `tab`. See [Browser](BROWSER.md). |
+| `browser` | Check `browser.cdp` in `apps` first. For `grant_required` or `unavailable`, use `computer`, or `{"profile":"isolated"}` for a driver-owned browser when the task does not need the user's sign-ins. If a call fails with `Browser targets require a named session` (a 0.88.0 bug), use `computer`. For `endpoint_required`, only the user can turn on remote debugging if it is off. With access, `{}` shows tabs and page changes. Pass `pid` or the exact `app` name to select and act in one call. Use `query` for full-page search, `image` for a screenshot, or `steps` for page `eval`, `cdp` and `tab`. See [Browser](BROWSER.md). |
 
 `cua-driver mcp --pid PID` serves only `computer`, locked by the host to that process. `cua-driver mcp --socket <endpoint>` also serves the packed surface by default. `--legacy-mcp` (including with `--socket`), `--text-only`, and embedded hosts serve the full tool list that the rest of this file uses. For [recording](RECORDING.md), use `cua-driver recording` or the individual tools on one full-registry connection.
 

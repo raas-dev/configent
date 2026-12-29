@@ -25,12 +25,13 @@
     "agent-browser": {
       "commit": "04a1760c08d130cb8d2da1073d1f9cb5a7b6503d",
       "installedAt": "2026-08-16T07:42:18.831Z",
+      "pluginName": "agent-browser",
       "skillFolderHash": "e1c4aba8ccbebe60881bd234b1bd11dce01e4cc2",
       "skillPath": "skills/agent-browser/SKILL.md",
       "source": "vercel-labs/agent-browser",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
-      "updatedAt": "2026-12-21T09:37:54.602Z"
+      "updatedAt": "2026-12-29T08:18:18.746Z"
     },
     "answer-me-with-html": {
       "commit": "0cb929d89232ab64a70c96620410f026a43b087a",
@@ -53,14 +54,14 @@
       "updatedAt": "2026-12-28T18:41:26.321Z"
     },
     "cua-driver": {
-      "commit": "2b391a45e69bf58b86a8dadf7fba0186a4f946e0",
+      "commit": "0689304d43d207a00c8f8893ba1665eaa1305409",
       "installedAt": "2026-12-21T17:02:37.000Z",
-      "skillFolderHash": "cc3ef5faf27424775da522ecdc407e5b9b3ac0f9d17adcef46c1b24060f36fee",
+      "skillFolderHash": "5e1477b4fc90bae6b8b9f0527596695dbf5abf71d1a6316d461ceeff30f2c9ef",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "updatedAt": "2026-12-28T06:51:30.121Z"
+      "updatedAt": "2026-12-29T08:18:22.869Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
