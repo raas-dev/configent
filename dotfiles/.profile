@@ -251,6 +251,9 @@ export BILLION_CONTEXT_NODE="$HOME/.local/share/mise/shims/node"
 # ovis
 export OVIS_STATE_DIR="$HOME/.config/configent/herdr-web-ui"
 
+# herdr-world
+export HERDR_WORLD_DATA_DIR="$HOME/.config/configent/herdr-world"
+
 # opencode
 export OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 # disable ~/.claude/CLAUDE.md
 

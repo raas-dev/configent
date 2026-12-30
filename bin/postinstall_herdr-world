@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# configent (https://github.com/raas-dev/configent)
+# One command automated macOS/Linux laptop/VM/container bootstrapper.
+#
+# Copyright(C) 2016- Anssi Syrjäsalo (http://a.syrjasalo.com)
+# Licensed under GNU Lesser General Public License v3 (LGPL-3.0).
+
+### constants ##################################################################
+
+this_path=$(cd "$(dirname "$0")" && pwd)
+backup_path="$this_path/../.backup"
+config_path="$HOME/.config/configent"
+
+### herdr-world ################################################################
+
+source_dir="$HOME/.config/herdr-world"
+target_dir="$config_path/herdr-world"
+if [ -d "$source_dir" ] && [ ! -L "$source_dir" ]; then
+  if [ ! -r "$backup_path/.config/herdr-world" ]; then
+    mkdir -p "$backup_path/.config"
+    cp -RP "$source_dir" "$backup_path/.config/herdr-world"
+  fi
+  mkdir -p "$target_dir"
+  cp -RPn "$source_dir/." "$target_dir/"
+  rm -rf "$source_dir"
+fi

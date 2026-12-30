@@ -48,6 +48,7 @@ pi = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_pi"
 
 # ai coding harnesses
 herdr = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_herdr" }
+'github:IvoryHeart/herdr-world' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_herdr-world" }
 #hunk = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_hunk" }
 nono = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_nono" }
 'github:asyrjasalo/dynamic-mcp' = 'latest'

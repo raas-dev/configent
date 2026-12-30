@@ -1,0 +1,4 @@
+*
+!.gitignore
+!herdr-world.env
+!connections.json

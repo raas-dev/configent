@@ -543,6 +543,18 @@ agent() {
   pic exec "$profile" -- pi "$*"
 }
 
+# herdr-world
+hw() {
+  local url="http://localhost:8888"
+  local data_dir="${HERDR_WORLD_DATA_DIR:-$HOME/.config/configent/herdr-world}"
+  curl -s -o /dev/null "$url/" || (nohup herdr-world --port 8888 </dev/null >>"$data_dir/herdr-world.log" 2>&1 &)
+  for _ in {1..50}; do
+    curl -s -o /dev/null "$url/" && break
+    sleep 0.2
+  done
+  open "$url/?token=$(cat "$data_dir/auth-token")"
+}
+
 # herdr
 c() {
   local target="${PWD}"
