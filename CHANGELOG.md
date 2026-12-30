@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.259.0](https://github.com/raas-dev/configent/compare/1.258.2...1.259.0) (2026-12-30)
+
+### Features
+
+* **herdr-world:** add install hook and hw alias ([417d25c](https://github.com/raas-dev/configent/commit/417d25c08e9a5238e6786051a98b01c6ed84d25d))
+
+### Fixes
+
+* **herdr-world:** bind to 127.0.0.1 and honor env ([6205f03](https://github.com/raas-dev/configent/commit/6205f037e9dcd4e860a73baaa3a9719313462cc2))
+* **herdr-world:** export data dir and guard env load ([e39df9a](https://github.com/raas-dev/configent/commit/e39df9a6b13ee2c826a8241dd8d1123d47cb84f4))
+* remove mcporter postinstall and config ([f2aec05](https://github.com/raas-dev/configent/commit/f2aec05c7c642ae768c76c3389f6e11dd7ed64f6))
+
 ## [1.258.2](https://github.com/raas-dev/configent/compare/1.258.1...1.258.2) (2026-12-28)
 
 ### Fixes
