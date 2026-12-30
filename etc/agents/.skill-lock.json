@@ -54,14 +54,14 @@
       "updatedAt": "2026-12-28T18:41:26.321Z"
     },
     "cua-driver": {
-      "commit": "eaf07e903d95f98e095f146641f185d91b7ce82e",
+      "commit": "8dc122e73a71c7b52159ffa723b763f74443aa78",
       "installedAt": "2026-12-21T17:02:37.000Z",
-      "skillFolderHash": "5a0470291f6bb6350cc5e7d19dcf30a25731dfab4c585ad7ad648b737489e46a",
+      "skillFolderHash": "60b9845dfe0fc2632ceefcd96fde85156287a4c71634b651f64d14bc68584639",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "updatedAt": "2026-12-30T11:28:20.235Z"
+      "updatedAt": "2026-12-30T17:05:21.720Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
@@ -74,15 +74,15 @@
       "updatedAt": "2026-10-20T11:54:12.152Z"
     },
     "humanizer": {
-      "commit": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
+      "commit": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
       "installedAt": "2026-09-03T12:03:03.607Z",
       "pluginName": "humanizer",
-      "skillFolderHash": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
+      "skillFolderHash": "4440bf266fc1958ed52729e830c0c9139f6dbfc3",
       "skillPath": "SKILL.md",
       "source": "blader/humanizer",
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
-      "updatedAt": "2026-12-28T18:41:26.364Z"
+      "updatedAt": "2026-12-30T17:05:21.786Z"
     },
     "intent-layer": {
       "installedAt": "2026-08-16T07:43:18.009Z",
