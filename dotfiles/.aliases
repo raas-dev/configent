@@ -545,9 +545,13 @@ agent() {
 
 # herdr-world
 hw() {
-  local url="http://localhost:8888"
   local data_dir="${HERDR_WORLD_DATA_DIR:-$HOME/.config/configent/herdr-world}"
-  curl -s -o /dev/null "$url/" || (nohup herdr-world --port 8888 </dev/null >>"$data_dir/herdr-world.log" 2>&1 &)
+  local env_file="$data_dir/herdr-world.env" port
+  port="$(sh -c '. "$1"; echo "${PORT:-8787}"' _ "$env_file" 2>/dev/null)" || port=8787
+  local url="http://localhost:$port"
+  curl -s -o /dev/null "$url/" ||
+    ([ -r "$env_file" ] && set -a && . "$env_file" && set +a
+     exec nohup herdr-world </dev/null >>"$data_dir/herdr-world.log" 2>&1) &
   for _ in {1..50}; do
     curl -s -o /dev/null "$url/" && break
     sleep 0.2
