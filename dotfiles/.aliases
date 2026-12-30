@@ -550,7 +550,13 @@ hw() {
   port="$(sh -c '. "$1"; echo "${PORT:-8787}"' _ "$env_file" 2>/dev/null)" || port=8787
   local url="http://localhost:$port"
   curl -s -o /dev/null "$url/" ||
-    ([ -r "$env_file" ] && set -a && . "$env_file" && set +a
+    (set -a
+     if [ -r "$env_file" ]; then
+       # shellcheck source=/dev/null
+       . "$env_file"
+     fi
+     set +a
+     export HERDR_WORLD_DATA_DIR="$data_dir"
      exec nohup herdr-world </dev/null >>"$data_dir/herdr-world.log" 2>&1) &
   for _ in {1..50}; do
     curl -s -o /dev/null "$url/" && break
