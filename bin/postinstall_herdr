@@ -64,6 +64,18 @@ fi
 [ -L "$HOME/.config/herdr-web-ui" ] || rm -rf "$HOME/.config/herdr-web-ui"
 ln -sfnv "$config_path/herdr-web-ui" "$HOME/.config/herdr-web-ui"
 
+### herdr-world ################################################################
+
+# herdr-world dir
+if [ ! -r "$backup_path/.config/herdr-world" ]; then
+  if [ -r "$HOME/.config/herdr-world" ] && [ ! -L "$HOME/.config/herdr-world" ]; then
+    mkdir -p "$backup_path/.config"
+    cp -RP "$HOME/.config/herdr-world" "$backup_path/.config/herdr-world"
+  fi
+fi
+[ -L "$HOME/.config/herdr-world" ] || rm -rf "$HOME/.config/herdr-world"
+ln -sfnv "$config_path/herdr-world" "$HOME/.config/herdr-world"
+
 ### herdr-automatic-rename #####################################################
 
 # config.sh
