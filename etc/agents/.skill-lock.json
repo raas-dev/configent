@@ -54,14 +54,14 @@
       "updatedAt": "2026-12-28T18:41:26.321Z"
     },
     "cua-driver": {
-      "commit": "80ddf2ccb22cd25ebea3ba36ff3d24e1f668b7f0",
+      "commit": "5d4cdda621cb622b4de20ab0ed7441387fb50881",
       "installedAt": "2026-12-21T17:02:37.000Z",
-      "skillFolderHash": "2083063f21247ad4189148c2095407036aa7c79b4a68eb2a5885941b85a536be",
+      "skillFolderHash": "794b083f160c64c23a7b8f2c4d022ca6ee856d3b84cd022755049bdd55ec43bd",
       "skillPath": "libs/cua-driver/rust/Skills/cua-driver/SKILL.md",
       "source": "trycua/cua",
       "sourceType": "github",
       "sourceUrl": "https://github.com/trycua/cua.git",
-      "updatedAt": "2026-12-31T06:07:55.625Z"
+      "updatedAt": "2026-12-31T19:46:33.232Z"
     },
     "grill-me": {
       "installedAt": "2026-10-20T11:54:12.152Z",
