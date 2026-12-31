@@ -602,6 +602,8 @@ hw() (
 )
 hwd() (
   local r="$HOME/dev/github-asyrjasalo/herdr-world"
+  export HERDR_WORLD_DATA_DIR="$r/.scratch/data"
+  mkdir -p "$HERDR_WORLD_DATA_DIR" && chmod 700 "$HERDR_WORLD_DATA_DIR"
   lsof -ti tcp:8788 -ti tcp:5173 -sTCP:LISTEN | xargs kill 2>/dev/null
   for _ in {1..25}; do lsof -ti tcp:8788 -ti tcp:5173 -sTCP:LISTEN >/dev/null || break; sleep 0.2; done
   HERDR_WORLD_NO_AUTH=1 nohup bun --cwd="$r" run dev </dev/null >>"$HERDR_WORLD_DATA_DIR/hwd.log" 2>&1 &
