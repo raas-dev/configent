@@ -599,7 +599,7 @@ _hw() (
   open "$url/"
 )
 hw() { _hw hw herdr-world --no-auth; }
-hwd() { _hw hwd bun --cwd="$HOME/dev/github-asyrjasalo/herdr-world/server" run --hot src/index.ts; }
+hwd() { bun --cwd="$HOME/dev/github-asyrjasalo/herdr-world" run build:web; _hw hwd bun --cwd="$HOME/dev/github-asyrjasalo/herdr-world/server" run --hot src/index.ts; }
 
 ### Utilities ##################################################################
 
