@@ -543,28 +543,6 @@ agent() {
   pic exec "$profile" -- pi "$*"
 }
 
-# herdr-world
-hw() {
-  local data_dir="${HERDR_WORLD_DATA_DIR:-$HOME/.config/configent/herdr-world}"
-  local env_file="$data_dir/herdr-world.env" port
-  port="$(sh -c '. "$1"; echo "${PORT:-8787}"' _ "$env_file" 2>/dev/null)" || port=8787
-  local url="http://localhost:$port"
-  curl -s -o /dev/null "$url/" ||
-    (set -a
-     if [ -r "$env_file" ]; then
-       # shellcheck source=/dev/null
-       . "$env_file"
-     fi
-     set +a
-     export HERDR_WORLD_DATA_DIR="$data_dir"
-     exec nohup herdr-world --no-auth </dev/null >>"$data_dir/herdr-world.log" 2>&1) &
-  for _ in {1..50}; do
-    curl -s -o /dev/null "$url/" && break
-    sleep 0.2
-  done
-  open "$url/"
-}
-
 # herdr
 c() {
   local target="${PWD}"
@@ -607,6 +585,36 @@ alias hopen='open http://127.0.0.1:7317'
 alias hstart='herdr plugin action invoke devswha.ovis.start && hopen'
 alias hstatus='herdr plugin action invoke devswha.ovis.status'
 alias hstop='herdr plugin action invoke devswha.ovis.stop '
+
+# herdr-world
+hw() {
+  local bin="${HERDR_WORLD_BIN:-herdr-world}"
+  local data_dir="${HERDR_WORLD_DATA_DIR:-$HOME/.config/configent/herdr-world}"
+  local env_file="$data_dir/herdr-world.env" port
+  port="$(sh -c '. "$1"; echo "${PORT:-8787}"' _ "$env_file" 2>/dev/null)" || port=8787
+  local url="http://localhost:$port"
+  curl -s -o /dev/null "$url/" ||
+    (set -a
+     if [ -r "$env_file" ]; then
+       # shellcheck source=/dev/null
+       . "$env_file"
+     fi
+     set +a
+     export HERDR_WORLD_DATA_DIR="$data_dir"
+     exec nohup "$bin" --no-auth </dev/null >>"$data_dir/herdr-world.log" 2>&1) &
+  for _ in {1..50}; do
+    curl -s -o /dev/null "$url/" && break
+    sleep 0.2
+  done
+  open "$url/"
+}
+
+hwd() {
+  local bin="$HOME/dev/github-asyrjasalo/herdr-world/server/herdr-world"
+  [[ -x "$bin" ]] || { echo "not built: bun run build:web && bun run build:server"; return 1 }
+  pkill -x herdr-world 2>/dev/null && sleep 0.5
+  HERDR_WORLD_BIN="$bin" hw "$@"
+}
 
 ### Utilities ##################################################################
 
