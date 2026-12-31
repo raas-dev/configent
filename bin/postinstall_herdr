@@ -94,5 +94,10 @@ if command -v herdr >/dev/null; then
   herdr plugin install plannotator/herdr-annotate --yes
   herdr plugin install qu8n/herdr-automatic-rename --yes
   herdr plugin update --yes
+  herdr_world="$HOME/dev/github-asyrjasalo/herdr-world"
+  if command -v bun >/dev/null; then
+    [ -d "$herdr_world" ] || git clone git@github.com:asyrjasalo/herdr-world.git "$herdr_world"
+    (cd "$herdr_world" && bun run update) && herdr plugin link "$herdr_world"
+  fi
   herdr server reload-config || true
 fi
