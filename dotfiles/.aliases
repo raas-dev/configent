@@ -601,7 +601,7 @@ hw() {
 hwd() {
   local repo="$HOME/dev/github-asyrjasalo/herdr-world"
   local bin="$repo/server"
-  (cd -q "$repo" && bun run build) || { echo "hwd: build failed"; return 1 }
+  (cd -q "$repo" && bun run build:fast) || { echo "hwd: build failed"; return 1 }
   [[ -x "$bin/herdr-world" ]] || { echo "hwd: $bin/herdr-world missing after build"; return 1 }
   PATH="$bin:$PATH" hw "$@"
 }
