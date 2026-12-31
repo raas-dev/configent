@@ -599,8 +599,10 @@ hw() {
 }
 
 hwd() {
-  local bin="$HOME/dev/github-asyrjasalo/herdr-world/server"
-  [[ -x "$bin/herdr-world" ]] || { echo "not built: bun run build:web && bun run build:server"; return 1 }
+  local repo="$HOME/dev/github-asyrjasalo/herdr-world"
+  local bin="$repo/server"
+  (cd -q "$repo" && bun run build) || { echo "hwd: build failed"; return 1 }
+  [[ -x "$bin/herdr-world" ]] || { echo "hwd: $bin/herdr-world missing after build"; return 1 }
   PATH="$bin:$PATH" hw "$@"
 }
 
