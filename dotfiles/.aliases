@@ -592,21 +592,20 @@ hw() (
   # shellcheck disable=SC1091
   . "$HERDR_WORLD_DATA_DIR/herdr-world.env"
   set +a
-  lsof -ti tcp:8888 -sTCP:LISTEN | xargs kill 2>/dev/null
-  for _ in {1..25}; do lsof -ti tcp:8888 -sTCP:LISTEN >/dev/null || break; sleep 0.2; done
-  p="$(jq -r 'select(.port == 8888) | .pid' "$HERDR_WORLD_DATA_DIR/instance.lock" 2>/dev/null)"
+  lsof -ti "tcp:$PORT" -sTCP:LISTEN | xargs kill 2>/dev/null
+  for _ in {1..25}; do lsof -ti "tcp:$PORT" -sTCP:LISTEN >/dev/null || break; sleep 0.2; done
+  p="$(jq -r --argjson port "$PORT" 'select(.port == $port) | .pid' "$HERDR_WORLD_DATA_DIR/instance.lock" 2>/dev/null)"
   [ -n "$p" ] && kill -9 "$p" 2>/dev/null
   nohup mise exec github:asyrjasalo/herdr-world -- herdr-world --no-auth </dev/null >>"$HERDR_WORLD_DATA_DIR/hw.log" 2>&1 &
-  for _ in {1..50}; do curl -s -o /dev/null http://localhost:8888/ && break; sleep 0.2; done
-  open http://localhost:8888/
+  for _ in {1..50}; do curl -s -o /dev/null "http://localhost:$PORT/" && break; sleep 0.2; done
+  open "http://localhost:$PORT/"
 )
+
 hwd() (
   local r="$HOME/dev/github-asyrjasalo/herdr-world"
-  export HERDR_WORLD_DATA_DIR="$r/.scratch/data"
-  mkdir -p "$HERDR_WORLD_DATA_DIR" && chmod 700 "$HERDR_WORLD_DATA_DIR"
-  lsof -ti tcp:8788 -ti tcp:5173 -sTCP:LISTEN | xargs kill 2>/dev/null
-  for _ in {1..25}; do lsof -ti tcp:8788 -ti tcp:5173 -sTCP:LISTEN >/dev/null || break; sleep 0.2; done
-  HERDR_WORLD_NO_AUTH=1 nohup bun --cwd="$r" run dev </dev/null >>"$HERDR_WORLD_DATA_DIR/hwd.log" 2>&1 &
+  lsof -ti tcp:8788 -ti tcp:5173 -sTCP:LISTEN | xargs kill -9 2>/dev/null
+  mkdir -p "$r/.scratch"
+  nohup bun --cwd="$r" run dev </dev/null >>"$r/.scratch/hwd.log" 2>&1 &
   for _ in {1..100}; do curl -s -o /dev/null http://localhost:5173/ && break; sleep 0.1; done
   open http://localhost:5173/
 )
