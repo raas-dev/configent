@@ -557,12 +557,12 @@ hw() {
      fi
      set +a
      export HERDR_WORLD_DATA_DIR="$data_dir"
-     exec nohup herdr-world </dev/null >>"$data_dir/herdr-world.log" 2>&1) &
+     exec nohup herdr-world --no-auth </dev/null >>"$data_dir/herdr-world.log" 2>&1) &
   for _ in {1..50}; do
     curl -s -o /dev/null "$url/" && break
     sleep 0.2
   done
-  open "$url/?token=$(cat "$data_dir/auth-token")"
+  open "$url/"
 }
 
 # herdr
