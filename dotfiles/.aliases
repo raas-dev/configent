@@ -587,24 +587,19 @@ alias hstatus='herdr plugin action invoke devswha.ovis.status'
 alias hstop='herdr plugin action invoke devswha.ovis.stop '
 
 # herdr-world
-hw() {
-  local dir="$HERDR_WORLD_DATA_DIR" port
-  port="$(. "$dir/herdr-world.env"; echo "${PORT:-8787}")"
-  local url="http://localhost:$port"
-  pkill -x herdr-world 2>/dev/null && sleep 0.5
-  (set -a; . "$dir/herdr-world.env"; set +a
-     exec nohup herdr-world --no-auth </dev/null >>"$dir/herdr-world.log" 2>&1) &
+# shellcheck disable=SC1091
+_hw() (
+  log="$1"; shift
+  set -a; . "$HERDR_WORLD_DATA_DIR/herdr-world.env"; set +a
+  port="${PORT:-8787}"; url="http://localhost:$port"
+  lsof -ti tcp:"$port" -sTCP:LISTEN | xargs kill 2>/dev/null
+  for _ in {1..25}; do lsof -ti tcp:"$port" -sTCP:LISTEN >/dev/null || break; sleep 0.2; done
+  nohup "$@" </dev/null >>"$HERDR_WORLD_DATA_DIR/$log.log" 2>&1 &
   for _ in {1..50}; do curl -s -o /dev/null "$url/" && break; sleep 0.2; done
   open "$url/"
-}
-
-hwd() {
-  local repo="$HOME/dev/github-asyrjasalo/herdr-world"
-  local bin="$repo/server"
-  (cd -q "$repo" && bun run build:fast) || { echo "hwd: build failed"; return 1 }
-  [[ -x "$bin/herdr-world" ]] || { echo "hwd: $bin/herdr-world missing after build"; return 1 }
-  PATH="$bin:$PATH" hw "$@"
-}
+)
+hw() { _hw hw herdr-world --no-auth; }
+hwd() { _hw hwd bun --cwd="$HOME/dev/github-asyrjasalo/herdr-world/server" run --hot src/index.ts; }
 
 ### Utilities ##################################################################
 
