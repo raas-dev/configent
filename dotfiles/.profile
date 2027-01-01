@@ -267,13 +267,6 @@ export OPENCHAMBER_OPENCODE_PORT=4096
 export SKILLSPECTOR_PROVIDER="${SKILLSPECTOR_PROVIDER:-minimax}"
 export SKILLSPECTOR_MODEL="${SKILLSPECTOR_MODEL:-MiniMax-M3.1-Flash}"
 
-# CloakBrowser
-if command -v cloakbrowser >/dev/null 2>&1; then
-  _cb_bin="$(cloakbrowser info 2>/dev/null | awk '/^Binary:/ {print $2}')"
-  [ -n "$_cb_bin" ] && export PI_COMPUTER_USE_CHROME_EXECUTABLE="$_cb_bin"
-  unset _cb_bin
-fi
-
 ### playwright #################################################################
 
 # set macOS default (~/Library/Caches/ms-playwright) equal to Linux default
