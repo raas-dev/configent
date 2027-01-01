@@ -15,7 +15,7 @@ config_path="$HOME/.config/configent"
 ### configs ####################################################################
 
 # files
-for file in config.yml mcp.json keybindings.yml headroom.yml i-have-adhd.json claude-code-hooks.json; do
+for file in config.yml mcp.json keybindings.yml i-have-adhd.json claude-code-hooks.json; do
   if [ ! -r "$backup_path/.omp/agent/$file" ]; then
     if [ -r "$HOME/.omp/agent/$file" ] && [ ! -L "$HOME/.omp/agent/$file" ]; then
       mkdir -p "$backup_path/.omp/agent"
@@ -62,14 +62,6 @@ if command -v omp >/dev/null; then
 
   # claude code marketplaces
   omp plugin marketplace update
-
-  # pick either headroom or context-mode, not both
-
-  # https://github.com/asyrjasalo/omp-headroom
-  #omp plugin install github:asyrjasalo/omp-headroom
-  # local development:
-  #omp plugin uninstall omp-headroom
-  #omp plugin link "$HOME/dev/github-asyrjasalo/omp-headroom"
 
   # https://github.com/mksglu/context-mode
   omp plugin install context-mode
