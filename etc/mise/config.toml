@@ -52,7 +52,7 @@ herdr = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_
 nono = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_nono" }
 'github:asyrjasalo/dynamic-mcp' = 'latest'
 #'github:njbrake/agent-of-empires' = { version = 'latest', bin = 'aoe', postinstall = "~/.local/configent/bin/postinstall_aoe" }
-'github:vercel-labs/agent-browser' = { version = 'latest', postinstall = "agent-browser install" }
+'github:vercel-labs/agent-browser' = { version = 'latest', postinstall = "agent-browser install && ls -d ~/.agent-browser/browsers/chrome-* | sort -V | sed '$d' | xargs -r rm -rf" }
 'pipx:browser-use' = 'latest'
 'github:backnotprop/plannotator' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_plannotator" }
 'github:DeusData/codebase-memory-mcp' = { version = 'latest', postinstall = "~/.local/configent/bin/postinstall_cbm" }
