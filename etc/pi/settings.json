@@ -36,6 +36,7 @@
     "npm:pi-better",
     "npm:pi-context-view",
     "npm:pi-image-view",
+    "npm:pi-insomnia",
     "npm:pi-invisible-continue",
     "npm:pi-mcp-adapter",
     "npm:pi-next-prompt",
@@ -51,8 +52,7 @@
     "npm:@normful/pi-auto-name",
     "git:github.com/ayghri/i-have-adhd",
     "git:github.com/iodic/pi-ayu-themes",
-    "git:github.com/nicobailon/visual-explainer",
-    "npm:pi-insomnia"
+    "git:github.com/nicobailon/visual-explainer"
   ],
   "quietStartup": true,
   "workspaceHistory": {
