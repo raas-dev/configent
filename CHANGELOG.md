@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.260.0](https://github.com/raas-dev/configent/compare/1.259.0...1.260.0) (2027-01-01)
+
+### Features
+
+* **herdr-world:** build before running hwd ([987c2b3](https://github.com/raas-dev/configent/commit/987c2b371e78781ce3826434d1be4c966be632d9))
+* **herdr-world:** install from private fork, skip login via env file ([229d408](https://github.com/raas-dev/configent/commit/229d408f578d60824a7e027cc183a5112caaa3e0))
+* **herdr-world:** restart server on hw and hwd ([ffc9bd1](https://github.com/raas-dev/configent/commit/ffc9bd1d43597669844f8e677ed5668069610a6b))
+* **mise:** install browser in agent-browser postinstall ([45d3b7c](https://github.com/raas-dev/configent/commit/45d3b7cad23e59f171dd3d84465251370dab21d5))
+
+### Fixes
+
+* **apps:** prefer newer apt repo over cached deb ([4ad64c4](https://github.com/raas-dev/configent/commit/4ad64c41d90caca1b43cc4972a5c6a36e4fce6bb))
+* **herdr-world:** honor PORT from env in hw ([1616491](https://github.com/raas-dev/configent/commit/16164910868b95b1fb8e0808ca3eff67f989d7e6))
+* **herdr-world:** link config dir in postinstall ([20a703b](https://github.com/raas-dev/configent/commit/20a703b74ef88190f072eed310e06e24f694274e))
+* **herdr-world:** set data dir in hwd alias ([7559a95](https://github.com/raas-dev/configent/commit/7559a95159c263cddb3b8702823742a036362068))
+* remove cloakbrowser agent-browser wrapper ([7e33796](https://github.com/raas-dev/configent/commit/7e337964cc74bc7ba3a15123d3d876ec965b953c))
+* use ungoogled-chromium instead of CloakBrowser ([49ac865](https://github.com/raas-dev/configent/commit/49ac8657c0641bcdbb122d24aede4c0f84654150))
+
 ## [1.259.0](https://github.com/raas-dev/configent/compare/1.258.2...1.259.0) (2026-12-30)
 
 ### Features
