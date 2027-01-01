@@ -32,6 +32,7 @@
   "packages": [
     "npm:billion-context",
     "npm:chisle",
+    "npm:context-mode",
     "npm:pi-better",
     "npm:pi-context-view",
     "npm:pi-image-view",
