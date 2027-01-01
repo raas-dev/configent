@@ -89,26 +89,39 @@ extra_repos() {
     printf 'deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/brave-browser-archive-keyring.gpg] https://brave-browser-apt-release.s3.brave.com/ stable main\n' |
     $SUDO tee /etc/apt/sources.list.d/brave-browser-release.list >/dev/null || true
   rm -rf "$tmpd"
-  # cached deb on the provision volume beats the repo; repo name only
-  # when its sources+key landed (this run or persisted on the VM disk).
-  # brave-keyring: cached-deb only (arch all) — kills the first-boot
-  # apt-get update fallback; when absent, the repo dep path pulls it.
   local p f
   for p in code brave-browser brave-keyring; do
     f=$(find /mnt/lima-provision -maxdepth 1 -name "${p}_*_*.deb" 2>/dev/null |
       sort -V | tail -1) || true
-    if [ -n "$f" ]; then
+    if [ -n "$f" ] && ! repo_newer "$p" "$f"; then
       PKGS+=("$f")
-    elif [ "$p" = code ] && [ -s /usr/share/keyrings/microsoft.asc ] &&
-      [ -f /etc/apt/sources.list.d/vscode.list ]; then
-      PKGS+=(code)
-    elif [ "$p" = brave-browser ] && [ -s /usr/share/keyrings/brave-browser-archive-keyring.gpg ] &&
-      [ -f /etc/apt/sources.list.d/brave-browser-release.list ]; then
-      PKGS+=(brave-browser)
+    elif repo_ok "$p"; then
+      PKGS+=("$p")
     else
       log "no repo and no cached deb for $p, skipping"
     fi
   done
+}
+
+repo_ok() {
+  case $1 in
+  code)
+    [ -s /usr/share/keyrings/microsoft.asc ] && [ -f /etc/apt/sources.list.d/vscode.list ]
+    ;;
+  brave-browser)
+    [ -s /usr/share/keyrings/brave-browser-archive-keyring.gpg ] &&
+      [ -f /etc/apt/sources.list.d/brave-browser-release.list ]
+    ;;
+  *) return 1 ;;
+  esac
+}
+
+repo_newer() {
+  local cand
+  repo_ok "$1" || return 1
+  cand=$(apt-cache policy "$1" 2>/dev/null | awk '/Candidate:/{print $2}')
+  [ -n "$cand" ] && [ "$cand" != '(none)' ] &&
+    dpkg --compare-versions "$cand" gt "$(dpkg-deb -f "$2" Version)"
 }
 
 # deb-shipped launchers → Desktop + menu, and Brave takes over as default
